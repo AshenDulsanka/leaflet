@@ -9,6 +9,7 @@ import { invalidateDrizzle } from "$lib/server/db/index";
 const VALID_ACTIONS = ["push", "pull", "status"] as const;
 const DEFAULT_GIT_USER_NAME = "Leaflet Sync Bot";
 const DEFAULT_GIT_USER_EMAIL = "leaflet-sync-bot@local.invalid";
+const PORTABLE_GIT_CONFIG = ["-c", "core.autocrlf=true"] as const;
 
 type SyncAction = (typeof VALID_ACTIONS)[number];
 
@@ -91,7 +92,7 @@ function getGitEnv(): NodeJS.ProcessEnv {
 }
 
 function git(args: string[], cwd: string, timeout = 30_000): string {
-  return execFileSync("git", args, {
+  return execFileSync("git", [...PORTABLE_GIT_CONFIG, ...args], {
     cwd,
     encoding: "utf-8",
     timeout,
@@ -285,6 +286,13 @@ export function sanitizeGitError(error: unknown): string {
   }
 
   if (
+    rawMessage.includes("local changes") &&
+    rawMessage.includes("overwritten by merge")
+  ) {
+    return "Pull blocked by local changes. Commit or push them before pulling.";
+  }
+
+  if (
     rawMessage.includes("could not resolve host") ||
     rawMessage.includes("timed out")
   ) {
@@ -398,7 +406,15 @@ export async function runSyncAction(
         repoRoot,
         5_000,
       );
-      const changes = git(["status", "--porcelain"], repoRoot, 5_000);
+      const statusTargets = getSyncAddTargets(repoRoot, dataDir);
+      const changes =
+        statusTargets.length > 0
+          ? git(
+              ["status", "--porcelain", "--", ...statusTargets],
+              repoRoot,
+              15_000,
+            )
+          : "";
       const hasRemote =
         tryGit(["remote", "get-url", "origin"], repoRoot, 5_000) !== null;
       const dirty = changes.length > 0;

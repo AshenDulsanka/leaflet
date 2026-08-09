@@ -64,6 +64,16 @@ describe("sanitizeGitError", () => {
     );
   });
 
+  it("maps pull conflicts to actionable local-change guidance", () => {
+    const error = new Error(
+      "Your local changes would be overwritten by merge. Aborting",
+    );
+
+    expect(sanitizeGitError(error)).toBe(
+      "Pull blocked by local changes. Commit or push them before pulling.",
+    );
+  });
+
   it("does not leak arbitrary git internals to the client", () => {
     const error = new Error(
       "fatal: internal path C:/secret/repo/.git/config exploded",

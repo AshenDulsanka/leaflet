@@ -68,8 +68,11 @@ const row = db.prepare(`SELECT * FROM workspaces WHERE id = ${id}`).get();
 ## Docker Security
 
 - Production Dockerfiles use non-root users where possible
-- `docker compose` bind mounts are limited to `data/` - not the entire project directory
+- Docker bind mounts must not expose paths outside the repository
 - Production compose file does not expose unnecessary ports
+- Docker Compose mounts the repository at `/repo` because Git sync must use one
+  coherent worktree and index. The application still runs from the immutable
+  production build at `/app` and stores runtime data under `/repo/data`.
 
 ## What is Gitignored for Security Reasons
 

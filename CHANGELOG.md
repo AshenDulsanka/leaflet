@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Docker Git pulls now use the complete host worktree and portable line-ending
+  normalization, preventing clean Windows note files from appearing modified in
+  the Linux container; sync status now scans only syncable data and avoids
+  timing out on Docker Desktop bind mounts.
 - Documentation references now point to the live `.agents/skills` files and the consolidated Git workflow skill.
 - WYSIWYG tables now let columns size from their content instead of keeping injected equal-width columns.
 - Initial refresh now shows a simple loading state while workspaces, file tree, and active note load; right-clicking empty file-tree space now offers root-level New note and New folder actions.

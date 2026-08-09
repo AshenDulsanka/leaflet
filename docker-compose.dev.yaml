@@ -8,13 +8,12 @@ services:
     env_file:
       - .env
     volumes:
-      - ./data:/app/data
-      - ./.git:/app/.git
+      - ./:/repo
     environment:
       - NODE_ENV=development
-      - NOTES_DATA_DIR=/app/data
-      - NOTES_DIR=/app/data/notes
-      - SCREENSHOTS_DIR=/app/data/screenshots
+      - NOTES_DATA_DIR=/repo/data
+      - NOTES_DIR=/repo/data/notes
+      - SCREENSHOTS_DIR=/repo/data/screenshots
       - PORT=5173
     develop:
       watch:

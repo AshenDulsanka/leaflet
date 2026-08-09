@@ -70,7 +70,13 @@ The current UI uses a few consistent interaction rules:
 
 ## Sync and Deployment
 
-Git sync expects a real repository with a configured remote. The app runs either through Docker or directly on Node.js 22, but the data model is the same in both cases because notes and the database live under `data/`.
+Git sync expects a real repository with a configured remote. Docker mounts the
+host repository as one worktree at `/repo`; mounting only `.git` and `data/`
+would make Git compare the host index against an incomplete image filesystem.
+Container Git commands normalize Windows line endings without changing the host
+Git configuration. The app runs either through Docker or directly on Node.js 22,
+but the data model is the same in both cases because notes and the database live
+under `data/`.
 
 ## Related Docs
 
