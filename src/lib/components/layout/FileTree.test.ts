@@ -190,6 +190,66 @@ describe("FileTree drag and drop", () => {
     expect(onMoveItem).toHaveBeenCalledWith("folder/note.md", "");
   });
 
+  it("outdents an item when dropped on its direct parent folder", async () => {
+    const onMoveItem = vi.fn();
+
+    renderTree(
+      [
+        {
+          name: "group",
+          path: "group",
+          type: "folder",
+          children: [
+            {
+              name: "section",
+              path: "group/section",
+              type: "folder",
+              children: [
+                {
+                  name: "note",
+                  path: "group/section/note.md",
+                  type: "file",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      { onMoveItem },
+    );
+
+    await fireEvent.click(screen.getByRole("button", { name: "group" }));
+    await fireEvent.click(screen.getByRole("button", { name: "section" }));
+
+    const parentRow = document.querySelector(
+      '[data-filetree-row-path="group/section"]',
+    ) as HTMLElement;
+    const dataTransfer = createDataTransfer("group/section/note.md");
+    (globalThis as Record<string, unknown>)[DRAG_SOURCE_KEY] =
+      "group/section/note.md";
+
+    mockRect(parentRow.querySelector("button") as HTMLElement, 0, 100);
+
+    await dispatchDragEvent(
+      parentRow.querySelector("button") as HTMLElement,
+      "dragover",
+      dataTransfer,
+      50,
+    );
+
+    expect(parentRow.getAttribute("data-filetree-drop-intent")).toBe("outdent");
+
+    await dispatchDragEvent(
+      parentRow.querySelector("button") as HTMLElement,
+      "drop",
+      dataTransfer,
+      50,
+    );
+
+    expect(onMoveItem).toHaveBeenCalledTimes(1);
+    expect(onMoveItem).toHaveBeenCalledWith("group/section/note.md", "group");
+  });
+
   it("renders nested children with correct visual indentation", async () => {
     renderTree([
       {

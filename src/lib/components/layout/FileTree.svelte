@@ -57,6 +57,7 @@
 
   // Drag-and-drop: highlight folder target or root zones while dragging
   let dropTargetPath = $state<string | null>(null);
+  let outdentTargetPath = $state<string | null>(null);
 
   // Edge drop zone indicator (top/bottom of the list)
   let edgeDropActive = $state<'top' | 'bottom' | null>(null);
@@ -107,6 +108,7 @@
     document.body.classList.remove(DRAG_BODY_CLASS);
     reorderDragOver = null;
     dropTargetPath = null;
+    outdentTargetPath = null;
     edgeDropActive = null;
   }
 
@@ -129,14 +131,25 @@
       if (isFirstNode && pct < ROOT_EDGE) {
         reorderDragOver = { path: node.path, position: 'before' };
         dropTargetPath = null;
+        outdentTargetPath = null;
         return;
       }
       if (isLastNode && pct > 1 - ROOT_EDGE) {
         reorderDragOver = { path: node.path, position: 'after' };
         dropTargetPath = null;
+        outdentTargetPath = null;
         return;
       }
     }
+
+    if (getDirname(fromPath) === node.path) {
+      outdentTargetPath = node.path;
+      dropTargetPath = null;
+      reorderDragOver = null;
+      return;
+    }
+
+    outdentTargetPath = null;
 
     const sameSiblings = getDirname(fromPath) === getDirname(node.path);
     if (sameSiblings && onReorderNotes) {
@@ -159,6 +172,7 @@
   function handleFolderDragLeave(e: DragEvent) {
     if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) {
       dropTargetPath = null;
+      outdentTargetPath = null;
       reorderDragOver = null;
     }
   }
@@ -170,6 +184,7 @@
     try {
       const fromPath = getDragSourcePathFromEvent(e);
       dropTargetPath = null;
+      outdentTargetPath = null;
       reorderDragOver = null;
 
       if (!fromPath || fromPath === node.path) return;
@@ -188,6 +203,11 @@
           onMoveItem?.(fromPath, '');
           return;
         }
+      }
+
+      if (getDirname(fromPath) === node.path) {
+        onMoveItem?.(fromPath, getDirname(node.path));
+        return;
       }
 
       const sameSiblings = getDirname(fromPath) === getDirname(node.path);
@@ -581,8 +601,17 @@
     {#if node.type === 'folder'}
       <!-- Folder row with drop target and reorder support -->
       <div
-        class="rounded {dropTargetPath === node.path ? 'ring-1 ring-primary/60 bg-primary/5' : ''}"
+        class="rounded transition-colors {outdentTargetPath === node.path
+          ? 'bg-primary/10 ring-2 ring-primary/70'
+          : dropTargetPath === node.path
+            ? 'bg-primary/5 ring-1 ring-primary/60'
+            : ''}"
         data-filetree-row-path={node.path}
+        data-filetree-drop-intent={outdentTargetPath === node.path
+          ? 'outdent'
+          : dropTargetPath === node.path
+            ? 'into'
+            : undefined}
       >
       <button
         class="flex w-full items-center gap-1.5 rounded px-2 py-0.5 text-left text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary

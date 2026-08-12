@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Sidebar now includes an Expand/Collapse all folders button, and new notes start with an `#` heading from the note name.
+- Sidebar now includes an Expand/Collapse all folders button, and new notes start with an `#` heading from the note name followed by their local creation date, a blank spacer, and a separate writing line.
 
 ### Changed
 
@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- File-tree items can now be dragged onto their direct parent folder to move them outward by one level, with a clear outdent drop indicator.
+- Note moves now reject occupied destinations instead of overwriting existing files on Linux, and the file tree reports the conflict after restoring its state.
+- WYSIWYG typing at the right edge of inline code now exits the code mark instead of extending it into following text.
 - Docker Git pulls now use the complete host worktree and portable line-ending
   normalization, preventing clean Windows note files from appearing modified in
   the Linux container; sync status now scans only syncable data and avoids

@@ -170,11 +170,9 @@ function assertValidMovePath(path: string, label: string): void {
   }
 }
 
-/** Rename or move a note */
-export async function moveNote(
-  fromPath: string,
-  toPath: string,
-): Promise<void> {
+let pendingMove: Promise<void> = Promise.resolve();
+
+async function performMove(fromPath: string, toPath: string): Promise<void> {
   assertValidMovePath(fromPath, "source");
   assertValidMovePath(toPath, "destination");
 
@@ -185,8 +183,28 @@ export async function moveNote(
     return;
   }
 
+  try {
+    await fs.lstat(to);
+    const conflict = new Error(
+      "Destination already exists",
+    ) as NodeJS.ErrnoException;
+    conflict.code = "EEXIST";
+    throw conflict;
+  } catch (err) {
+    if (!(err instanceof Error) || !("code" in err) || err.code !== "ENOENT") {
+      throw err;
+    }
+  }
+
   await fs.mkdir(dirname(to), { recursive: true });
   await fs.rename(from, to);
+}
+
+/** Rename or move a note without allowing concurrent destination clobbers. */
+export function moveNote(fromPath: string, toPath: string): Promise<void> {
+  const move = pendingMove.then(() => performMove(fromPath, toPath));
+  pendingMove = move.catch(() => undefined);
+  return move;
 }
 
 /**

@@ -42,6 +42,7 @@
     migrateWorkspacePath
   } from '$lib/utils/path-utils';
   import { applyMove, applyReorder, flattenTree, findNoteByName } from '$lib/utils/tree-utils';
+  import { buildNewNoteContent } from '$lib/utils/new-note';
 
   interface EditorApi {
     insertText: (text: string) => void;
@@ -624,12 +625,6 @@
     await loadTree(activeWorkspace?.notes_folder ?? '', { force: true });
   }
 
-  function buildNewNoteContent(path: string, initialContent?: string): string {
-    const title = path.split('/').pop()?.replace(/\.md$/i, '') ?? 'Untitled';
-    const body = initialContent?.trimStart() ?? '';
-    return `# ${title}\n\n${body}`;
-  }
-
   async function deleteFile(path: string) {
     const resolvedPath = resolveWorkspacePath(path);
     beginTreeWrite();
@@ -695,6 +690,9 @@
       if (res.ok) {
         moveSuccess = true;
       } else {
+        if (res.status === 409) {
+          showError(`"${filename}" already exists in that folder.`);
+        }
         await loadTree(activeWorkspace?.notes_folder ?? '', { force: true });
       }
     } catch {

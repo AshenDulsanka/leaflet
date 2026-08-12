@@ -18,6 +18,8 @@
   import { uploadAndInsert as _uploadAndInsert, isAllowedImageType } from "$lib/components/editor/editor-upload";
   import { WIKILINK_RE, buildWikilinkDecorations } from "$lib/components/editor/wikilink-decoration";
   import { type FindOptions, computeMatches as _computeMatches } from "$lib/components/editor/find-utils";
+  import { createInlineCodeBoundaryPlugin } from "$lib/components/editor/inline-code-boundary";
+  import { ensureTrailingBlankParagraph } from "$lib/components/editor/trailing-blank-paragraph";
 
   interface EditorApi {
     insertText: (text: string) => void;
@@ -275,12 +277,13 @@
     });
 
     await crepeEditor.create();
+    const pmv = crepeEditor.editor.ctx.get(editorViewCtx);
+    ensureTrailingBlankParagraph(pmv, internalContent);
     editorReady = true;
 
     // Wire wikilink autocomplete trigger onto the ProseMirror view DOM
     try {
-      const pview = crepeEditor.editor.ctx.get(editorViewCtx);
-      viewListenerDom = pview.dom as HTMLElement;
+      viewListenerDom = pmv.dom as HTMLElement;
       viewKeyupRef = () => checkAndUpdateWikilinkDropdown();
       viewInputRef = () => checkAndUpdateWikilinkDropdown();
       viewKeydownRef = (e: KeyboardEvent) => handleWikilinkDropdownKey(e);
@@ -295,7 +298,6 @@
 
     // Inject wikilink decoration plugin via ProseMirror state.reconfigure()
     // using Milkdown's own ProseMirror re-export surface.
-    const pmv = crepeEditor.editor.ctx.get(editorViewCtx);
     const wikilinkKey = new PluginKey<DecorationSet>("wikilink-highlight");
     const wikilinkPlugin = new Plugin({
       key: wikilinkKey,
@@ -315,7 +317,11 @@
       },
     });
     const newState = pmv.state.reconfigure({
-      plugins: [...pmv.state.plugins, wikilinkPlugin],
+      plugins: [
+        ...pmv.state.plugins,
+        wikilinkPlugin,
+        createInlineCodeBoundaryPlugin(),
+      ],
     });
     pmv.updateState(newState);
   }
