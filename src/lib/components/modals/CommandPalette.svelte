@@ -192,16 +192,18 @@
     </div>
 
     {#if mode === 'commands'}
-      <!-- CVSS Calculator quick action -->
-      <div class="border-b border-border/50 px-3 py-2">
-        <button
-          class="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-          onclick={() => { onOpenCvss?.(); onClose(); }}
-        >
-          <ShieldAlert size={13} class="shrink-0" />
-          Open CVSS Calculator
-        </button>
-      </div>
+      {#if onOpenCvss}
+        <!-- CVSS Calculator quick action -->
+        <div class="border-b border-border/50 px-3 py-2">
+          <button
+            class="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            onclick={() => { onOpenCvss(); onClose(); }}
+          >
+            <ShieldAlert size={13} class="shrink-0" />
+            Open CVSS Calculator
+          </button>
+        </div>
+      {/if}
 
       <!-- Category filter chips -->
       <div class="flex gap-1 overflow-x-auto px-3 py-2">

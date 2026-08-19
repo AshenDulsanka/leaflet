@@ -248,7 +248,7 @@
 
     <!-- Engagement: CVSS Calculator -->
     <button
-      title="CVSS Calculator (Ctrl+Shift+V)"
+      title="CVSS Calculator"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
       onclick={onOpenCvssCalculator}
       disabled={!hasWorkspace}
