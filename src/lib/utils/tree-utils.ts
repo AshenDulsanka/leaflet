@@ -99,6 +99,32 @@ export function applyReorder(
   }));
 }
 
+/** Return sibling paths with the target node moved to the end. */
+export function getSiblingPathsWithTargetLast(
+  nodes: FileNode[],
+  targetPath: string,
+): string[] | null {
+  if (nodes.some((node) => node.path === targetPath)) {
+    return [
+      ...nodes
+        .map((node) => node.path)
+        .filter((nodePath) => nodePath !== targetPath),
+      targetPath,
+    ];
+  }
+
+  for (const node of nodes) {
+    if (!node.children) continue;
+    const siblingPaths = getSiblingPathsWithTargetLast(
+      node.children,
+      targetPath,
+    );
+    if (siblingPaths) return siblingPaths;
+  }
+
+  return null;
+}
+
 /**
  * Flatten all file paths in the tree (folders excluded).
  * Used for wikilink autocomplete suggestions.

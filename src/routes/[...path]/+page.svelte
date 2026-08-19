@@ -41,7 +41,7 @@
     isPathWithinWorkspace as _isPathWithinWorkspace,
     migrateWorkspacePath
   } from '$lib/utils/path-utils';
-  import { applyMove, applyReorder, flattenTree, findNoteByName } from '$lib/utils/tree-utils';
+  import { applyMove, applyReorder, flattenTree, findNoteByName, getSiblingPathsWithTargetLast } from '$lib/utils/tree-utils';
   import { buildNewNoteContent } from '$lib/utils/new-note';
 
   interface EditorApi {
@@ -106,6 +106,7 @@
   let backlinksOpen = $state(false);
   let screenshotsOpen = $state(false);
   let screenshotVersion = $state(0);
+  let syncRefreshSignal = $state(0);
   let exportOpen = $state(false);
   let hostTrackerOpen = $state(false);
   let credentialVaultOpen = $state(false);
@@ -176,6 +177,10 @@
   let showSmallScreenWarning = $state(false);
   let treeLoadRequestId = $state(0);
   let treeWriteDepth = $state(0);
+
+  function hasPentestWorkspace(): boolean {
+    return activeWorkspace?.type === 'pentest';
+  }
 
   function beginTreeWrite(): void {
     treeWriteDepth += 1;
@@ -373,7 +378,23 @@
   $effect(() => { if (findingsTrackerOpen) { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; snippetsOpen = false; operationLogOpen = false; cvssOpen = false; } });
   $effect(() => { if (topologyOpen) { methodologyOpen = false; aiChatOpen = false; attackChainOpen = false; graphOpen = false; } });
 
+  $effect(() => {
+    if (activeWorkspace?.preset !== 'cpts') methodologyOpen = false;
+    if (hasPentestWorkspace()) return;
+    hostTrackerOpen = false;
+    credentialVaultOpen = false;
+    flagTrackerOpen = false;
+    snippetsOpen = false;
+    attackChainOpen = false;
+    operationLogOpen = false;
+    cvssOpen = false;
+    findingsTrackerOpen = false;
+    topologyOpen = false;
+  });
+
   function toggleRightPanel(panel: 'screenshots' | 'hosttracker' | 'credvault' | 'flagtracker' | 'snippets' | 'oplog' | 'cvss' | 'findings' | 'backlinks'): void {
+    if (panel !== 'screenshots' && panel !== 'backlinks' && !hasPentestWorkspace()) return;
+
     const isCurrentlyOpen =
       (panel === 'screenshots' && screenshotsOpen) ||
       (panel === 'hosttracker' && hostTrackerOpen) ||
@@ -571,11 +592,15 @@
     isSaving = true;
     try {
       const resolvedPath = resolveWorkspacePath(snapshot.filePath, snapshot.workspaceNotesFolder);
-      await fetch(`/api/notes/${encodePathForUrl(resolvedPath)}`, {
+      const response = await fetch(`/api/notes/${encodePathForUrl(resolvedPath)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: snapshot.content })
       });
+      if (!response.ok) {
+        throw new Error('Failed to save file');
+      }
+      syncRefreshSignal += 1;
 
       const isCurrentFile = activeFile === snapshot.filePath;
       const isCurrentWorkspace = (activeWorkspace?.notes_folder ?? null) === snapshot.workspaceNotesFolder;
@@ -623,6 +648,11 @@
     }
 
     await loadTree(activeWorkspace?.notes_folder ?? '', { force: true });
+
+    const siblingPaths = getSiblingPathsWithTargetLast(tree, fullPath);
+    if (siblingPaths) {
+      await reorderNotes(siblingPaths);
+    }
   }
 
   async function deleteFile(path: string) {
@@ -802,15 +832,11 @@
       e.preventDefault();
       graphOpen = !graphOpen;
     }
-    if (e.ctrlKey && e.shiftKey && e.key === 'V') {
-      e.preventDefault();
-      toggleRightPanel('cvss');
-    }
-    if (e.ctrlKey && e.shiftKey && e.key === 'F') {
+    if (hasPentestWorkspace() && e.ctrlKey && e.shiftKey && e.key === 'F') {
       e.preventDefault();
       toggleRightPanel('findings');
     }
-    if (e.ctrlKey && e.shiftKey && e.key === 'T') {
+    if (hasPentestWorkspace() && e.ctrlKey && e.shiftKey && e.key === 'T') {
       e.preventDefault();
       topologyOpen = !topologyOpen;
     }
@@ -901,11 +927,11 @@
     onOpenCredentialVault={() => toggleRightPanel('credvault')}
     onOpenFlagTracker={() => toggleRightPanel('flagtracker')}
     onOpenSnippets={() => toggleRightPanel('snippets')}
-    onOpenAttackChain={() => (attackChainOpen = !attackChainOpen)}
+    onOpenAttackChain={() => { if (hasPentestWorkspace()) attackChainOpen = !attackChainOpen; }}
     onOpenOperationLog={() => toggleRightPanel('oplog')}
     onOpenCvssCalculator={() => toggleRightPanel('cvss')}
     onOpenFindingsTracker={() => toggleRightPanel('findings')}
-    onOpenTopology={() => (topologyOpen = !topologyOpen)}
+    onOpenTopology={() => { if (hasPentestWorkspace()) topologyOpen = !topologyOpen; }}
   />
 
   <div class="flex flex-1 overflow-hidden">
@@ -914,6 +940,7 @@
       {activeFile}
       bind:collapsed={sidebarCollapsed}
       {workspaces}
+      {syncRefreshSignal}
       {activeWorkspace}
       onOpenFile={openFile}
       onCreateFile={(path) => createFile(path, 'file')}
@@ -1026,7 +1053,7 @@
       />
     {/if}
 
-    {#if hostTrackerOpen}
+    {#if hasPentestWorkspace() && hostTrackerOpen}
       <HostTrackerPanel
         workspaceId={activeWorkspace?.id ?? null}
         onClose={() => (hostTrackerOpen = false)}
@@ -1034,7 +1061,7 @@
       />
     {/if}
 
-    {#if credentialVaultOpen}
+    {#if hasPentestWorkspace() && credentialVaultOpen}
       <CredentialVaultPanel
         workspaceId={activeWorkspace?.id ?? null}
         onClose={() => (credentialVaultOpen = false)}
@@ -1042,7 +1069,7 @@
       />
     {/if}
 
-    {#if flagTrackerOpen}
+    {#if hasPentestWorkspace() && flagTrackerOpen}
       <FlagTrackerPanel
         workspaceId={activeWorkspace?.id ?? null}
         totalFlags={activeWorkspace?.total_flags ?? 0}
@@ -1052,7 +1079,7 @@
       />
     {/if}
 
-    {#if snippetsOpen}
+    {#if hasPentestWorkspace() && snippetsOpen}
       <CommandSnippetsPanel
         workspaceId={activeWorkspace?.id ?? null}
         onClose={() => (snippetsOpen = false)}
@@ -1061,7 +1088,7 @@
       />
     {/if}
 
-    {#if operationLogOpen}
+    {#if hasPentestWorkspace() && operationLogOpen}
       <OperationLogPanel
         workspaceId={activeWorkspace?.id ?? null}
         onClose={() => (operationLogOpen = false)}
@@ -1069,14 +1096,14 @@
       />
     {/if}
 
-    {#if cvssOpen}
+    {#if hasPentestWorkspace() && cvssOpen}
       <CvssCalculatorPanel
         onClose={() => (cvssOpen = false)}
         onInsert={(text) => { insertIntoEditor?.(text); }}
       />
     {/if}
 
-    {#if findingsTrackerOpen}
+    {#if hasPentestWorkspace() && findingsTrackerOpen}
       <FindingsTrackerPanel
         workspaceId={activeWorkspace?.id ?? null}
         onClose={() => (findingsTrackerOpen = false)}
@@ -1087,7 +1114,7 @@
 
   </div>
 
-  {#if attackChainOpen}
+  {#if hasPentestWorkspace() && attackChainOpen}
     <AttackChainPanel
       workspaceId={activeWorkspace?.id ?? null}
       onClose={() => (attackChainOpen = false)}
@@ -1095,7 +1122,7 @@
     />
   {/if}
 
-  {#if topologyOpen}
+  {#if hasPentestWorkspace() && topologyOpen}
     <NetworkTopologyPanel
       workspaceId={activeWorkspace?.id ?? null}
       onClose={() => (topologyOpen = false)}
@@ -1119,11 +1146,11 @@
       workspaceId={activeWorkspace?.id}
       currentContent={activeContent}
       onInsert={(text) => { insertIntoEditor?.(text); }}
-      onOpenCvss={() => (cvssOpen = true)}
+      onOpenCvss={hasPentestWorkspace() ? () => toggleRightPanel('cvss') : undefined}
     />
   {/if}
 
-  {#if methodologyOpen}
+  {#if activeWorkspace?.preset === 'cpts' && methodologyOpen}
     <MethodologyPanel onClose={() => (methodologyOpen = false)} />
   {/if}
 
