@@ -614,6 +614,7 @@
             : undefined}
       >
       <button
+        title={node.name}
         class="flex w-full items-center gap-1.5 rounded px-2 py-0.5 text-left text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary
                {reorderDragOver?.path === node.path && reorderDragOver.position === 'before' ? 'border-t-2 border-blue-500' : ''}
                {reorderDragOver?.path === node.path && reorderDragOver.position === 'after' ? 'border-b-2 border-blue-500' : ''}"
@@ -688,6 +689,7 @@
       >
         <button
           type="button"
+          title={node.name}
           class="flex min-w-0 flex-1 items-center gap-1.5 rounded px-2 py-0 text-left text-sm"
           style="padding-left: {depth * INDENT_PX + 26}px"
           onclick={() => onOpenFile(node.path)}
