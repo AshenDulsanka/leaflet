@@ -356,6 +356,8 @@ body {
 .dark .prose {
   --tw-prose-body: hsl(var(--foreground));
   --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-counters: hsl(var(--foreground));
+  --tw-prose-bullets: hsl(var(--foreground));
   --tw-prose-code: hsl(var(--foreground));
   --tw-prose-pre-bg: hsl(var(--secondary));
   --tw-prose-quotes: hsl(var(--muted-foreground));

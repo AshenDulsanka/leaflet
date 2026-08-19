@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Ordered and unordered list markers now remain clearly visible in the dark-mode WYSIWYG editor.
+
+- Git push control now refreshes after note autosaves, so local edits enable push without a page reload.
+
+- `Ctrl+Shift+V` now keeps its native paste-as-plain-text behavior, and pentest-only tools can no longer open from shortcuts, the command palette, or stale panel state in general workspaces.
+
+- Newly created notes and folders now stay at the bottom of their parent in the file tree instead of being repositioned alphabetically.
 - File-tree items can now be dragged onto their direct parent folder to move them outward by one level, with a clear outdent drop indicator.
 - Note moves now reject occupied destinations instead of overwriting existing files on Linux, and the file tree reports the conflict after restoring its state.
 - WYSIWYG typing at the right edge of inline code now exits the code mark instead of extending it into following text.
