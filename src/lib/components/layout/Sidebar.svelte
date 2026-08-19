@@ -32,6 +32,7 @@
     onSelectWorkspace?: (ws: Workspace) => void;
     onCreateWorkspace?: () => void;
     onPullSuccess?: () => void;
+    syncRefreshSignal?: number;
     onDeleteWorkspace?: (id: string) => void;
     onRenameWorkspace?: (id: string, newName: string) => void;
     onReorderWorkspaces?: (reordered: Workspace[]) => void;
@@ -39,7 +40,7 @@
     onReorderNotes?: (orderedPaths: string[]) => void;
   }
 
-  let { tree, activeFile, collapsed = $bindable(false), workspaces = [], activeWorkspace = null, onOpenFile, onCreateFile, onCreateFolder, onDeleteItem, onRenameItem, onMoveItem, onSelectWorkspace, onCreateWorkspace, onPullSuccess, onDeleteWorkspace, onRenameWorkspace, onReorderWorkspaces, onNewNoteInFolder, onReorderNotes }: Props = $props();
+  let { tree, activeFile, collapsed = $bindable(false), workspaces = [], activeWorkspace = null, onOpenFile, onCreateFile, onCreateFolder, onDeleteItem, onRenameItem, onMoveItem, onSelectWorkspace, onCreateWorkspace, onPullSuccess, syncRefreshSignal = 0, onDeleteWorkspace, onRenameWorkspace, onReorderWorkspaces, onNewNoteInFolder, onReorderNotes }: Props = $props();
 
   // Intercept delete/rename to keep pin list in sync.
   function handleDeleteItem(path: string) {
@@ -178,7 +179,7 @@
     {#if !collapsed}
       <span class="text-xs font-medium tracking-widest text-muted-foreground uppercase">Notes</span>
       <div class="ml-auto flex items-center gap-0.5">
-        <SyncButton {onPullSuccess} />
+        <SyncButton {onPullSuccess} refreshSignal={syncRefreshSignal} />
         <button
           title={expandAllOpen ? 'Collapse all folders' : 'Expand all folders'}
           onclick={toggleAllFolders}

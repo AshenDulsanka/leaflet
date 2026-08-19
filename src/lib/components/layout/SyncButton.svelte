@@ -18,15 +18,17 @@
 
   interface Props {
     onPullSuccess?: () => void;
+    refreshSignal?: number;
   }
 
-  let { onPullSuccess }: Props = $props();
+  let { onPullSuccess, refreshSignal = 0 }: Props = $props();
 
   let action = $state<SyncAction>('idle');
   let notifiedMissingRepo = $state(false);
   let hasStatusSnapshot = $state(false);
   let statusRefreshError = $state<string | null>(null);
   let statusInitialized = false;
+  let previousRefreshSignal = 0;
 
   let syncState = $state<SyncState>({
     initialized: false,
@@ -150,10 +152,20 @@
   const shouldRetryStatus = $derived(!hasStatusSnapshot || statusRefreshError !== null);
 
   $effect(() => {
-    if (statusInitialized) {
+    const nextRefreshSignal = refreshSignal;
+
+    if (!statusInitialized) {
+      statusInitialized = true;
+      previousRefreshSignal = nextRefreshSignal;
+      void refreshStatus(false);
       return;
     }
-    statusInitialized = true;
+
+    if (nextRefreshSignal === previousRefreshSignal) {
+      return;
+    }
+
+    previousRefreshSignal = nextRefreshSignal;
     void refreshStatus(false);
   });
 
