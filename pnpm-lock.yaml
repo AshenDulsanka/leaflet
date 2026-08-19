@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  "@milkdown/crepe@7.21.1": ffaef2cf03e14a41a128d75f0aa1a55cd17a065db63a0897c3db4bade361535e
+
 importers:
   .:
     dependencies:
@@ -33,7 +36,7 @@ importers:
         version: 7.21.1
       "@milkdown/crepe":
         specifier: ^7.6.3
-        version: 7.21.1(prosemirror-model@1.25.7)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(typescript@5.9.3)
+        version: 7.21.1(patch_hash=ffaef2cf03e14a41a128d75f0aa1a55cd17a065db63a0897c3db4bade361535e)(prosemirror-model@1.25.7)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(typescript@5.9.3)
       "@milkdown/kit":
         specifier: ^7.20.0
         version: 7.21.1(@codemirror/language@6.12.3)(@codemirror/state@6.6.0)(@codemirror/view@6.43.0)(typescript@5.9.3)
@@ -6979,7 +6982,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  "@milkdown/crepe@7.21.1(prosemirror-model@1.25.7)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(typescript@5.9.3)":
+  "@milkdown/crepe@7.21.1(patch_hash=ffaef2cf03e14a41a128d75f0aa1a55cd17a065db63a0897c3db4bade361535e)(prosemirror-model@1.25.7)(prosemirror-state@1.4.4)(prosemirror-view@1.41.8)(typescript@5.9.3)":
     dependencies:
       "@codemirror/commands": 6.10.3
       "@codemirror/language": 6.12.3

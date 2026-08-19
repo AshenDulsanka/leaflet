@@ -10,12 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Sidebar now includes an Expand/Collapse all folders button, and new notes start with an `#` heading from the note name followed by their local creation date, a blank spacer, and a separate writing line.
+- Hovering a file or folder in the sidebar now shows its full name.
 
 ### Changed
 
 - Sidebar collapse/expand shortcut changed from `Ctrl+B` to `Ctrl+Shift+L` so editor bold remains available.
 
 ### Fixed
+
+- Slash-command menu now opens after whitespace within existing paragraph text, and running a command preserves text before the slash.
 
 - Ordered and unordered list markers now remain clearly visible in the dark-mode WYSIWYG editor.
 

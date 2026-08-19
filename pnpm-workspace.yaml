@@ -7,3 +7,5 @@ minimumReleaseAgeExclude:
   - esbuild@0.24.3
   - cookie@0.7.0
   - drizzle-orm@0.45.2
+patchedDependencies:
+  "@milkdown/crepe@7.21.1": patches/@milkdown__crepe@7.21.1.patch

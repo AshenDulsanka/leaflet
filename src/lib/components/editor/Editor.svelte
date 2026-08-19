@@ -242,7 +242,7 @@
                         resolvedPos.parentOffset,
                       );
                       // If block-edit left a slash command remnant (e.g. "/w"), remove it ourselves
-                      const slashRemnant = textBefore.match(/\/\w+$/);
+                      const slashRemnant = textBefore.match(/\/[^\s/]*$/);
                       const deleteFrom = slashRemnant
                         ? from - slashRemnant[0].length
                         : from;

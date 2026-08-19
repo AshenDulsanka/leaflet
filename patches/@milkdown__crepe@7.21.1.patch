@@ -1,0 +1,182 @@
+diff --git a/lib/esm/index.js b/lib/esm/index.js
+index d014549520979c5a2ff75e420ff7df9ded869c93..db29a7232c5548032a6a881120a3c4bec07046c1 100644
+--- a/lib/esm/index.js
++++ b/lib/esm/index.js
+@@ -2220,6 +2220,14 @@ class GroupBuilder {
+ _groups = new WeakMap();
+ _getGroupInstance = new WeakMap();
+ 
++function clearSlashQuery(ctx) {
++  const view = ctx.get(editorViewCtx);
++  const { $from, from } = view.state.selection;
++  const textBefore = $from.parent.textBetween(0, $from.parentOffset, void 0, "\uFFFC");
++  const slashQuery = textBefore.match(/(?:^|\s)(\/[^\s\/]*)$/)?.[1];
++  if (!slashQuery) return;
++  view.dispatch(view.state.tr.delete(from - slashQuery.length, from));
++}
+ function getGroups$2(filter, config, ctx) {
+   var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K, _L, _M, _N, _O, _P, _Q, _R, _S, _T, _U, _V, _W, _X, _Y, _Z, __, _$, _aa, _ba, _ca, _da, _ea, _fa, _ga, _ha, _ia, _ja, _ka, _la, _ma, _na, _oa, _pa, _qa, _ra, _sa, _ta, _ua, _va, _wa, _xa, _ya, _za, _Aa, _Ba, _Ca, _Da, _Ea, _Fa, _Ga, _Ha, _Ia, _Ja, _Ka, _La, _Ma, _Na, _Oa, _Pa, _Qa, _Ra, _Sa, _Ta, _Ua, _Va, _Wa, _Xa, _Ya, _Za, __a, _$a, _ab, _bb, _cb, _db, _eb, _fb, _gb, _hb, _ib, _jb, _kb;
+   const flags = ctx && useCrepeFeatures(ctx).get();
+@@ -2239,7 +2247,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const paragraph = paragraphSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: paragraph
+           });
+@@ -2253,7 +2261,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2270,7 +2278,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2287,7 +2295,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2304,7 +2312,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2321,7 +2329,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2338,7 +2346,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const heading = headingSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: heading,
+             attrs: {
+@@ -2355,7 +2363,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const blockquote = blockquoteSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(wrapInBlockTypeCommand.key, {
+             nodeType: blockquote
+           });
+@@ -2369,7 +2377,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const hr = hrSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(addBlockTypeCommand.key, {
+             nodeType: hr
+           });
+@@ -2389,7 +2397,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const bulletList = bulletListSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(wrapInBlockTypeCommand.key, {
+             nodeType: bulletList
+           });
+@@ -2403,7 +2411,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const orderedList = orderedListSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(wrapInBlockTypeCommand.key, {
+             nodeType: orderedList
+           });
+@@ -2417,7 +2425,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const listItem = listItemSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(wrapInBlockTypeCommand.key, {
+             nodeType: listItem,
+             attrs: { checked: false }
+@@ -2438,7 +2446,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const imageBlock = imageBlockSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(addBlockTypeCommand.key, {
+             nodeType: imageBlock
+           });
+@@ -2452,7 +2460,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const codeBlock = codeBlockSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(setBlockTypeCommand.key, {
+             nodeType: codeBlock
+           });
+@@ -2466,7 +2474,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const view = ctx2.get(editorViewCtx);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           const { from } = view.state.selection;
+           commands.call(addBlockTypeCommand.key, {
+             nodeType: createTable(ctx2, 3, 3)
+@@ -2484,7 +2492,7 @@ function getGroups$2(filter, config, ctx) {
+         onRun: (ctx2) => {
+           const commands = ctx2.get(commandsCtx);
+           const codeBlock = codeBlockSchema.type(ctx2);
+-          commands.call(clearTextInCurrentBlockCommand.key);
++          clearSlashQuery(ctx2);
+           commands.call(addBlockTypeCommand.key, {
+             nodeType: codeBlock,
+             attrs: { language: "LaTeX" }
+@@ -2761,7 +2769,8 @@ class MenuView {
+           return false;
+         }
+         const pos = __privateGet$5(self, _programmaticallyPos);
+-        filter.value = currentText.startsWith("/") ? currentText.slice(1) : currentText;
++        const slashQuery = currentText.match(/(?:^|\s)\/([^\s\/]*)$/);
++        filter.value = slashQuery ? slashQuery[1] : "";
+         if (typeof pos === "number") {
+           const maxSize = view2.state.doc.nodeSize - 2;
+           const validPos = Math.min(pos, maxSize);
+@@ -2771,7 +2780,7 @@ class MenuView {
+           }
+           return true;
+         }
+-        if (!currentText.startsWith("/")) return false;
++        if (!slashQuery) return false;
+         return true;
+       },
+       offset: 10
