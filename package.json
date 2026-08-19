@@ -1,6 +1,6 @@
 {
   "name": "leaflet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Self-hosted markdown note-taking app for general use and CTF/pentest engagements",
   "type": "module",
