@@ -653,6 +653,10 @@
     if (siblingPaths) {
       await reorderNotes(siblingPaths);
     }
+
+    if (type === 'file') {
+      await openFile(fullPath);
+    }
   }
 
   async function deleteFile(path: string) {

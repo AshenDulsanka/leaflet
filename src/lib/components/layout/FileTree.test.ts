@@ -275,3 +275,45 @@ describe("FileTree drag and drop", () => {
     expect(childButton.style.paddingLeft).toBe("42px");
   });
 });
+
+describe("FileTree folder expansion", () => {
+  it("keeps a manually collapsed folder closed when nodes refresh", async () => {
+    const folder: FileNode = {
+      name: "folder",
+      path: "folder",
+      type: "folder",
+      children: [{ name: "first", path: "folder/first.md", type: "file" }],
+    };
+    const view = render(FileTree, {
+      nodes: [folder],
+      activeFile: null,
+      depth: 0,
+      expandAllSignal: 1,
+      expandAllOpen: true,
+      onOpenFile: vi.fn(),
+      onCreateFile: vi.fn(),
+      onCreateFolder: vi.fn(),
+      onDeleteItem: vi.fn(),
+      onRenameItem: vi.fn(),
+    });
+
+    expect(screen.getByRole("button", { name: "first" })).toBeTruthy();
+    await fireEvent.click(screen.getByRole("button", { name: "folder" }));
+    expect(screen.queryByRole("button", { name: "first" })).toBeNull();
+
+    await view.rerender({
+      nodes: [
+        {
+          ...folder,
+          children: [
+            ...(folder.children ?? []),
+            { name: "second", path: "folder/second.md", type: "file" },
+          ],
+        },
+      ],
+    });
+
+    expect(screen.queryByRole("button", { name: "first" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "second" })).toBeNull();
+  });
+});

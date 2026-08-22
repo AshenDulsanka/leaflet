@@ -43,6 +43,7 @@
 
   // Track which folders are expanded
   let expanded = $state<Record<string, boolean>>({});
+  let handledExpandAllSignal = 0;
 
   function collectFolderPaths(items: FileNode[]): string[] {
     return items.flatMap((item) =>
@@ -51,7 +52,8 @@
   }
 
   $effect(() => {
-    if (expandAllSignal === 0) return;
+    if (expandAllSignal === 0 || expandAllSignal === handledExpandAllSignal) return;
+    handledExpandAllSignal = expandAllSignal;
     expanded = expandAllOpen ? Object.fromEntries(collectFolderPaths(nodes).map((path) => [path, true])) : {};
   });
 

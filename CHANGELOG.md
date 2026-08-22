@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Creating a note now opens it immediately without expanding unrelated file-tree folders.
+
 - Production Docker dependency installs now include pnpm patch files before running, preventing rebuilds from silently falling back to stale images.
 
 - Slash-command menu now opens after whitespace within existing paragraph text, and running a command preserves text before the slash.
