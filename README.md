@@ -186,7 +186,6 @@ git pull
 | `docs/ENGAGEMENT_TOOLS.md`                   | Host tracker, credential vault, flag tracker, findings, topology                                                          |
 | `docs/FEATURES.md`                           | End-user feature guide and UX conventions                                                                                 |
 | `docs/SECURITY.md`                           | Path traversal, validation, and secret-handling rules                                                                     |
-| `.agents/skills/coding-standards/SKILL.md`   | Code conventions for contributors and AI agents                                                                           |
 | `.agents/skills/git/SKILL.md`                | Git workflow routing for branches, commits, and pull requests                                                             |
 | `.agents/skills/git/steps/commit-conventions.md` | Commit message format and examples                                                                                   |
 | `.agents/skills/git/steps/branch-conventions.md` | Branch naming rules                                                                                                  |

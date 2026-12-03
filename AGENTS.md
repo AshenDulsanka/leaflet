@@ -6,7 +6,7 @@ This file defines how AI coding agents (Codex, Claude Code, etc.) should approac
 
 Before writing any code, read these files in order:
 
-1. `.agents/skills/coding-standards/SKILL.md` — TypeScript, Svelte 5, and general code conventions
+1. `E:\development\personal\personal-home\docs\coding-standards.md` — shared coding standards in personal-home
 2. `.agents/skills/git/SKILL.md` — Git workflow routing for branches, commits, and pull requests
 3. `.agents/skills/git/steps/commit-conventions.md` — commit message format and scope list
 4. `.agents/skills/git/steps/branch-conventions.md` — branch naming rules and lifecycle
@@ -77,7 +77,7 @@ leaflet/
 - Validate all file paths with `safePath()` before any `fs` operation (see `docs/SECURITY.md`).
 - Gate CPTS-specific features (e.g., Methodology panel) on `activeWorkspace.preset === 'cpts'`, not on `workspace.type`. Do not use `workspace.type` alone for fine-grained feature gating.
 - When adding a new engagement panel, implement the `uiMode: 'modal' | 'inline'` prop convention (default `'modal'`). In modal mode, add/edit forms must render as centered overlay dialogs; inline mode keeps forms expanding in-panel.
-- Follow `.agents/skills/coding-standards/SKILL.md` for naming, imports, error handling.
+- Follow the shared coding standards in personal-home (`E:\development\personal\personal-home\docs\coding-standards.md`) for naming, imports, error handling.
 - Follow `.agents/skills/git/SKILL.md` for Git workflow routing.
 - Follow `.agents/skills/git/steps/commit-conventions.md` for all commit messages.
 - Follow `.agents/skills/git/steps/branch-conventions.md` for branch naming.
@@ -111,7 +111,7 @@ For complex features, bug fixes, or multi-file changes, use the 8-agent orchestr
 | **Planner**          | Researches codebase and produces ordered implementation steps         |
 | **Coder**            | Implements TypeScript, SvelteKit routes, server-side logic            |
 | **Designer**         | Writes Svelte 5 components and Tailwind UI                            |
-| **Code Reviewer**    | Audits code quality against coding-standards/SKILL.md                 |
+| **Code Reviewer**    | Audits code quality against shared coding standards in personal-home  |
 | **Security Auditor** | Audits for path traversal, SQL injection, XSS, and secret leaks       |
 | **Test Writer**      | Writes Vitest unit tests for `src/lib/server/`                        |
 | **Docs Updater**     | Updates CHANGELOG.md, AGENTS.md, README.md                            |
