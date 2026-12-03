@@ -6,7 +6,7 @@ This file defines how AI coding agents (Codex, Claude Code, etc.) should approac
 
 Before writing any code, read these files in order:
 
-1. `E:\development\personal\personal-home\docs\coding-standards.md` — shared coding standards in personal-home
+1. [`personal-home/docs/coding-standards.md`](https://github.com/AshenDulsanka/personal-home/blob/main/docs/coding-standards.md) (local copy: `E:\development\personal\personal-home\docs\coding-standards.md`) — shared coding standards in personal-home
 2. `.agents/skills/git/SKILL.md` — Git workflow routing for branches, commits, and pull requests
 3. `.agents/skills/git/steps/commit-conventions.md` — commit message format and scope list
 4. `.agents/skills/git/steps/branch-conventions.md` — branch naming rules and lifecycle
@@ -77,7 +77,7 @@ leaflet/
 - Validate all file paths with `safePath()` before any `fs` operation (see `docs/SECURITY.md`).
 - Gate CPTS-specific features (e.g., Methodology panel) on `activeWorkspace.preset === 'cpts'`, not on `workspace.type`. Do not use `workspace.type` alone for fine-grained feature gating.
 - When adding a new engagement panel, implement the `uiMode: 'modal' | 'inline'` prop convention (default `'modal'`). In modal mode, add/edit forms must render as centered overlay dialogs; inline mode keeps forms expanding in-panel.
-- Follow the shared coding standards in personal-home (`E:\development\personal\personal-home\docs\coding-standards.md`) for naming, imports, error handling.
+- Follow the shared coding standards in personal-home ([`personal-home/docs/coding-standards.md`](https://github.com/AshenDulsanka/personal-home/blob/main/docs/coding-standards.md) (local copy: `E:\development\personal\personal-home\docs\coding-standards.md`)) for naming, imports, error handling.
 - Follow `.agents/skills/git/SKILL.md` for Git workflow routing.
 - Follow `.agents/skills/git/steps/commit-conventions.md` for all commit messages.
 - Follow `.agents/skills/git/steps/branch-conventions.md` for branch naming.
@@ -134,3 +134,9 @@ pnpm check
 # Lint
 pnpm lint
 ```
+
+## Shared coding standards
+
+Coding standards shared by Ashen's repos live in the personal-home repo: [`docs/coding-standards.md`](https://github.com/AshenDulsanka/personal-home/blob/main/docs/coding-standards.md)
+(local copy: `E:\development\personal\personal-home\docs\coding-standards.md`). This repo's own rules in this file win where they differ.
+personal-home is private. If you cannot open it, follow this file and the conventions in the existing code.
