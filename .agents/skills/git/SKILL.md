@@ -15,12 +15,12 @@ Use this skill for any Git-facing work. Load only the step files needed for the 
 
 ## Routing
 
-| Task                                            | Load                                                       |
-| ----------------------------------------------- | ---------------------------------------------------------- |
-| Create or review branch name                    | `steps/branch-conventions.md`                              |
-| Write, amend, squash, or review commit messages | `steps/commit-conventions.md`                              |
-| Open, update, describe, or review PR            | `steps/pr-standards.md` plus `steps/commit-conventions.md` |
-| End-to-end Git workflow                         | all step files                                             |
+| Task | Load |
+|------|------|
+| Create or review branch name | `steps/branch-conventions.md` |
+| Write, amend, squash, or review commit messages | `steps/commit-conventions.md` |
+| Open, update, describe, or review PR | `steps/pr-standards.md` plus `steps/commit-conventions.md` |
+| End-to-end Git workflow | all step files |
 
 ## Rules
 
