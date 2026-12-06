@@ -63,7 +63,7 @@ function findMemoryVault(cwd) {
   return candidates.find((candidate) => {
     try {
       return require("fs").existsSync(path.join(cwd, candidate));
-    } catch (_) {
+    } catch {
       return false;
     }
   });
@@ -135,7 +135,7 @@ process.stdin.on("end", () => {
       );
       return;
     }
-  } catch (_) {
+  } catch {
     // Not a git repo or git unavailable — skip silently.
   }
 

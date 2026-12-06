@@ -60,7 +60,7 @@ process.stdin.on("end", () => {
         },
       }),
     );
-  } catch (_) {
+  } catch {
     process.stdout.write("{}");
   }
 });
