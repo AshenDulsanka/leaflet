@@ -6,12 +6,11 @@ Thank you for your interest in contributing. This guide covers everything you ne
 
 Read these documents in order:
 
-1. [`.agents/skills/coding-standards/SKILL.md`](.agents/skills/coding-standards/SKILL.md) - code conventions
-2. [`.agents/skills/git/SKILL.md`](.agents/skills/git/SKILL.md) - Git workflow routing
-3. [`.agents/skills/git/steps/commit-conventions.md`](.agents/skills/git/steps/commit-conventions.md) - commit message format
-4. [`.agents/skills/git/steps/branch-conventions.md`](.agents/skills/git/steps/branch-conventions.md) - branch naming
-5. [`.agents/skills/git/steps/pr-standards.md`](.agents/skills/git/steps/pr-standards.md) - pull request requirements
-6. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - how the codebase is structured
+1. [`.agents/skills/git/SKILL.md`](.agents/skills/git/SKILL.md) - Git workflow routing
+2. [`.agents/skills/git/steps/commit-conventions.md`](.agents/skills/git/steps/commit-conventions.md) - commit message format
+3. [`.agents/skills/git/steps/branch-conventions.md`](.agents/skills/git/steps/branch-conventions.md) - branch naming
+4. [`.agents/skills/git/steps/pr-standards.md`](.agents/skills/git/steps/pr-standards.md) - pull request requirements
+5. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - how the codebase is structured
 
 ## Development Setup
 
@@ -33,7 +32,7 @@ docker compose -f docker-compose.dev.yaml up --watch
 
 1. Create a GitHub issue for the work you intend to do.
 2. Cut a branch from `development` following `.agents/skills/git/steps/branch-conventions.md`.
-3. Make changes following `.agents/skills/coding-standards/SKILL.md`.
+3. Make changes following the conventions in AGENTS.md.
 4. Commit following `.agents/skills/git/steps/commit-conventions.md`.
 5. Open a PR targeting `development` following `.agents/skills/git/steps/pr-standards.md`.
 6. Address review feedback.

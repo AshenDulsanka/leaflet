@@ -19,9 +19,6 @@ describe("getSiblingPathsWithTargetLast", () => {
 
     expect(
       getSiblingPathsWithTargetLast(tree, "workspace/folder/beta.md"),
-    ).toEqual([
-      "workspace/folder/alpha.md",
-      "workspace/folder/beta.md",
-    ]);
+    ).toEqual(["workspace/folder/alpha.md", "workspace/folder/beta.md"]);
   });
 });
