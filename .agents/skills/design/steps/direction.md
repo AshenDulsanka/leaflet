@@ -8,19 +8,19 @@ The goal is not one fixed aesthetic. The goal is a UI that fits the user's produ
 
 Choose the primary job before loading deeper subflows:
 
-| Job | Use |
-|---|---|
-| New page, component, app screen, dashboard, landing page | `steps/implementation.md` |
-| Existing UI needs premium upgrade without rewrites | `steps/redesign.md` |
-| Everyday motion, transitions, hover, state changes | `steps/animate.md` |
-| Cinematic scroll, pinned sections, timelines, page choreography | `steps/gsap.md` |
-| UX/accessibility score before launch | `steps/ui-audit.md` |
-| Deep heuristic/persona critique | `steps/critique.md` |
-| Slow, janky, layout-shifting, heavy media UI | `steps/ui-optimize.md` |
-| High-end agency softness, glass, luxury, editorial mood | `styles/soft.md` |
-| Quiet editorial/workspace minimalism | `styles/minimalist.md` |
-| Tactical, mechanical, raw, data-dense, Swiss/terminal look | `styles/brutalist.md` |
-| Generate a semantic `DESIGN.md` for Google Stitch | `resources/stitch.md` |
+| Job                                                             | Use                       |
+| --------------------------------------------------------------- | ------------------------- |
+| New page, component, app screen, dashboard, landing page        | `steps/implementation.md` |
+| Existing UI needs premium upgrade without rewrites              | `steps/redesign.md`       |
+| Everyday motion, transitions, hover, state changes              | `steps/animate.md`        |
+| Cinematic scroll, pinned sections, timelines, page choreography | `steps/gsap.md`           |
+| UX/accessibility score before launch                            | `steps/ui-audit.md`       |
+| Deep heuristic/persona critique                                 | `steps/critique.md`       |
+| Slow, janky, layout-shifting, heavy media UI                    | `steps/ui-optimize.md`    |
+| High-end agency softness, glass, luxury, editorial mood         | `styles/soft.md`          |
+| Quiet editorial/workspace minimalism                            | `styles/minimalist.md`    |
+| Tactical, mechanical, raw, data-dense, Swiss/terminal look      | `styles/brutalist.md`     |
+| Generate a semantic `DESIGN.md` for Google Stitch               | `resources/stitch.md`     |
 
 Load `steps/implementation.md` for implementation after this subflow unless the task is purely review-only.
 
@@ -45,16 +45,16 @@ If the repo already has brand tokens, CSS variables, components, or previous des
 
 Use these as starting points, then adapt to user intent:
 
-| Product | Good defaults | Avoid |
-|---|---|---|
-| SaaS / B2B app | restrained palette, strong type hierarchy, clear nav, dense but calm surfaces | marketing hero inside dashboards, fake metric card grids |
-| Admin / dashboard | tabular clarity, filters, persistent state, mono numerals, restrained motion | decorative cards, mystery icons, color-only status |
-| Landing page | strong first viewport, proof, focused CTA, visual asset, memorable structure | centered gradient hero with two generic buttons |
-| E-commerce | product imagery first, trust signals, clear pricing, fast checkout states | vague lifestyle visuals replacing inspectable product info |
-| Portfolio / creative | distinctive art direction, editorial layout, richer motion | generic card grids, stock-looking mockups |
-| Developer tool | precise copy, dark/light aware tokens, keyboard affordances, code/data examples | playful metaphors that obscure workflow |
-| Healthcare / finance / legal | trust, legibility, accessibility, conservative motion, explicit recovery paths | neon, gimmicks, unclear risk language |
-| Consumer mobile/web app | touch targets, direct language, friendly feedback, safe-area awareness | hover-only behavior, tiny controls, dense desktop-first layouts |
+| Product                      | Good defaults                                                                   | Avoid                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| SaaS / B2B app               | restrained palette, strong type hierarchy, clear nav, dense but calm surfaces   | marketing hero inside dashboards, fake metric card grids        |
+| Admin / dashboard            | tabular clarity, filters, persistent state, mono numerals, restrained motion    | decorative cards, mystery icons, color-only status              |
+| Landing page                 | strong first viewport, proof, focused CTA, visual asset, memorable structure    | centered gradient hero with two generic buttons                 |
+| E-commerce                   | product imagery first, trust signals, clear pricing, fast checkout states       | vague lifestyle visuals replacing inspectable product info      |
+| Portfolio / creative         | distinctive art direction, editorial layout, richer motion                      | generic card grids, stock-looking mockups                       |
+| Developer tool               | precise copy, dark/light aware tokens, keyboard affordances, code/data examples | playful metaphors that obscure workflow                         |
+| Healthcare / finance / legal | trust, legibility, accessibility, conservative motion, explicit recovery paths  | neon, gimmicks, unclear risk language                           |
+| Consumer mobile/web app      | touch targets, direct language, friendly feedback, safe-area awareness          | hover-only behavior, tiny controls, dense desktop-first layouts |
 
 ## 4. Premium Quality Bar
 
@@ -87,6 +87,7 @@ For substantial UI work, include a short design direction before code:
 
 ```markdown
 Design direction:
+
 - Product/audience:
 - Tone:
 - Structure:

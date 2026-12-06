@@ -135,16 +135,16 @@ App runs at http://localhost:4000.
 
 Copy `.env.example` to `.env` and configure:
 
-| Variable          | Required | Default                      | Description                                 |
-| ----------------- | -------- | ---------------------------- | ------------------------------------------- |
-| `NOTES_DATA_DIR`  | No       | `./data`                     | Directory for database and notes            |
-| `NOTES_DIR`       | No       | `./data/notes`               | Directory for `.md` note files              |
-| `SCREENSHOTS_DIR` | No       | `./data/screenshots`         | Directory for uploaded screenshots          |
+| Variable          | Required | Default                      | Description                                  |
+| ----------------- | -------- | ---------------------------- | -------------------------------------------- |
+| `NOTES_DATA_DIR`  | No       | `./data`                     | Directory for database and notes             |
+| `NOTES_DIR`       | No       | `./data/notes`               | Directory for `.md` note files               |
+| `SCREENSHOTS_DIR` | No       | `./data/screenshots`         | Directory for uploaded screenshots           |
 | `ORIGIN`          | No       | `http://localhost:4000`      | Public production URL used for form security |
-| `PORT`            | No       | `4000` (prod) / `5173` (dev) | Server port                                 |
-| `AI_PROVIDER`     | No       | `gemini`                     | AI provider: `gemini` or `minimax`          |
-| `GEMINI_API_KEY`  | No       | -                            | Google Gemini API key (enables AI features) |
-| `MINIMAX_API_KEY` | No       | -                            | MiniMax API key (alternative provider)      |
+| `PORT`            | No       | `4000` (prod) / `5173` (dev) | Server port                                  |
+| `AI_PROVIDER`     | No       | `gemini`                     | AI provider: `gemini` or `minimax`           |
+| `GEMINI_API_KEY`  | No       | -                            | Google Gemini API key (enables AI features)  |
+| `MINIMAX_API_KEY` | No       | -                            | MiniMax API key (alternative provider)       |
 
 AI features are silently disabled when no API key is configured.
 
@@ -177,21 +177,21 @@ git pull
 
 ## Documentation
 
-| File                                         | Contents                                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `AGENTS.md`                                  | 8-agent orchestration pipeline and AI coding agent guidelines                                                             |
-| `docs/ARCHITECTURE.md`                       | Workspace model, runtime data flow, storage layout, sync design                                                           |
-| `docs/API.md`                                | API route contracts, validation rules, templates, screenshots                                                             |
-| `docs/COMPONENTS.md`                         | Component inventory and visible UI surfaces                                                                               |
-| `docs/ENGAGEMENT_TOOLS.md`                   | Host tracker, credential vault, flag tracker, findings, topology                                                          |
-| `docs/FEATURES.md`                           | End-user feature guide and UX conventions                                                                                 |
-| `docs/SECURITY.md`                           | Path traversal, validation, and secret-handling rules                                                                     |
-| `.agents/skills/git/SKILL.md`                | Git workflow routing for branches, commits, and pull requests                                                             |
-| `.agents/skills/git/steps/commit-conventions.md` | Commit message format and examples                                                                                   |
-| `.agents/skills/git/steps/branch-conventions.md` | Branch naming rules                                                                                                  |
-| `.agents/skills/git/steps/pr-standards.md`   | Pull request requirements                                                                                                 |
-| `.github/agents/`                            | 8 specialized agents (orchestrator, planner, coder, designer, code-reviewer, security-auditor, test-writer, docs-updater) |
-| `CONTRIBUTING.md`                            | How to contribute                                                                                                         |
+| File                                             | Contents                                                                                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                                      | 8-agent orchestration pipeline and AI coding agent guidelines                                                             |
+| `docs/ARCHITECTURE.md`                           | Workspace model, runtime data flow, storage layout, sync design                                                           |
+| `docs/API.md`                                    | API route contracts, validation rules, templates, screenshots                                                             |
+| `docs/COMPONENTS.md`                             | Component inventory and visible UI surfaces                                                                               |
+| `docs/ENGAGEMENT_TOOLS.md`                       | Host tracker, credential vault, flag tracker, findings, topology                                                          |
+| `docs/FEATURES.md`                               | End-user feature guide and UX conventions                                                                                 |
+| `docs/SECURITY.md`                               | Path traversal, validation, and secret-handling rules                                                                     |
+| `.agents/skills/git/SKILL.md`                    | Git workflow routing for branches, commits, and pull requests                                                             |
+| `.agents/skills/git/steps/commit-conventions.md` | Commit message format and examples                                                                                        |
+| `.agents/skills/git/steps/branch-conventions.md` | Branch naming rules                                                                                                       |
+| `.agents/skills/git/steps/pr-standards.md`       | Pull request requirements                                                                                                 |
+| `.github/agents/`                                | 8 specialized agents (orchestrator, planner, coder, designer, code-reviewer, security-auditor, test-writer, docs-updater) |
+| `CONTRIBUTING.md`                                | How to contribute                                                                                                         |
 
 ## Contributing
 

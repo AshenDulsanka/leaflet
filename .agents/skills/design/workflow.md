@@ -15,26 +15,26 @@ Use this micro-file architecture:
 
 ## Route The Request
 
-| User intent | Primary file |
-|---|---|
-| New page, component, app screen, dashboard, landing page | `steps/implementation.md` |
-| Product-fit brief, design-system direction, visual planning | `steps/direction.md` |
-| Existing UI needs premium upgrade without behavior rewrites | `steps/redesign.md` |
-| Everyday transitions, hover, focus, loading, empty/error motion | `steps/animate.md` |
-| Explicit GSAP, ScrollTrigger, pinned scroll, scrubbed timelines, cinematic choreography | `steps/gsap.md` |
-| UX/accessibility score before launch | `steps/ui-audit.md` |
-| Deep heuristic/persona critique | `steps/critique.md` |
-| Slow, janky, layout-shifting, heavy media UI | `steps/ui-optimize.md` |
-| Google Stitch prompt/spec or semantic `DESIGN.md` | `resources/stitch.md` |
-| Full output, no placeholders, complete component/file generation | `resources/output.md` |
+| User intent                                                                             | Primary file              |
+| --------------------------------------------------------------------------------------- | ------------------------- |
+| New page, component, app screen, dashboard, landing page                                | `steps/implementation.md` |
+| Product-fit brief, design-system direction, visual planning                             | `steps/direction.md`      |
+| Existing UI needs premium upgrade without behavior rewrites                             | `steps/redesign.md`       |
+| Everyday transitions, hover, focus, loading, empty/error motion                         | `steps/animate.md`        |
+| Explicit GSAP, ScrollTrigger, pinned scroll, scrubbed timelines, cinematic choreography | `steps/gsap.md`           |
+| UX/accessibility score before launch                                                    | `steps/ui-audit.md`       |
+| Deep heuristic/persona critique                                                         | `steps/critique.md`       |
+| Slow, janky, layout-shifting, heavy media UI                                            | `steps/ui-optimize.md`    |
+| Google Stitch prompt/spec or semantic `DESIGN.md`                                       | `resources/stitch.md`     |
+| Full output, no placeholders, complete component/file generation                        | `resources/output.md`     |
 
 ## Optional Style Files
 
-| Style intent | Load |
-|---|---|
-| High-end agency softness, glass, luxury, editorial mood | `styles/soft.md` |
-| Quiet editorial/workspace minimalism | `styles/minimalist.md` |
-| Tactical, raw, mechanical, dense Swiss/terminal look | `styles/brutalist.md` |
+| Style intent                                            | Load                   |
+| ------------------------------------------------------- | ---------------------- |
+| High-end agency softness, glass, luxury, editorial mood | `styles/soft.md`       |
+| Quiet editorial/workspace minimalism                    | `styles/minimalist.md` |
+| Tactical, raw, mechanical, dense Swiss/terminal look    | `styles/brutalist.md`  |
 
 ## Review References
 
