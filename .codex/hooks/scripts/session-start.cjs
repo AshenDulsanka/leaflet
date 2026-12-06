@@ -10,7 +10,7 @@ const additionalContext = [
   '6. Use .codex/config.toml for project MCP/runtime settings. Prefer configured MCP servers before ad-hoc fallbacks.',
   '7. If multiple instruction patterns match, load all matching instruction files.',
   '8. Maintain the custom Obsidian memory vault at memory/. Read memory/_MOC.md before work when it exists, update memory with what was done before finishing, and keep _MOC.md linked to new notes.',
-  '9. Load .agents/skills/ponytail/SKILL.md now and apply ponytail ultra mode for coding and for the first user-visible response and other responses to the user, load .agents/skills/caveman/SKILL.md and apply caveman ultra mode. both stays active until the user says "stop ponytail"/"stop caveman" or "normal mode".',
+  '9. Load .agents/skills/caveman/SKILL.md and apply caveman ultra mode. It stays active until the user says "stop caveman" or "normal mode".',
 ].join(' ');
 
 process.stdout.write(JSON.stringify({
