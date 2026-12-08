@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seo"
+  short_description: "Implement or audit search-specific site behavior (crawlability, sitemap, canonicals, metadata, structured data, Core Web"
+  default_prompt: "Use $seo for this task."
