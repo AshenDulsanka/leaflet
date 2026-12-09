@@ -1,9 +1,28 @@
 {
-  "version": "1.3.7",
-  "installedAt": "2026-06-24T12:33:26.741Z",
+  "version": "1.5.2",
+  "installedAt": "2026-12-09T09:05:35.960Z",
   "source": "AshenDulsanka/agent-arche",
   "sourceType": "npm",
-  "scope": "skills-memory",
+  "scope": "subagents",
   "platform": "codex",
-  "hash": "sha512-LMpwcIz9D6W3bgxSdpFmzLuojihKN+tZQNE/oG7i8e1KzFXuLIqTdwHqNs5uNDofGTx7EbZ1MgYz6epSfzVnxg=="
+  "hash": null,
+  "selectedSkills": [
+    "implement",
+    "tdd",
+    "diagnosing-bugs",
+    "deslop",
+    "diff-review",
+    "thermo-nuclear-code-quality-review",
+    "security-audit",
+    "git",
+    "handoff",
+    "karpathy-guidelines",
+    "codebase-design",
+    "writing",
+    "design",
+    "motion",
+    "design-review",
+    "seo",
+    "postgres-patterns"
+  ]
 }
