@@ -1,4 +1,3 @@
-
 import { promises as fs } from "fs";
 import { resolve, join, extname, basename, dirname, relative } from "path";
 import type { FileNode } from "$lib/types";

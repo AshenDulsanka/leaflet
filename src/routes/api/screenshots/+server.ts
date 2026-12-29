@@ -1,4 +1,3 @@
-
 import { json, error } from "@sveltejs/kit";
 import { promises as fs } from "fs";
 import { join } from "path";

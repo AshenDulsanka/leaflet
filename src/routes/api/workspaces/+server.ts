@@ -1,4 +1,3 @@
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import { existsSync, mkdirSync, writeFileSync } from "fs";

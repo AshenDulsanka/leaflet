@@ -1,4 +1,3 @@
-
 import { tmpdir } from "os";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
@@ -11,7 +10,6 @@ import {
   parseNmapGrepable,
   parseNmapXml,
 } from "$lib/server/nmap.js";
-
 
 describe("detectFormat", () => {
   it("detects grepable format from # Nmap header", () => {
@@ -42,7 +40,6 @@ describe("detectFormat", () => {
     expect(detectFormat("hello world this is not nmap output")).toBe("unknown");
   });
 });
-
 
 const GREPABLE_SINGLE = `# Nmap 7.94 scan initiated Mon Jan  1 00:00:00 2024
 Host: 10.0.0.1 (target.lab)	Status: Up
@@ -125,7 +122,6 @@ Host: 10.0.0.6 (beta)	Ports: 80/open/tcp//http///
     expect(result.hosts[1].ip).toBe("10.0.0.6");
   });
 });
-
 
 const XML_SINGLE = `<?xml version="1.0"?>
 <nmaprun>
@@ -225,7 +221,6 @@ describe("parseNmapXml – empty ports block", () => {
     expect(result.hosts[0].ports).toHaveLength(0);
   });
 });
-
 
 describe("parseNmap", () => {
   it("delegates to grepable parser", () => {

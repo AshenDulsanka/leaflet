@@ -1,4 +1,3 @@
-
 import { json } from "@sveltejs/kit";
 import { searchNotes } from "$lib/server/notes";
 import type { RequestHandler } from "@sveltejs/kit";

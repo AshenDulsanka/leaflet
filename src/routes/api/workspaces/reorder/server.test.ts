@@ -20,7 +20,6 @@ afterAll(async () => {
   await fs.rm(tempRoot, { recursive: true, force: true });
 });
 
-
 function jsonPatch(body: unknown): Request {
   return new Request("http://localhost/api/workspaces/reorder", {
     method: "PATCH",
@@ -36,7 +35,6 @@ function seedWorkspace(db: Database.Database, id: string): void {
      VALUES (?, ?, 'general', '#6366f1', ?, ?, ?)`,
   ).run(id, `ws-${id}`, `folder-${id}`, now, now);
 }
-
 
 describe("PATCH /api/workspaces/reorder – request validation", () => {
   it("returns 400 when body.order is not an array", async () => {
@@ -84,7 +82,6 @@ describe("PATCH /api/workspaces/reorder – request validation", () => {
     expect(response.status).toBe(404);
   });
 });
-
 
 describe("PATCH /api/workspaces/reorder – happy path", () => {
   let db: Database.Database;

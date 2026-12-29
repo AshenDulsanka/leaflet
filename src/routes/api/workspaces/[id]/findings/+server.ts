@@ -1,4 +1,3 @@
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";

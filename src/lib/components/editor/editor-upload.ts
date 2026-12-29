@@ -1,4 +1,3 @@
-
 const ALLOWED_UPLOAD_TYPES = new Set([
   "image/png",
   "image/jpeg",

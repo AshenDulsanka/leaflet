@@ -1,4 +1,3 @@
-
 import type { getDrizzle } from "$lib/server/db/index";
 
 declare global {

@@ -1,4 +1,3 @@
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 
@@ -22,7 +21,6 @@ export interface MitreTechnique {
 
 let cachedTechniques: MitreTechnique[] | null = null;
 let cacheTimestamp = 0;
-
 
 interface StixExternalReference {
   source_name: string;

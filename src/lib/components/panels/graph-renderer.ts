@@ -1,6 +1,5 @@
 import * as d3 from "d3";
 
-
 export interface GraphNode extends d3.SimulationNodeDatum {
   id: string;
   name: string;
@@ -14,7 +13,6 @@ export interface RawData {
   nodes: GraphNode[];
   links: Array<{ source: string; target: string }>;
 }
-
 
 const FOLDER_COLORS = [
   "#818cf8",
@@ -37,7 +35,6 @@ function nodeRadius(lc: number): number {
 
 type NodeSel = d3.Selection<SVGGElement, GraphNode, SVGGElement, unknown>;
 type LinkSel = d3.Selection<SVGLineElement, GraphLink, SVGGElement, unknown>;
-
 
 export class GraphRenderer {
   private _hoveredId: string | null = null;
@@ -64,7 +61,6 @@ export class GraphRenderer {
     ) => void,
   ) {}
 
-
   setActiveId(id: string): void {
     this._activeId = id;
     if (this._graphReady) this.applyHighlight();
@@ -87,7 +83,6 @@ export class GraphRenderer {
     return this._graphReady;
   }
 
-
   private getColor(folder: string): string {
     if (!folder) return this._isDark ? ROOT_COLOR_DARK : ROOT_COLOR_LIGHT;
     const cached = this._folderColorMap.get(folder);
@@ -106,7 +101,6 @@ export class GraphRenderer {
     }
     return end as string;
   }
-
 
   applyHighlight(): void {
     if (!this._graphReady || !this._nodeSel || !this._linkSel) return;
@@ -245,7 +239,6 @@ export class GraphRenderer {
       .attr("stroke-width", 1);
   }
 
-
   private autoFit(
     nodes: GraphNode[],
     svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
@@ -274,7 +267,6 @@ export class GraphRenderer {
         d3.zoomIdentity.translate(tx, ty).scale(scale),
       );
   }
-
 
   async build(data: RawData, isGlobal = false): Promise<void> {
     if (!this.svgEl || !this.containerEl) return;
@@ -478,7 +470,6 @@ export class GraphRenderer {
     ro.observe(this.containerEl);
     this._ro = ro;
   }
-
 
   destroy(): void {
     this._graphReady = false;

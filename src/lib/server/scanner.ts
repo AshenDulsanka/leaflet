@@ -1,10 +1,8 @@
-
 import type {
   FindingSeverity,
   ScannedFinding,
   ScannerParseResult,
 } from "$lib/types";
-
 
 export function detectScannerFormat(
   raw: string,
@@ -14,7 +12,6 @@ export function detectScannerFormat(
   if (/<issues[\s>]/i.test(t)) return "burp";
   return "unknown";
 }
-
 
 function attr(tag: string, name: string): string {
   const m = new RegExp(`${name}="([^"]*)"`, "i").exec(tag);
@@ -41,7 +38,6 @@ function decodeXmlEnt(s: string): string {
 function cap(s: string, max = 4000): string {
   return s.length > max ? s.slice(0, max) + "..." : s;
 }
-
 
 function mapNessusSeverity(raw: string): FindingSeverity {
   switch (raw.trim()) {
@@ -100,7 +96,6 @@ export function parseNessus(xml: string): ScannerParseResult {
   return { findings, errors: [] };
 }
 
-
 function mapBurpSeverity(raw: string): FindingSeverity {
   switch (raw.trim().toLowerCase()) {
     case "critical":
@@ -146,7 +141,6 @@ export function parseBurp(xml: string): ScannerParseResult {
 
   return { findings, errors: [] };
 }
-
 
 export function parseScanner(xml: string): ScannerParseResult {
   const fmt = detectScannerFormat(xml);

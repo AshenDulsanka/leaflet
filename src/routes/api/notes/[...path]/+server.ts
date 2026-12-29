@@ -1,4 +1,3 @@
-
 import { json, error } from "@sveltejs/kit";
 import {
   readNote,

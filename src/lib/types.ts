@@ -1,4 +1,3 @@
-
 /** A node in the file tree -- either a folder or a .md file */
 export interface FileNode {
   name: string;

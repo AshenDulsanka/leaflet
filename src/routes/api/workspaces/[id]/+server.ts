@@ -1,4 +1,3 @@
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 import { existsSync, mkdirSync, renameSync } from "fs";

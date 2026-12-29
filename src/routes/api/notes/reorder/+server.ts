@@ -1,4 +1,3 @@
-
 import { json, error, isHttpError } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 

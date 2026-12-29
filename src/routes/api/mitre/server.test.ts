@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MitreTechnique } from "./+server.js";
 
-
 const MINIMAL_STIX_BUNDLE = {
   type: "bundle",
   objects: [
@@ -33,7 +32,6 @@ function mockOkFetch(
   });
 }
 
-
 beforeEach(() => {
   vi.resetModules();
 });
@@ -41,7 +39,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
 });
-
 
 describe("GET /api/mitre", () => {
   it("returns 503 with an error message when upstream fetch throws", async () => {

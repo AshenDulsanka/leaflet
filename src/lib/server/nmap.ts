@@ -1,6 +1,4 @@
-
 import type { NmapHost, NmapParseResult, NmapPort } from "$lib/types";
-
 
 export function detectFormat(raw: string): "grepable" | "xml" | "unknown" {
   const t = raw.trimStart();
@@ -8,7 +6,6 @@ export function detectFormat(raw: string): "grepable" | "xml" | "unknown" {
   if (/# Nmap|^Host:/m.test(raw)) return "grepable";
   return "unknown";
 }
-
 
 export function parseNmapGrepable(raw: string): NmapParseResult {
   const lines = raw.split("\n");
@@ -109,7 +106,6 @@ function parsePorts(line: string, host: NmapHost): void {
   }
 }
 
-
 export function parseNmapXml(raw: string): NmapParseResult {
   const hosts: NmapHost[] = [];
   const errors: Array<{ line: number; message: string }> = [];
@@ -206,7 +202,6 @@ export function parseNmapXml(raw: string): NmapParseResult {
 
   return { hosts, errors };
 }
-
 
 export function parseNmap(raw: string): NmapParseResult {
   const fmt = detectFormat(raw);
