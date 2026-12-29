@@ -63,6 +63,7 @@
 
   let reorderDragOver = $state<{ path: string; position: 'before' | 'after' } | null>(null);
 
+  // During dragover the drag data store is in protected mode, so getData() is empty; the dragged path is shared through state instead. https://html.spec.whatwg.org/multipage/dnd.html#concept-dnd-p
   let draggedPath = $state<string | null>(null);
 
   let moveTo = $state<string>('');
