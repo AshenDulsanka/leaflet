@@ -1,7 +1,3 @@
-/**
- * PATCH  /api/workspaces/[id]/flags/[flagId] - Update flag (e.g., mark submitted)
- * DELETE /api/workspaces/[id]/flags/[flagId] - Delete flag
- */
 
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";

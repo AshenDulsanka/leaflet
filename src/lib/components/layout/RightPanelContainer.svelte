@@ -29,7 +29,6 @@
 </div>
 
 <style>
-  /* Allow right panels to fill the resize container */
   .right-panel-container > :global(aside),
   .right-panel-container > :global(div[class*="h-full"]) {
     width: 100% !important;

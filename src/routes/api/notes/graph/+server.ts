@@ -5,9 +5,9 @@ import { getNotesDir, safePath } from "$lib/server/notes";
 import type { RequestHandler } from "./$types";
 
 interface GraphNode {
-  id: string; // relative path e.g. "folder/note.md"
-  name: string; // display name without .md
-  folder: string; // top-level folder or "" for root
+  id: string;
+  name: string;
+  folder: string;
   linkCount: number;
 }
 
@@ -16,7 +16,6 @@ interface GraphLink {
   target: string;
 }
 
-/** Recursively collect all .md files, returning { path, content } */
 async function collectFiles(
   dir: string,
   root: string,
@@ -56,7 +55,6 @@ async function collectFiles(
   return results;
 }
 
-/** Extract [[wikilink]] targets from markdown content */
 function extractWikilinks(content: string): string[] {
   const matches = [...content.matchAll(/\[\[([^\]|#]+?)(?:[|#][^\]]*?)?\]\]/g)];
   return matches.map((m) => m[1].trim());
@@ -78,13 +76,11 @@ export const GET: RequestHandler = async ({ url }) => {
 
     const files = await collectFiles(targetRoot, notesDir);
 
-    // Build a name→path lookup (case-insensitive, last-one-wins for duplicates)
     const nameToPath = new Map<string, string>();
     for (const f of files) {
       nameToPath.set(f.name.toLowerCase(), f.path);
     }
 
-    // Build link counts and edges
     const linkCounts = new Map<string, number>();
     const links: GraphLink[] = [];
 

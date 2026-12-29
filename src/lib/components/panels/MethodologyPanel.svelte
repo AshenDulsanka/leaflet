@@ -75,7 +75,6 @@
   transition:fly={{ x: 320, duration: 220, easing: cubicOut }}
   class="fixed bottom-6 right-0 top-10 z-40 flex w-80 flex-col border-l border-border bg-card shadow-xl"
 >
-  <!-- Header -->
   <div class="flex shrink-0 items-center gap-2 border-b border-border px-4 py-2.5">
     <div class="flex-1">
       <h2 class="text-sm font-semibold text-foreground">Methodology</h2>
@@ -98,7 +97,6 @@
     />
   </div>
 
-  <!-- Progress bar -->
   <div class="h-1 shrink-0 bg-muted">
     <div
       class="h-full bg-primary transition-all duration-300"
@@ -106,11 +104,9 @@
     ></div>
   </div>
 
-  <!-- Steps list -->
   <div class="flex-1 overflow-y-auto px-2 py-2">
     {#each steps as phase (phase.id)}
       <div class="mb-1">
-        <!-- Phase header -->
         <button
           class="flex w-full items-center gap-1 rounded px-2 py-1.5 text-left text-xs font-semibold text-foreground hover:bg-accent"
           onclick={() => toggleCollapse(phase.id)}
@@ -127,7 +123,6 @@
           {/if}
         </button>
 
-        <!-- Sub-steps -->
         {#if !collapsed.has(phase.id) && phase.steps}
           <div class="ml-3">
             {#each phase.steps as step (step.id)}
@@ -155,7 +150,6 @@
     {/each}
   </div>
 
-  <!-- Footer reset -->
   <div class="shrink-0 border-t border-border px-3 py-2">
     <button
       class="flex items-center gap-1.5 rounded px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"

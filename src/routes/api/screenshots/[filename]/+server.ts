@@ -9,7 +9,6 @@ import {
 } from "$lib/server/screenshots";
 import type { RequestHandler } from "./$types";
 
-// Allow timestamp filenames (uploads) and normalized slug filenames (renames) - prevents path traversal
 const SAFE_NAME = /^[a-z0-9][a-z0-9-]*\.(png|jpg|jpeg|gif|webp)$/;
 
 const MIME: Record<string, string> = {
@@ -78,7 +77,6 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
   if (linked_note_path !== undefined) {
     if (typeof linked_note_path !== "string")
       return error(400, "linked_note_path must be a string");
-    // Prevent path traversal in the stored value
     if (linked_note_path.includes(".."))
       return error(400, 'linked_note_path must not contain ".."');
     patch.linked_note_path = linked_note_path;
@@ -89,13 +87,12 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
   if (newFilename !== undefined) {
     if (typeof newFilename !== "string")
       return error(400, "newFilename must be a string");
-    const trimmed = newFilename.trim().replace(/\.[a-z0-9]+$/i, ""); // strip trailing extension defensively
+    const trimmed = newFilename.trim().replace(/\.[a-z0-9]+$/i, "");
     if (!trimmed || trimmed.length > 100)
       return error(400, "newFilename must be 1–100 characters");
     if (!SAFE_NEW_BASENAME.test(trimmed))
       return error(400, "newFilename contains invalid characters");
     const normalized = trimmed.replace(/ /g, "-").toLowerCase();
-    // Determine what the resulting filename would be
     const extMatch = filename.match(/\.([a-z0-9]+)$/i);
     const ext = extMatch ? extMatch[1].toLowerCase() : "";
     const wouldBe = ext ? `${normalized}.${ext}` : normalized;
@@ -151,7 +148,6 @@ export const DELETE: RequestHandler = async ({ params, url }) => {
   const workspaceId = url.searchParams.get("workspaceId") ?? undefined;
 
   try {
-    // Clean up metadata first so no orphan rows remain
     deleteScreenshotMetadata(filename, workspaceId);
     await fs.unlink(join(getScreenshotsDir(), filename));
     return new Response(null, { status: 204 });

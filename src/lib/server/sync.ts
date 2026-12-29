@@ -499,7 +499,6 @@ export async function runSyncAction(
 
     const output = gitWithOptionalAuth(["pull"], repoRoot, 60_000);
 
-    // Pull may overwrite notes.db; recycle both DB clients to avoid stale handles.
     reloadDb();
     invalidateDrizzle();
 

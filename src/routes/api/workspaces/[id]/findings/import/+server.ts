@@ -1,10 +1,3 @@
-/**
- * POST /api/workspaces/[id]/findings/import
- * Accept a multipart/form-data upload with a `file` field containing
- * a Nessus (.nessus) or Burp Suite XML export.  Deduplicates by title
- * (case-insensitive), links findings to tracked hosts by IP, and inserts
- * in a single transaction.
- */
 
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
@@ -31,7 +24,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 
   const workspaceId = params.id;
 
-  // Build set of existing finding titles (normalised) for deduplication.
   const existingRows = db
     .prepare(
       `SELECT lower(trim(title)) AS norm FROM findings WHERE workspace_id = ?`,
@@ -39,7 +31,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     .all(workspaceId) as { norm: string }[];
   const existing = new Set(existingRows.map((r) => r.norm));
 
-  // Build host IP → id cache for the workspace.
   const hostCache = new Map<string, string | null>();
   for (const f of result.findings) {
     if (!hostCache.has(f.hostIp)) {
@@ -52,7 +43,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     }
   }
 
-  // Filter out findings with empty titles and exact-duplicate titles.
   const toImport = result.findings.filter(
     (f) => f.title.trim() && !existing.has(f.title.trim().toLowerCase()),
   );

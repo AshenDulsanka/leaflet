@@ -42,7 +42,6 @@
 
   let { tree, activeFile, collapsed = $bindable(false), workspaces = [], activeWorkspace = null, onOpenFile, onCreateFile, onCreateFolder, onDeleteItem, onRenameItem, onMoveItem, onSelectWorkspace, onCreateWorkspace, onPullSuccess, syncRefreshSignal = 0, onDeleteWorkspace, onRenameWorkspace, onReorderWorkspaces, onNewNoteInFolder, onReorderNotes }: Props = $props();
 
-  // Intercept delete/rename to keep pin list in sync.
   function handleDeleteItem(path: string) {
     pinned = pinned.filter((p) => p !== path);
     savePinned(pinned);
@@ -57,7 +56,6 @@
     onRenameItem(fromPath, toPath);
   }
 
-  // Pinned notes - persisted in localStorage, scoped per workspace
   function storageKey(): string {
     const wsId = activeWorkspace?.id ?? 'global';
     return `notes-pinned-${wsId}`;
@@ -85,15 +83,12 @@
   const SIDEBAR_MIN_WIDTH = 180;
   const SIDEBAR_MAX_WIDTH = 400;
 
-  // Reload pinned list when workspace changes
   $effect(() => {
-    // Access activeWorkspace to track it as a dependency
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     activeWorkspace;
     pinned = loadPinned();
   });
 
-  // Context menu for pinned items
   let pinnedMenu = $state<{ x: number; y: number; path: string } | null>(null);
   let pinnedDialog = $state<{ type: 'rename' | 'delete'; path: string } | null>(null);
   let rootMenu = $state<{ x: number; y: number } | null>(null);
@@ -139,7 +134,6 @@
     expandAllSignal += 1;
   }
 
-  // Resize state
   let sidebarWidth = $state(260);
   let isResizing = $state(false);
 
@@ -174,7 +168,6 @@
   class="relative flex flex-shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 {collapsed ? '' : 'sidebar-resizable'}"
   style={collapsed ? 'width: 40px' : `width: ${clampSidebarWidth(sidebarWidth)}px`}
 >
-  <!-- Header: title + sync + collapse toggle -->
   <div class="flex h-8 items-center justify-between pl-3 pr-1">
     {#if !collapsed}
       <span class="text-xs font-medium tracking-widest text-muted-foreground uppercase">Notes</span>
@@ -209,7 +202,6 @@
     {/if}
   </div>
 
-  <!-- Workspace selector (hidden when collapsed) -->
   {#if !collapsed && (workspaces.length > 0 || onCreateWorkspace)}
     <WorkspaceSelector
       {workspaces}
@@ -222,9 +214,7 @@
     />
   {/if}
 
-  <!-- File tree (hidden when collapsed) -->
   {#if !collapsed}
-    <!-- Pinned section -->
     {#if pinned.length > 0}
       <div class="px-3 pb-1">
         <p class="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Pinned</p>
@@ -284,7 +274,6 @@
     </div>
   {/if}
 
-  <!-- Resize handle (only when expanded) -->
   {#if !collapsed}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
@@ -339,7 +328,6 @@
   />
 {/if}
 
-<!-- Pinned-item context menu -->
 {#if pinnedMenu}
   {@const m = pinnedMenu}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -370,7 +358,6 @@
   </div>
 {/if}
 
-<!-- Pinned-item dialogs (rename / delete) -->
 {#if pinnedDialog !== null}
   {#if pinnedDialog.type === 'rename'}
     {@const d = pinnedDialog}
@@ -381,12 +368,11 @@
       confirmLabel="Rename"
       onConfirm={(newName) => {
         const p = d.path;
-        const currentName = name; // capture before nullifying reactive state
+        const currentName = name;
         pinnedDialog = null;
         if (!newName || newName === currentName) return;
         const dir = p.includes('/') ? p.substring(0, p.lastIndexOf('/') + 1) : '';
         const newPath = `${dir}${newName}.md`;
-        // Remove old pin and add new path
         pinned = pinned.map((x) => (x === p ? newPath : x));
         savePinned(pinned);
         handleRenameItem(p, newPath);

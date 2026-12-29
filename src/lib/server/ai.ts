@@ -81,8 +81,6 @@ async function* streamMinimax(
       try {
         const json = JSON.parse(data);
         const delta = json.choices?.[0]?.delta;
-        // reasoning_content is MiniMax M2.5 chain-of-thought - never forward it.
-        // Only yield delta.content when it exists and is not CoT.
         if (delta?.reasoning_content) continue;
         if (delta?.content) yield delta.content;
       } catch {
@@ -99,7 +97,7 @@ async function* streamGemini(
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured");
 
-  const baseUrl = process.env.GEMINI_BASE_URL; // undefined = default Google endpoint
+  const baseUrl = process.env.GEMINI_BASE_URL;
   const model = getGeminiModel();
 
   const systemContent = noteContext

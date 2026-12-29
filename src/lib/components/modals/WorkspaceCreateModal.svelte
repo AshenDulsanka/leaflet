@@ -78,7 +78,6 @@
       </button>
     </div>
 
-    <!-- Name -->
     <label class="mb-3 block">
       <span class="mb-1 block text-xs font-medium text-muted-foreground">Name</span>
       <input
@@ -91,7 +90,6 @@
       />
     </label>
 
-    <!-- Type selector -->
     <div class="mb-4">
       <span class="mb-2 block text-xs font-medium text-muted-foreground">Type</span>
       <div class="grid grid-cols-2 gap-2">
@@ -145,7 +143,6 @@
       </div>
     {/if}
 
-    <!-- Actions -->
     <div class="flex justify-end gap-2">
       <button
         onclick={onCancel}

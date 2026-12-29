@@ -28,11 +28,9 @@
   let showTemplatePicker = $state(false);
   let modelName = $state('AI');
 
-  /** Insert a prompt template text into the input field without auto-sending. */
   function insertTemplate(prompt: string): void {
     input = prompt;
     showTemplatePicker = false;
-    // Let the DOM update then resize and focus the textarea
     requestAnimationFrame(() => {
       if (inputEl) {
         inputEl.style.height = 'auto';
@@ -143,7 +141,6 @@
     input = '';
   }
 
-  /** Escape special HTML characters before inserting into {@html} template. */
   function escapeHtml(s: string): string {
     return s
       .replace(/&/g, '&amp;')
@@ -153,40 +150,27 @@
       .replace(/'/g, '&#39;');
   }
 
-  /** Minimal markdown → HTML renderer for AI responses */
   function renderMarkdown(text: string): string {
     return (
       text
-        // fenced code blocks — escape code content to prevent XSS
         .replace(
           /```(\w*)\n?([\s\S]*?)```/g,
           (_match, _lang, code: string) =>
             `<pre class="my-2 overflow-x-auto rounded bg-muted p-2 text-xs"><code>${escapeHtml(code)}</code></pre>`,
         )
-        // inline code
         .replace(/`([^`\n]+)`/g, (_match, code: string) => `<code class="rounded bg-muted px-1 text-xs">${escapeHtml(code)}</code>`)
-        // bold
         .replace(/\*\*([^*\n]+)\*\*/g, (_match, t: string) => `<strong>${escapeHtml(t)}</strong>`)
-        // italic
         .replace(/\*([^*\n]+)\*/g, (_match, t: string) => `<em>${escapeHtml(t)}</em>`)
-        // h3
         .replace(/^### (.+)$/gm, (_m, t: string) => `<h3 class="mt-3 mb-1 text-xs font-bold">${escapeHtml(t)}</h3>`)
-        // h2
         .replace(/^## (.+)$/gm, (_m, t: string) => `<h2 class="mt-3 mb-1 text-xs font-semibold">${escapeHtml(t)}</h2>`)
-        // h1
         .replace(/^# (.+)$/gm, (_m, t: string) => `<h1 class="mt-3 mb-1 text-sm font-bold">${escapeHtml(t)}</h1>`)
-        // unordered list items
         .replace(/^[*-] (.+)$/gm, (_m, t: string) => `<li class="ml-3 list-disc text-xs">${escapeHtml(t)}</li>`)
-        // ordered list items
         .replace(/^\d+\. (.+)$/gm, (_m, t: string) => `<li class="ml-3 list-decimal text-xs">${escapeHtml(t)}</li>`)
-        // newlines → <br> (but not inside pre blocks -- close enough for now)
         .replace(/\n/g, '<br />')
     );
   }
 
-  // Scroll to bottom whenever messages or their content changes
   $effect(() => {
-    // reading content of each message makes this effect track streaming updates
     messages.forEach((m) => m.content);
     if (messagesEl) {
       requestAnimationFrame(() => {
@@ -213,7 +197,6 @@
   transition:fly={{ x: 384, duration: 220, easing: cubicOut }}
   class="fixed bottom-6 right-0 top-10 z-40 flex w-96 flex-col border-l border-border bg-card shadow-xl"
 >
-  <!-- Header -->
   <div class="flex shrink-0 items-center gap-2 border-b border-border px-4 py-2.5">
     <Bot size={16} class="shrink-0 text-primary" />
     <span class="flex-1 text-sm font-semibold text-foreground">AI Assistant</span>
@@ -233,7 +216,6 @@
     </button>
   </div>
 
-  <!-- Context toggle -->
   <div class="shrink-0 border-b border-border/50 px-4 py-1.5">
     <label class="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
       <input
@@ -246,10 +228,8 @@
     </label>
   </div>
 
-  <!-- Messages -->
   <div bind:this={messagesEl} class="flex-1 overflow-y-auto px-3 py-3">
     {#if messages.length === 0}
-      <!-- Empty state - prompt template cards -->
       <div class="flex flex-col gap-2">
         <p class="mb-2 text-center text-xs text-muted-foreground">Select a prompt to get started</p>
         {#each AI_PROMPT_TEMPLATES as template (template.id)}
@@ -295,7 +275,6 @@
     {/if}
   </div>
 
-  <!-- Compact template picker (visible only during an active conversation) -->
   {#if messages.length > 0 && showTemplatePicker}
     <div
       class="shrink-0 border-t border-border bg-card px-3 py-2 max-h-52 overflow-y-auto"
@@ -318,7 +297,6 @@
     </div>
   {/if}
 
-  <!-- Input -->
   <div class="shrink-0 border-t border-border p-3">
     {#if messages.length > 0}
       <div class="mb-1.5 flex items-center justify-end">

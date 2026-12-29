@@ -1,7 +1,3 @@
-/**
- * Pure recursive utility functions for operating on the FileNode tree.
- * All functions are stateless and return new structures instead of mutating.
- */
 import type { FileNode } from "$lib/types";
 
 /**

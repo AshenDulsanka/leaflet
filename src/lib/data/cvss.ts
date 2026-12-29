@@ -30,25 +30,20 @@ export interface MetricDefinition {
   options: MetricOption[];
 }
 
-// AV weights
 const AV_WEIGHTS: Record<string, number> = {
   N: 0.85,
   A: 0.62,
   L: 0.55,
   P: 0.2,
 };
-// AC weights
 const AC_WEIGHTS: Record<string, number> = { L: 0.77, H: 0.44 };
-// PR weights are scope-dependent; defined inline in calculateCvss
 const PR_WEIGHTS_UNCHANGED: Record<string, number> = {
   N: 0.85,
   L: 0.62,
   H: 0.27,
 };
 const PR_WEIGHTS_CHANGED: Record<string, number> = { N: 0.85, L: 0.68, H: 0.5 };
-// UI weights
 const UI_WEIGHTS: Record<string, number> = { N: 0.85, R: 0.62 };
-// CIA weights
 const CIA_WEIGHTS: Record<string, number> = { H: 0.56, L: 0.22, N: 0 };
 
 export const METRIC_OPTIONS: MetricDefinition[] = [
@@ -125,7 +120,6 @@ export const METRIC_OPTIONS: MetricDefinition[] = [
 ];
 
 function ceilToOnDecimal(value: number): number {
-  // CVSS always rounds UP (ceiling) to one decimal place, not rounds-to-nearest.
   return Math.ceil(value * 10) / 10;
 }
 
@@ -154,7 +148,6 @@ export function calculateCvss(metrics: CvssMetrics): CvssResult | null {
 
   const avW = AV_WEIGHTS[AV];
   const acW = AC_WEIGHTS[AC];
-  // PR weights depend on Scope
   const prWeights = S === "C" ? PR_WEIGHTS_CHANGED : PR_WEIGHTS_UNCHANGED;
   const prW = prWeights[PR];
   const uiW = UI_WEIGHTS[UI];
@@ -168,7 +161,6 @@ export function calculateCvss(metrics: CvssMetrics): CvssResult | null {
   if (S === "U") {
     isc = 6.42 * iscBase;
   } else {
-    // S === 'C'
     isc = 7.52 * (iscBase - 0.029) - 3.25 * Math.pow(iscBase - 0.02, 15);
   }
 

@@ -8,9 +8,6 @@ import {
 } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
 
-// ---------------------------------------------------------------------------
-// workspaces
-// ---------------------------------------------------------------------------
 export const workspaces = sqliteTable("workspaces", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -33,9 +30,6 @@ export const workspaces = sqliteTable("workspaces", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
-// ---------------------------------------------------------------------------
-// hosts
-// ---------------------------------------------------------------------------
 export const hosts = sqliteTable("hosts", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -59,9 +53,6 @@ export const hosts = sqliteTable("hosts", {
   topoY: real("topo_y"),
 });
 
-// ---------------------------------------------------------------------------
-// ports
-// ---------------------------------------------------------------------------
 export const ports = sqliteTable("ports", {
   id: text("id").primaryKey(),
   hostId: text("host_id")
@@ -75,9 +66,6 @@ export const ports = sqliteTable("ports", {
   notes: text("notes").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// credentials
-// ---------------------------------------------------------------------------
 export const credentials = sqliteTable("credentials", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -99,9 +87,6 @@ export const credentials = sqliteTable("credentials", {
     .default(sql`(datetime('now'))`),
 });
 
-// ---------------------------------------------------------------------------
-// credential_valid_hosts
-// ---------------------------------------------------------------------------
 export const credentialValidHosts = sqliteTable(
   "credential_valid_hosts",
   {
@@ -115,9 +100,6 @@ export const credentialValidHosts = sqliteTable(
   (t) => [primaryKey({ columns: [t.credentialId, t.hostId] })],
 );
 
-// ---------------------------------------------------------------------------
-// flags
-// ---------------------------------------------------------------------------
 export const flags = sqliteTable("flags", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -135,9 +117,6 @@ export const flags = sqliteTable("flags", {
   notes: text("notes").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// attack_chain_nodes
-// ---------------------------------------------------------------------------
 export const attackChainNodes = sqliteTable("attack_chain_nodes", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -154,9 +133,6 @@ export const attackChainNodes = sqliteTable("attack_chain_nodes", {
   mitreTechniqueName: text("mitre_technique_name").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// attack_chain_edges
-// ---------------------------------------------------------------------------
 export const attackChainEdges = sqliteTable("attack_chain_edges", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -172,10 +148,6 @@ export const attackChainEdges = sqliteTable("attack_chain_edges", {
   technique: text("technique").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// command_snippets
-// workspace_id is nullable — snippets without a workspace are global
-// ---------------------------------------------------------------------------
 export const commandSnippets = sqliteTable("command_snippets", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id").references(() => workspaces.id, {
@@ -188,9 +160,6 @@ export const commandSnippets = sqliteTable("command_snippets", {
   tags: text("tags").notNull().default("[]"),
 });
 
-// ---------------------------------------------------------------------------
-// snippet_variables
-// ---------------------------------------------------------------------------
 export const snippetVariables = sqliteTable("snippet_variables", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -200,9 +169,6 @@ export const snippetVariables = sqliteTable("snippet_variables", {
   value: text("value").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// screenshot_metadata
-// ---------------------------------------------------------------------------
 export const screenshotMetadata = sqliteTable("screenshot_metadata", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -217,9 +183,6 @@ export const screenshotMetadata = sqliteTable("screenshot_metadata", {
   linkedNotePath: text("linked_note_path").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// operation_log
-// ---------------------------------------------------------------------------
 export const operationLog = sqliteTable("operation_log", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -237,9 +200,6 @@ export const operationLog = sqliteTable("operation_log", {
     .default(sql`(datetime('now'))`),
 });
 
-// ---------------------------------------------------------------------------
-// findings
-// ---------------------------------------------------------------------------
 export const findings = sqliteTable("findings", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id")
@@ -263,9 +223,6 @@ export const findings = sqliteTable("findings", {
   mitreTechniqueName: text("mitre_technique_name").notNull().default(""),
 });
 
-// ---------------------------------------------------------------------------
-// topology_edges
-// ---------------------------------------------------------------------------
 export const topologyEdges = sqliteTable(
   "topology_edges",
   {
@@ -293,10 +250,6 @@ export const topologyEdges = sqliteTable(
   ],
 );
 
-// ---------------------------------------------------------------------------
-// user_templates
-// workspace_id is nullable — NULL means global (visible in all workspaces)
-// ---------------------------------------------------------------------------
 export const userTemplates = sqliteTable("user_templates", {
   id: text("id").primaryKey(),
   workspaceId: text("workspace_id").references(() => workspaces.id, {
@@ -313,17 +266,11 @@ export const userTemplates = sqliteTable("user_templates", {
     .default(sql`(datetime('now'))`),
 });
 
-// ---------------------------------------------------------------------------
-// note_sort_order
-// ---------------------------------------------------------------------------
 export const noteSortOrder = sqliteTable("note_sort_order", {
   notePath: text("note_path").primaryKey(),
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
-// ---------------------------------------------------------------------------
-// Inferred types
-// ---------------------------------------------------------------------------
 export type Workspace = typeof workspaces.$inferSelect;
 export type NewWorkspace = typeof workspaces.$inferInsert;
 export type Host = typeof hosts.$inferSelect;

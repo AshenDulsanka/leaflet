@@ -1,14 +1,6 @@
-/**
- * Pure TypeScript Nmap output parser.
- * Supports grepable (-oG) and XML (-oX) formats.
- * No I/O, no DB — safe to unit-test in isolation.
- */
 
 import type { NmapHost, NmapParseResult, NmapPort } from "$lib/types";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Format detection
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function detectFormat(raw: string): "grepable" | "xml" | "unknown" {
   const t = raw.trimStart();
@@ -17,17 +9,12 @@ export function detectFormat(raw: string): "grepable" | "xml" | "unknown" {
   return "unknown";
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Grepable parser (-oG)
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function parseNmapGrepable(raw: string): NmapParseResult {
   const lines = raw.split("\n");
   const errors: Array<{ line: number; message: string }> = [];
 
-  // Keyed by IP so multiple Host: lines for the same IP are merged correctly.
   const hostMap = new Map<string, { host: NmapHost; skip: boolean }>();
-  // Track the last IP seen so standalone Ports:/OS: lines can be associated.
   let lastIp: string | null = null;
 
   for (let i = 0; i < lines.length; i++) {
@@ -51,18 +38,15 @@ export function parseNmapGrepable(raw: string): NmapParseResult {
       const entry = hostMap.get(ip)!;
       if (!entry.host.hostname && hostname) entry.host.hostname = hostname;
 
-      // Status: Down on any line for this IP marks it skipped.
       const statusMatch = /Status:\s+(\S+)/.exec(line);
       if (statusMatch && statusMatch[1].toLowerCase() === "down") {
         entry.skip = true;
       }
 
-      // Ports: may appear inline on a Host: line (real nmap -oG format).
       if (/Ports:\s+/.test(line)) {
         parsePorts(line, entry.host);
       }
 
-      // OS: may also appear inline on a Host: line.
       const osMatch = /\bOS:\s+([^\t]+)/.exec(line);
       if (osMatch) {
         entry.host.os = osMatch[1].trim();
@@ -70,14 +54,12 @@ export function parseNmapGrepable(raw: string): NmapParseResult {
       continue;
     }
 
-    // Standalone Ports: line (spec format / some nmap variants).
     if (/^Ports:\s+/.test(line) && lastIp) {
       const entry = hostMap.get(lastIp);
       if (entry) parsePorts(line, entry.host);
       continue;
     }
 
-    // Standalone OS: line.
     const osLine = /^OS:\s+(.+)/.exec(line);
     if (osLine && lastIp) {
       const entry = hostMap.get(lastIp);
@@ -85,7 +67,6 @@ export function parseNmapGrepable(raw: string): NmapParseResult {
       continue;
     }
 
-    // Standalone Status: line.
     const statusLine = /^Status:\s+(\S+)/.exec(line);
     if (statusLine && lastIp) {
       const entry = hostMap.get(lastIp);
@@ -128,9 +109,6 @@ function parsePorts(line: string, host: NmapHost): void {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// XML parser (-oX)
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function parseNmapXml(raw: string): NmapParseResult {
   const hosts: NmapHost[] = [];
@@ -142,13 +120,11 @@ export function parseNmapXml(raw: string): NmapParseResult {
   while ((blockMatch = hostBlockPattern.exec(raw)) !== null) {
     const block = blockMatch[0];
 
-    // Extract IPv4 address.
     const ipMatch = /<address addr="([^"]+)"\s+addrtype="ipv4"/.exec(block);
-    if (!ipMatch) continue; // skip IPv6-only hosts
+    if (!ipMatch) continue;
 
     const ip = ipMatch[1];
 
-    // Hostname: prefer type="user" over type="PTR".
     let hostname = "";
     const hostnamePattern = /<hostname name="([^"]+)"\s+type="(user|PTR)"/g;
     let hm: RegExpExecArray | null;
@@ -164,13 +140,10 @@ export function parseNmapXml(raw: string): NmapParseResult {
     }
     if (!hostname) hostname = ptrHostname;
 
-    // OS guess.
     const osMatch = /<osmatch name="([^"]+)"/.exec(block);
     const os = osMatch ? osMatch[1] : "";
 
-    // Ports.
     const ports: NmapPort[] = [];
-    // Match <port> blocks — each contains state and optionally service.
     const portBlockPattern = /<port\s[^>]*>[\s\S]*?<\/port>/g;
     let pb: RegExpExecArray | null;
     while ((pb = portBlockPattern.exec(block)) !== null) {
@@ -190,7 +163,6 @@ export function parseNmapXml(raw: string): NmapParseResult {
             ? "closed"
             : "filtered";
 
-      // Service — try both with and without product/version attrs.
       let service = "";
       let version = "";
 
@@ -235,9 +207,6 @@ export function parseNmapXml(raw: string): NmapParseResult {
   return { hosts, errors };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Unified entry point
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function parseNmap(raw: string): NmapParseResult {
   const fmt = detectFormat(raw);

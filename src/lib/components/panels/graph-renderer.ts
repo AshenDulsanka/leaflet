@@ -1,11 +1,5 @@
-/**
- * GraphRenderer — encapsulates all D3 force-graph rendering logic.
- * NoteGraphPanel.svelte creates one instance per mount and drives it via
- * setSearch / setActiveId / setDark / build / destroy.
- */
 import * as d3 from "d3";
 
-// ── Types ──────────────────────────────────────────────────────────────────
 
 export interface GraphNode extends d3.SimulationNodeDatum {
   id: string;
@@ -21,7 +15,6 @@ export interface RawData {
   links: Array<{ source: string; target: string }>;
 }
 
-// ── Constants ──────────────────────────────────────────────────────────────
 
 const FOLDER_COLORS = [
   "#818cf8",
@@ -45,7 +38,6 @@ function nodeRadius(lc: number): number {
 type NodeSel = d3.Selection<SVGGElement, GraphNode, SVGGElement, unknown>;
 type LinkSel = d3.Selection<SVGLineElement, GraphLink, SVGGElement, unknown>;
 
-// ── Class ──────────────────────────────────────────────────────────────────
 
 export class GraphRenderer {
   private _hoveredId: string | null = null;
@@ -72,7 +64,6 @@ export class GraphRenderer {
     ) => void,
   ) {}
 
-  // ── Public setters ─────────────────────────────────────────────────────
 
   setActiveId(id: string): void {
     this._activeId = id;
@@ -96,7 +87,6 @@ export class GraphRenderer {
     return this._graphReady;
   }
 
-  // ── Private helpers ────────────────────────────────────────────────────
 
   private getColor(folder: string): string {
     if (!folder) return this._isDark ? ROOT_COLOR_DARK : ROOT_COLOR_LIGHT;
@@ -117,7 +107,6 @@ export class GraphRenderer {
     return end as string;
   }
 
-  // ── applyHighlight ─────────────────────────────────────────────────────
 
   applyHighlight(): void {
     if (!this._graphReady || !this._nodeSel || !this._linkSel) return;
@@ -227,7 +216,6 @@ export class GraphRenderer {
       return;
     }
 
-    // Default: no hover, no search
     nodeSel
       .select<SVGCircleElement>("circle.fill-circle")
       .transition()
@@ -257,7 +245,6 @@ export class GraphRenderer {
       .attr("stroke-width", 1);
   }
 
-  // ── autoFit ─────────────────────────────────────────────────────────────
 
   private autoFit(
     nodes: GraphNode[],
@@ -288,7 +275,6 @@ export class GraphRenderer {
       );
   }
 
-  // ── build ───────────────────────────────────────────────────────────────
 
   async build(data: RawData, isGlobal = false): Promise<void> {
     if (!this.svgEl || !this.containerEl) return;
@@ -301,7 +287,6 @@ export class GraphRenderer {
     const W = this.containerEl.clientWidth || 800;
     const H = this.containerEl.clientHeight || 600;
 
-    // Build neighbor maps from string ids (before D3 mutates them)
     this._neighborMap = new Map<string, Set<string>>();
     for (const link of data.links) {
       const src = link.source as string;
@@ -313,7 +298,6 @@ export class GraphRenderer {
     }
     if (isGlobal) this._globalNeighborMap = this._neighborMap;
 
-    // Pre-warm color map and build legend
     this._folderColorMap = new Map<string, string>();
     const legendEntries: Array<{ folder: string; color: string }> = [];
     for (const n of data.nodes) {
@@ -335,7 +319,6 @@ export class GraphRenderer {
       .append<SVGGElement>("g")
       .attr("class", "nodes");
 
-    // Deep-clone so simulation doesn't mutate the cached data
     const nodes: GraphNode[] = data.nodes.map((n) => ({ ...n }));
     const links: GraphLink[] = data.links.map((l) => ({ ...l })) as GraphLink[];
 
@@ -422,7 +405,6 @@ export class GraphRenderer {
       )
       .on("end", (event: d3.D3DragEvent<SVGGElement, GraphNode, GraphNode>) => {
         if (!event.active) this._simulation?.alphaTarget(0);
-        // Keep node pinned where released (Obsidian-style)
       });
     nodeSel.call(dragHandler);
 
@@ -482,7 +464,6 @@ export class GraphRenderer {
       });
     this._simulation = simulation;
 
-    // Resize observer — update SVG dimensions and center force
     this._ro?.disconnect();
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
@@ -498,7 +479,6 @@ export class GraphRenderer {
     this._ro = ro;
   }
 
-  // ── destroy ─────────────────────────────────────────────────────────────
 
   destroy(): void {
     this._graphReady = false;

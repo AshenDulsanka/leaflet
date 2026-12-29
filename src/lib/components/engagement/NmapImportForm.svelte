@@ -18,7 +18,6 @@
   let nmapSummary = $state('');
   let _autoCloseTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Client-side format detection (mirrors the server parser)
   function detectNmapFormat(raw: string): 'grepable' | 'xml' | 'unknown' {
     const t = raw.trimStart();
     if (t.startsWith('<?xml') || t.startsWith('<nmaprun')) return 'xml';
@@ -75,7 +74,6 @@
 
 {#if uiMode === 'inline'}
   <div class="border-b border-border bg-muted/40 p-3 space-y-2">
-    <!-- Format badge -->
     <div class="flex items-center gap-2">
       <span class="text-[10px] text-muted-foreground">Format:</span>
       {#if detectedFormat === 'grepable'}

@@ -5,7 +5,6 @@ export interface MitreTechnique {
 }
 
 export const MITRE_TECHNIQUES: MitreTechnique[] = [
-  // Initial Access
   {
     id: "T1190",
     name: "Exploit Public-Facing Application",
@@ -47,7 +46,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Initial Access",
   },
 
-  // Execution
   {
     id: "T1059",
     name: "Command and Scripting Interpreter",
@@ -111,7 +109,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Execution",
   },
 
-  // Persistence
   { id: "T1136", name: "Create Account", tactic: "Persistence" },
   {
     id: "T1136.001",
@@ -146,7 +143,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Persistence",
   },
 
-  // Privilege Escalation
   {
     id: "T1068",
     name: "Exploitation for Privilege Escalation",
@@ -195,7 +191,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
   },
   { id: "T1611", name: "Escape to Host", tactic: "Privilege Escalation" },
 
-  // Defense Evasion
   { id: "T1070", name: "Indicator Removal", tactic: "Defense Evasion" },
   {
     id: "T1070.001",
@@ -242,7 +237,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
   { id: "T1112", name: "Modify Registry", tactic: "Defense Evasion" },
   { id: "T1553", name: "Subvert Trust Controls", tactic: "Defense Evasion" },
 
-  // Credential Access
   { id: "T1110", name: "Brute Force", tactic: "Credential Access" },
   {
     id: "T1110.001",
@@ -308,7 +302,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Credential Access",
   },
 
-  // Discovery
   { id: "T1018", name: "Remote System Discovery", tactic: "Discovery" },
   { id: "T1082", name: "System Information Discovery", tactic: "Discovery" },
   { id: "T1083", name: "File and Directory Discovery", tactic: "Discovery" },
@@ -339,7 +332,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
   { id: "T1135", name: "Network Share Discovery", tactic: "Discovery" },
   { id: "T1201", name: "Password Policy Discovery", tactic: "Discovery" },
 
-  // Lateral Movement
   { id: "T1021", name: "Remote Services", tactic: "Lateral Movement" },
   {
     id: "T1021.001",
@@ -383,7 +375,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Lateral Movement",
   },
 
-  // Collection
   { id: "T1560", name: "Archive Collected Data", tactic: "Collection" },
   {
     id: "T1560.001",
@@ -402,7 +393,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
   },
   { id: "T1074", name: "Data Staged", tactic: "Collection" },
 
-  // Command and Control
   {
     id: "T1071",
     name: "Application Layer Protocol",
@@ -438,7 +428,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Command and Control",
   },
 
-  // Exfiltration
   {
     id: "T1048",
     name: "Exfiltration Over Alternative Protocol",
@@ -463,7 +452,6 @@ export const MITRE_TECHNIQUES: MitreTechnique[] = [
     tactic: "Exfiltration",
   },
 
-  // Impact
   { id: "T1486", name: "Data Encrypted for Impact", tactic: "Impact" },
   { id: "T1490", name: "Inhibit System Recovery", tactic: "Impact" },
   { id: "T1489", name: "Service Stop", tactic: "Impact" },

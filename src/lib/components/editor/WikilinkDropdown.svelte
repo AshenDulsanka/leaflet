@@ -32,7 +32,6 @@
   aria-label="Note search"
   tabindex="-1"
 >
-  <!-- Search input -->
   <div class="border-b border-border px-2 py-1.5">
     <input
       type="text"
@@ -63,7 +62,6 @@
     />
   </div>
 
-  <!-- Results -->
   {#if filtered.length > 0}
     <div
       id="wikilink-listbox"

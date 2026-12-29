@@ -31,7 +31,6 @@
 
   const opts = $derived<FindOptions>({ caseSensitive, useRegex, wholeWord });
 
-  // Recount matches whenever query or options change
   $effect(() => {
     if (!query) {
       matchCount = 0;
@@ -40,7 +39,6 @@
       editorApi?.clearFindHighlights();
       return;
     }
-    // Validate regex before asking editor
     if (useRegex) {
       try { new RegExp(query); regexError = false; }
       catch { regexError = true; matchCount = 0; return; }
@@ -49,7 +47,6 @@
     }
     const count = editorApi?.findOccurrenceCount(query, opts) ?? 0;
     matchCount = count;
-    // Clamp index when count shrinks
     if (count === 0) {
       currentIndex = 0;
     } else if (currentIndex >= count) {
@@ -99,14 +96,12 @@
   }}
 />
 
-<!-- Floating find bar anchored to top-right of the editor -->
 <div
   transition:fly={{ y: -6, duration: 150, easing: cubicOut }}
   class="absolute right-3 top-2 z-30 flex flex-col gap-1.5 rounded-lg border border-border bg-card px-3 py-2.5 shadow-lg"
   role="search"
   aria-label="Find in file"
 >
-  <!-- Input row -->
   <div class="flex items-center gap-1.5">
     <input
       bind:this={inputEl}
@@ -120,7 +115,6 @@
       aria-label="Find text"
     />
 
-    <!-- Match count -->
     <span class="min-w-[4rem] text-center text-[11px] text-muted-foreground">
       {#if regexError}
         bad regex
@@ -157,7 +151,6 @@
     </button>
   </div>
 
-  <!-- Options row -->
   <div class="flex items-center gap-1.5">
     <button
       type="button"

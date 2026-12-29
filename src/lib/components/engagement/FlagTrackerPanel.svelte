@@ -181,7 +181,6 @@
   class="flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <Flag size={14} class="text-muted-foreground" />
@@ -218,7 +217,6 @@
     </div>
   </div>
 
-  <!-- Progress bar -->
   {#if totalFlags > 0}
     <div class="border-b border-border px-3 py-2">
       <div class="mb-1 flex items-center justify-between">
@@ -234,7 +232,6 @@
     </div>
   {/if}
 
-  <!-- Stats row -->
   {#if flags.length > 0}
     <div class="flex border-b border-border">
       <div class="flex flex-1 flex-col items-center py-2">
@@ -252,13 +249,11 @@
     </div>
   {/if}
 
-  <!-- No workspace -->
   {#if !workspaceId}
     <div class="flex flex-1 items-center justify-center p-4">
       <p class="text-center text-xs text-muted-foreground">Select a workspace to track flags</p>
     </div>
   {:else}
-    <!-- Add flag form -->
     {#if addingFlag}
       <FlagForm
         mode="add"
@@ -268,7 +263,6 @@
       />
     {/if}
 
-    <!-- Filter bar -->
     {#if flags.length > 0}
       <div class="border-b border-border px-3 py-2">
         <input
@@ -281,7 +275,6 @@
       </div>
     {/if}
 
-    <!-- Flag list -->
     <div class="flex-1 overflow-y-auto">
       {#if loading && flags.length === 0}
         <div class="flex items-center justify-center py-8">

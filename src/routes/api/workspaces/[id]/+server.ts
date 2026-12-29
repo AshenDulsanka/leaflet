@@ -1,8 +1,3 @@
-/**
- * GET    /api/workspaces/[id]  - Get a single workspace
- * PATCH  /api/workspaces/[id]  - Update workspace fields
- * DELETE /api/workspaces/[id]  - Delete workspace (cascades to all child data)
- */
 
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -166,7 +161,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
     }
   }
 
-  // Column names are safe: allowed is a hardcoded Set; values are parameterised with ?
   for (const key of allowed) {
     if (key in payload) {
       updates.push(`${key} = ?`);

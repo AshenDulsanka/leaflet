@@ -1,6 +1,3 @@
-/**
- * DELETE /api/templates/[id] - Remove a user template by id
- */
 
 import { error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";

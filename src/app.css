@@ -1,20 +1,10 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
-/* --------------------------------------------------------------------------
-   Tailwind v4: Typography plugin
-   --------------------------------------------------------------------------*/
 @plugin "@tailwindcss/typography";
 
-/* --------------------------------------------------------------------------
-   Tailwind v4: class-based dark mode (.dark on <html>)
-   --------------------------------------------------------------------------*/
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* --------------------------------------------------------------------------
-   Tailwind v4: custom color utilities that reference CSS custom properties.
-   @theme inline keeps the var() references un-evaluated so dark mode works.
-   --------------------------------------------------------------------------*/
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -46,9 +36,6 @@
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 }
 
-/* --------------------------------------------------------------------------
-   Light theme (default)
-   --------------------------------------------------------------------------*/
 :root {
   --background: 48 25% 92%;
   --foreground: 222.2 84% 4.9%;
@@ -77,9 +64,6 @@
   --sidebar-max-width: 400px;
 }
 
-/* --------------------------------------------------------------------------
-   Dark theme
-   --------------------------------------------------------------------------*/
 .dark {
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
@@ -104,9 +88,6 @@
   --sidebar-foreground: 210 40% 98%;
 }
 
-/* --------------------------------------------------------------------------
-   Base resets
-   --------------------------------------------------------------------------*/
 *,
 *::before,
 *::after {
@@ -119,7 +100,6 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -135,9 +115,6 @@ body {
   background: hsl(var(--muted-foreground));
 }
 
-/* --------------------------------------------------------------------------
-   Milkdown editor base styles
-   --------------------------------------------------------------------------*/
 .milkdown {
   outline: none;
   min-height: 100%;
@@ -151,7 +128,6 @@ body {
   margin: 0 auto;
 }
 
-/* Prose overrides for dark mode */
 .dark .prose {
   --tw-prose-body: hsl(var(--foreground));
   --tw-prose-headings: hsl(var(--foreground));
@@ -162,12 +138,6 @@ body {
   --tw-prose-bold: hsl(var(--foreground));
 }
 
-/* --------------------------------------------------------------------------
-   Milkdown Crepe - dark mode color overrides
-   The frame theme ships light-only crepe CSS variables. Override them
-   under .dark so code blocks, inline code, and the editor surface all use
-   an ash-toned palette instead of pitch black.
-   --------------------------------------------------------------------------*/
 .dark .milkdown {
   --crepe-color-background: hsl(222 16% 9%);
   --crepe-color-on-background: hsl(210 30% 90%);
@@ -186,12 +156,6 @@ body {
   --crepe-color-inline-area: hsl(220 16% 22%);
 }
 
-/* --------------------------------------------------------------------------
-   Milkdown Crepe - code block toolbar always visible
-   By default the language badge and copy/tools buttons have opacity: 0
-   and only appear on :hover (set in @milkdown/crepe's own CSS).
-   Override here to always show them.
-   --------------------------------------------------------------------------*/
 .milkdown .milkdown-code-block {
   border-radius: 8px;
 }
@@ -204,16 +168,10 @@ body {
   opacity: 1 !important;
 }
 
-/* --------------------------------------------------------------------------
-   Inline code (`backtick`) - ash background that works in both themes
-   --------------------------------------------------------------------------*/
 .milkdown .editor :not(pre) > code {
   font-family: var(--font-mono);
 }
 
-/* --------------------------------------------------------------------------
-   Tables - uses CSS variables so both light and dark themes work automatically
-   --------------------------------------------------------------------------*/
 .milkdown .editor table {
   border-collapse: collapse;
   table-layout: auto;
@@ -241,17 +199,12 @@ body {
   background: hsl(var(--muted) / 0.3);
 }
 
-/* --------------------------------------------------------------------------
-   View Transitions API - disable default cross-fade; the JS clip-path
-   animation in AnimatedThemeToggler.svelte handles the visual transition.
-   --------------------------------------------------------------------------*/
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* Light theme (default) */
 :root {
   --background: 48 25% 92%;
   --foreground: 222.2 84% 4.9%;
@@ -274,13 +227,11 @@ body {
   --ring: 221.2 83.2% 53.3%;
   --radius: 0.5rem;
 
-  /* Sidebar width */
   --sidebar-width: 260px;
   --sidebar-min-width: 180px;
   --sidebar-max-width: 400px;
 }
 
-/* Dark theme */
 .dark {
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
@@ -303,7 +254,6 @@ body {
   --ring: 224.3 76.3% 48%;
 }
 
-/* Base resets */
 * {
   border-color: hsl(var(--border));
 }
@@ -314,7 +264,6 @@ body {
   font-family: Inter, system-ui, sans-serif;
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -338,7 +287,6 @@ body {
   max-width: var(--sidebar-max-width);
 }
 
-/* Milkdown editor base styles */
 .milkdown {
   outline: none;
   min-height: 100%;
@@ -352,7 +300,6 @@ body {
   margin: 0 auto;
 }
 
-/* Prose typography overrides for dark mode */
 .dark .prose {
   --tw-prose-body: hsl(var(--foreground));
   --tw-prose-headings: hsl(var(--foreground));
@@ -365,7 +312,6 @@ body {
   --tw-prose-bold: hsl(var(--foreground));
 }
 
-/* ── Wikilink rendering — bracket chars hidden, note name shown as link ── */
 .milkdown-editor .wikilink-bracket {
   font-size: 0;
   line-height: 0;

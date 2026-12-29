@@ -1,8 +1,3 @@
-/**
- * GET    /api/workspaces/[id]/variables  - List snippet variables for a workspace
- * POST   /api/workspaces/[id]/variables  - Create/upsert a variable
- * DELETE /api/workspaces/[id]/variables  - Bulk-delete all variables for a workspace
- */
 
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
@@ -25,7 +20,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
   if (!body.name?.trim())
     return json({ error: "name is required" }, { status: 400 });
 
-  // Upsert by name
   const existing = db
     .prepare(
       "SELECT id FROM snippet_variables WHERE workspace_id = ? AND name = ?",
