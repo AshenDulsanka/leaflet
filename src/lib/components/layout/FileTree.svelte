@@ -41,7 +41,6 @@
   const INDENT_PX = 16;
   const FOLDER_DROP_ZONE = 0.25;
 
-  // Track which folders are expanded
   let expanded = $state<Record<string, boolean>>({});
   let handledExpandAllSignal = 0;
 
@@ -57,24 +56,17 @@
     expanded = expandAllOpen ? Object.fromEntries(collectFolderPaths(nodes).map((path) => [path, true])) : {};
   });
 
-  // Drag-and-drop: highlight folder target or root zones while dragging
   let dropTargetPath = $state<string | null>(null);
   let outdentTargetPath = $state<string | null>(null);
 
-  // Edge drop zone indicator (top/bottom of the list)
   let edgeDropActive = $state<'top' | 'bottom' | null>(null);
 
-  // Sibling reorder drag indicator
   let reorderDragOver = $state<{ path: string; position: 'before' | 'after' } | null>(null);
 
-  // Module-level dragged path — avoids browser protected-mode getData() restriction during dragover
   let draggedPath = $state<string | null>(null);
 
-  // Move dialog: currently selected target folder path ('' = root)
   let moveTo = $state<string>('');
 
-  // Root instance receives full tree via `nodes`; child instances can receive
-  // explicit `allNodes` from parent. This stays reactive as tree updates.
   const dragValidationNodes = $derived(allNodes ?? nodes);
   const pathTypeMap = $derived(flattenPathTypeMap(dragValidationNodes));
   const knownPaths = $derived(new Set(pathTypeMap.keys()));
@@ -125,7 +117,6 @@
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const pct = (e.clientY - rect.top) / rect.height;
 
-    // Root-edge: first/last node at depth=0 from a different parent → root move
     if (depth === 0 && getDirname(fromPath) !== '') {
       const isFirstNode = nodes.indexOf(node) === 0;
       const isLastNode = nodes.indexOf(node) === nodes.length - 1;
@@ -190,13 +181,12 @@
       reorderDragOver = null;
 
       if (!fromPath || fromPath === node.path) return;
-      if (!knownPaths.has(fromPath)) return; // reject untrusted drag source
+      if (!knownPaths.has(fromPath)) return;
       if (isInvalidFolderDropTarget(pathTypeMap, fromPath, node.path)) return;
 
       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
       const pct = (e.clientY - rect.top) / rect.height;
 
-      // Root-edge: first/last node at depth=0 from a different parent → root move
       if (depth === 0 && getDirname(fromPath) !== '') {
         const isFirstNode = nodes.indexOf(node) === 0;
         const isLastNode = nodes.indexOf(node) === nodes.length - 1;
@@ -242,14 +232,13 @@
     const fromPath = getDragSourcePath();
     if (!fromPath || !knownPaths.has(fromPath) || fromPath === targetNode.path) return;
     e.preventDefault();
-    e.stopPropagation(); // prevent folder drop handlers from firing
+    e.stopPropagation();
 
     const targetParent = getDirname(targetNode.path);
     const sameSiblings = getDirname(fromPath) === targetParent;
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const pct = (e.clientY - rect.top) / rect.height;
 
-    // Root-edge: first/last node at depth=0 from a different parent → root move
     if (depth === 0 && getDirname(fromPath) !== '') {
       const isFirstNode = nodes.indexOf(targetNode) === 0;
       const isLastNode = nodes.indexOf(targetNode) === nodes.length - 1;
@@ -285,14 +274,13 @@
     try {
       const fromPath = getDragSourcePathFromEvent(e);
       if (!fromPath || fromPath === targetNode.path) return;
-      if (!knownPaths.has(fromPath)) return; // reject untrusted drag source
+      if (!knownPaths.has(fromPath)) return;
 
       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
       const pct = (e.clientY - rect.top) / rect.height;
       const targetParent = getDirname(targetNode.path);
       const sameSiblings = getDirname(fromPath) === targetParent;
 
-      // Root-edge: first/last node at depth=0 from a different parent → root move
       if (depth === 0 && getDirname(fromPath) !== '') {
         const isFirstNode = nodes.indexOf(targetNode) === 0;
         const isLastNode = nodes.indexOf(targetNode) === nodes.length - 1;
@@ -334,7 +322,6 @@
     }
   }
 
-  // Edge drop zone handlers
   function handleEdgeDragOver(e: DragEvent, position: 'top' | 'bottom') {
     const fromPath = getDragSourcePath();
     if (!fromPath || !knownPaths.has(fromPath)) return;
@@ -362,7 +349,6 @@
       const fromParentPath = getDirname(fromPath);
 
       if (fromParentPath === parentPath && onReorderNotes) {
-        // Same-level reorder: place before first or after last
         const allPaths = nodes.map((n) => n.path);
         const newPaths = allPaths.filter((p) => p !== fromPath);
         if (position === 'top') {
@@ -372,7 +358,6 @@
         }
         onReorderNotes(newPaths);
       } else {
-        // Cross-parent: move into this list's parent folder
         onMoveItem?.(fromPath, parentPath);
       }
     } finally {
@@ -382,7 +367,6 @@
 
   let contextMenu = $state<{ x: number; y: number; node: FileNode } | null>(null);
 
-  // Dialog state
   type DialogKind =
     | { type: 'rename'; node: FileNode }
     | { type: 'delete'; node: FileNode }
@@ -419,7 +403,6 @@
     closeContextMenu();
     expanded[node.path] = true;
     if (onNewNoteInFolder) {
-      // Let the parent open the rich NewNoteDialog with template picker
       onNewNoteInFolder(node.path);
     } else {
       activeDialog = { type: 'newFile', parent: node };
@@ -439,7 +422,6 @@
   }
 </script>
 
-<!-- Close context menu on outside click -->
 <svelte:window
   onclick={closeContextMenu}
   ondragstart={() => {
@@ -451,7 +433,6 @@
   ondrop={clearDragState}
 />
 
-<!-- Dialogs -->
 {#if activeDialog !== null}
   {#if activeDialog.type === 'rename'}
     {@const d = activeDialog}
@@ -460,7 +441,7 @@
       defaultValue={d.node.name}
       confirmLabel="Rename"
       onConfirm={(newName) => {
-        const node = d.node; // capture before nullifying reactive state
+        const node = d.node;
         activeDialog = null;
         if (!newName || newName === node.name) return;
         const dir = node.path.includes('/')
@@ -480,7 +461,7 @@
       confirmLabel="Delete"
       destructive={true}
       onConfirm={() => {
-        const path = d.node.path; // capture before nullifying reactive state
+        const path = d.node.path;
         activeDialog = null;
         onDeleteItem(path);
       }}
@@ -493,7 +474,7 @@
       placeholder="note-name"
       confirmLabel="Create"
       onConfirm={(name) => {
-        const parentPath = d.parent.path; // capture before nullifying reactive state
+        const parentPath = d.parent.path;
         activeDialog = null;
         if (!name) return;
         onCreateFile(`${parentPath}/${name.endsWith('.md') ? name : `${name}.md`}`);
@@ -507,7 +488,7 @@
       placeholder="folder-name"
       confirmLabel="Create"
       onConfirm={(name) => {
-        const parentPath = d.parent.path; // capture before nullifying reactive state
+        const parentPath = d.parent.path;
         activeDialog = null;
         if (name) onCreateFolder(`${parentPath}/${name}`);
       }}
@@ -588,7 +569,6 @@
   data-testid={depth === 0 ? 'filetree-root-list' : undefined}
   role="presentation"
 >
-<!-- Top edge drop zone: drop here to place before the first item -->
 {#if draggedPath !== null && nodes.length > 0}
   <div
     class="rounded transition-colors {edgeDropActive === 'top' ? 'h-2 bg-primary/40' : 'h-1'}"
@@ -601,7 +581,6 @@
 {#each nodes as node (node.path)}
   <div>
     {#if node.type === 'folder'}
-      <!-- Folder row with drop target and reorder support -->
       <div
         class="rounded transition-colors {outdentTargetPath === node.path
           ? 'bg-primary/10 ring-2 ring-primary/70'
@@ -648,7 +627,6 @@
         <span class="truncate">{node.name}</span>
       </button>
 
-      <!-- Recursive children -->
       {#if expanded[node.path] && node.children}
         <div>
           <FileTree
@@ -673,7 +651,6 @@
       {/if}
       </div>
     {:else}
-      <!-- File row -->
       <div
         class="flex w-full items-center gap-1 rounded py-0.5 hover:bg-accent
                {activeFile === node.path ? 'bg-primary/10 text-primary font-medium' : 'text-foreground'}
@@ -704,7 +681,6 @@
     {/if}
   </div>
 {/each}
-<!-- Bottom edge drop zone: drop here to place after the last item -->
 {#if draggedPath !== null && nodes.length > 0}
   <div
     class="rounded transition-colors {edgeDropActive === 'bottom' ? 'h-2 bg-primary/40' : 'h-1'}"

@@ -40,7 +40,6 @@
 
   let { workspaceId, host, uiMode = 'modal', onUpdated, onPortAdded, onDeletePort, onCancel }: Props = $props();
 
-  // Form state synced when a different host is opened for editing.
   let syncedHostId = $state<string | null>(null);
   let editIp = $state('');
   let editHostname = $state('');
@@ -193,7 +192,6 @@
       <span class="text-[10px] text-muted-foreground">Notes</span>
       <textarea rows={3} bind:value={editNotes} class="w-full resize-none rounded border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
     </label>
-    <!-- Screenshot -->
     <div class="space-y-1">
       <span class="text-[10px] text-muted-foreground">Screenshot</span>
       {#if screenshotsLoading}
@@ -209,7 +207,6 @@
         {/if}
       {/if}
     </div>
-    <!-- Ports -->
     <div class="space-y-0.5">
       <div class="flex items-center justify-between">
         <p class="text-[10px] text-muted-foreground">Ports</p>
@@ -309,7 +306,6 @@
           {/if}
         {/if}
       </div>
-      <!-- Ports -->
       <div class="space-y-1">
         <div class="flex items-center justify-between">
           <p class="text-xs text-muted-foreground">Ports</p>

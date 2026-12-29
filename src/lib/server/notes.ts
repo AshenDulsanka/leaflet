@@ -1,9 +1,3 @@
-/**
- * Server-side utilities for reading and writing notes (.md files).
- * All path operations go through safePath() to prevent directory traversal.
- *
- * SECURITY: See SECURITY.md for the full requirements.
- */
 
 import { promises as fs } from "fs";
 import { resolve, join, extname, basename, dirname, relative } from "path";
@@ -65,7 +59,6 @@ export async function readTree(
     }
   }
 
-  // Sort: folders before files, then alphabetically
   return nodes.sort((a, b) => {
     if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
     return a.name.localeCompare(b.name);
@@ -93,7 +86,6 @@ export function sortTreeNodes(
       const aOrder = a.sort_order ?? Infinity;
       const bOrder = b.sort_order ?? Infinity;
       if (aOrder !== bOrder) return aOrder - bOrder;
-      // tie-break: folders before files, then alphabetical
       if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
       return a.name.localeCompare(b.name);
     });
@@ -123,13 +115,10 @@ export async function createNote(
   const filePath = safePath(relativePath);
   if (isDirectory) {
     await fs.mkdir(filePath, { recursive: true });
-    // Mark the empty directory so git tracks it
     await fs.writeFile(join(filePath, ".gitkeep"), "");
   } else {
     await fs.mkdir(dirname(filePath), { recursive: true });
-    // Create with empty content if it doesn't exist
     await fs.writeFile(filePath, "", { flag: "wx" });
-    // Now that the directory has a real note, remove the placeholder
     const gitkeep = join(dirname(filePath), ".gitkeep");
     try {
       await fs.unlink(gitkeep);
@@ -263,8 +252,6 @@ export async function searchNotes(query: string): Promise<
 
   await searchDir(notesDir);
 
-  // Group by file and limit to 15 matches per file, 100 total.
-  // The UI groups results by file so every match is displayed.
   const perFile = new Map<string, typeof results>();
   for (const r of results) {
     if (!perFile.has(r.path)) perFile.set(r.path, []);

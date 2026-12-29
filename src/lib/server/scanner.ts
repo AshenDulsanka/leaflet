@@ -1,8 +1,3 @@
-/**
- * Pure TypeScript scanner output parser.
- * Supports Nessus (.nessus XML) and Burp Suite XML export formats.
- * No I/O, no DB — safe to unit-test in isolation.
- */
 
 import type {
   FindingSeverity,
@@ -10,7 +5,6 @@ import type {
   ScannerParseResult,
 } from "$lib/types";
 
-// ─── Format detection ─────────────────────────────────────────────────────────
 
 export function detectScannerFormat(
   raw: string,
@@ -21,15 +15,12 @@ export function detectScannerFormat(
   return "unknown";
 }
 
-// ─── XML helpers ──────────────────────────────────────────────────────────────
 
-/** Get the value of a named attribute from an XML opening tag string. */
 function attr(tag: string, name: string): string {
   const m = new RegExp(`${name}="([^"]*)"`, "i").exec(tag);
   return m ? decodeXmlEnt(m[1]) : "";
 }
 
-/** Extract and decode the text content of the first matching XML tag in block. */
 function tagText(block: string, tag: string): string {
   const m = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i").exec(block);
   if (!m) return "";
@@ -51,7 +42,6 @@ function cap(s: string, max = 4000): string {
   return s.length > max ? s.slice(0, max) + "..." : s;
 }
 
-// ─── Nessus ───────────────────────────────────────────────────────────────────
 
 function mapNessusSeverity(raw: string): FindingSeverity {
   switch (raw.trim()) {
@@ -110,7 +100,6 @@ export function parseNessus(xml: string): ScannerParseResult {
   return { findings, errors: [] };
 }
 
-// ─── Burp Suite ───────────────────────────────────────────────────────────────
 
 function mapBurpSeverity(raw: string): FindingSeverity {
   switch (raw.trim().toLowerCase()) {
@@ -158,7 +147,6 @@ export function parseBurp(xml: string): ScannerParseResult {
   return { findings, errors: [] };
 }
 
-// ─── Unified entry point ──────────────────────────────────────────────────────
 
 export function parseScanner(xml: string): ScannerParseResult {
   const fmt = detectScannerFormat(xml);

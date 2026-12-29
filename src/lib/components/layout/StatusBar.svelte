@@ -11,7 +11,6 @@
 
   let { activeFile, isSaving, isDirty, wordCount, editorMode }: Props = $props();
 
-  // Display only the last two path segments so the bar doesn't overflow
   const displayPath = $derived.by(() => {
     if (!activeFile) return null;
     const parts = activeFile.split('/');
@@ -23,13 +22,10 @@
   class="flex h-6 shrink-0 items-center gap-4 border-t border-border bg-muted/50 px-3 text-xs text-muted-foreground"
 >
   {#if activeFile}
-    <!-- File path -->
     <span class="truncate max-w-xs" title={activeFile}>{displayPath}</span>
 
-    <!-- Divider -->
     <span class="text-border">|</span>
 
-    <!-- Save status -->
     <span class="flex items-center gap-1">
       {#if isSaving}
         <Save size={10} class="animate-pulse text-primary" />
@@ -43,16 +39,12 @@
       {/if}
     </span>
 
-    <!-- Divider -->
     <span class="text-border">|</span>
 
-    <!-- Word count -->
     <span>{wordCount} {wordCount === 1 ? 'word' : 'words'}</span>
 
-    <!-- Divider -->
     <span class="text-border">|</span>
 
-    <!-- Editor mode -->
     <span class="flex items-center gap-1">
       {#if editorMode === 'wysiwyg'}
         <Eye size={10} />
@@ -66,6 +58,5 @@
     <span>No file open</span>
   {/if}
 
-  <!-- Push remaining info to the right -->
   <span class="ml-auto">Leaflet Notes</span>
 </footer>

@@ -81,7 +81,6 @@
       if (!res.ok) { console.error('Failed to add host:', res.status); return; }
       const host: Host = await res.json();
 
-      // Add initial ports
       for (const p of newPortsOnCreate) {
         const num = parseInt(p.number);
         if (isNaN(num) || num < 1 || num > 65535) continue;
@@ -96,7 +95,6 @@
         }
       }
 
-      // Handle screenshot
       let screenshotFilename = '';
       if (newScreenshotChoice && newScreenshotChoice !== 'upload') {
         screenshotFilename = newScreenshotChoice;
@@ -125,7 +123,6 @@
     }
   }
 
-  // Shared form fields snippet — used by both inline and modal variants
   const inputClass = (size: 'sm' | 'lg') =>
     `w-full rounded border border-border bg-background px-2 ${size === 'lg' ? 'py-1.5 text-sm' : 'py-1 text-xs'} focus:outline-none focus:ring-1 focus:ring-primary`;
 </script>
@@ -165,7 +162,6 @@
         { value: 'out-of-scope', label: 'Out-of-scope' }
       ]} />
     </div>
-    <!-- Initial ports -->
     <div class="space-y-1">
       <div class="flex items-center justify-between">
         <span class="text-[10px] text-muted-foreground">Initial ports</span>
@@ -182,7 +178,6 @@
         </div>
       {/each}
     </div>
-    <!-- Screenshot -->
     <div class="space-y-1">
       <span class="text-[10px] text-muted-foreground">Screenshot</span>
       {#if screenshotsLoading}
@@ -246,7 +241,6 @@
         <span class="text-xs text-muted-foreground">Notes</span>
         <textarea rows={2} bind:value={newNotes} placeholder="Optional notes about this host" class="w-full resize-none rounded border border-border bg-background px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
       </label>
-      <!-- Initial ports -->
       <div class="space-y-1 mt-2 border-t border-border pt-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-foreground">Initial ports</span>
@@ -263,7 +257,6 @@
           </div>
         {/each}
       </div>
-      <!-- Screenshot -->
       <div class="space-y-1 mt-2 border-t border-border pt-2">
         <span class="text-xs font-medium text-foreground">Screenshot</span>
         {#if screenshotsLoading}

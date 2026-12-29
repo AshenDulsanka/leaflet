@@ -27,7 +27,6 @@
 
   const { workspaceId, onClose }: Props = $props();
 
-  // Register the custom node renderer
   const nodeTypes: NodeTypes = { topoNode: NetworkTopologyNode };
 
   let nodes = $state.raw<Node[]>([]);
@@ -37,7 +36,6 @@
   let confirmDeleteOpen = $state(false);
   let pendingDeleteEdgeId = $state<string | null>(null);
 
-  // Debounce timers per node — avoid spamming PATCH on every drag tick
   const posTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
   function clearPositionTimers(): void {
@@ -45,7 +43,6 @@
     posTimers.clear();
   }
 
-  /** Arrange hosts in a circle when no stored position exists. */
   function autoPosition(index: number, total: number): { x: number; y: number } {
     if (total <= 1) return { x: 300, y: 300 };
     const radius = Math.max(150, total * 40);
@@ -117,7 +114,6 @@
           target_host_id: params.target,
         }),
       });
-      // 409 = already exists, 400/404 = validation errors — silently ignore
       if (!res.ok) return;
       const created = (await res.json()) as TopologyEdge;
       edges = addEdge(
@@ -134,7 +130,6 @@
     }
   }
 
-  /** Persist node position after a drag — debounced to 500 ms. */
   function handleNodeDragStop({
     targetNode,
   }: {
@@ -235,7 +230,6 @@
     aria-label="Network Topology"
     transition:fly={{ y: 20, duration: 200, easing: cubicOut }}
   >
-  <!-- Header -->
   <div class="flex h-10 shrink-0 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <Workflow size={15} class="text-muted-foreground" />
@@ -275,7 +269,6 @@
     </div>
   </div>
 
-  <!-- Canvas or empty state -->
   {#if nodes.length === 0 && !loading}
     <div class="flex flex-1 items-center justify-center">
       <p class="text-sm text-muted-foreground">
@@ -299,7 +292,6 @@
         <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
       </SvelteFlow>
 
-      <!-- Status legend -->
       <div
         class="absolute bottom-4 right-4 z-10 flex gap-3 rounded border border-border bg-background/80 px-3 py-1.5 text-[10px] backdrop-blur-sm"
       >

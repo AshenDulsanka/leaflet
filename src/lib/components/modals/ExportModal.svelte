@@ -80,7 +80,6 @@
     win.document.write(buildHtmlPage(html));
     win.document.close();
     win.focus();
-    // Slight delay so the browser finishes rendering before showing print dialog
     setTimeout(() => win.print(), 450);
     lastExported = 'print';
   }
@@ -92,7 +91,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
@@ -103,7 +101,6 @@
   aria-label="Close export"
 ></div>
 
-<!-- Modal -->
 <div
   transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
   class="fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
@@ -111,7 +108,6 @@
   aria-modal="true"
   aria-label="Export note"
 >
-  <!-- Header -->
   <div class="flex items-center gap-2 border-b border-border px-5 py-3.5">
     <Download size={16} class="shrink-0 text-muted-foreground" />
     <h2 class="flex-1 text-sm font-semibold text-foreground">Export note</h2>
@@ -129,7 +125,6 @@
       Exporting: <span class="font-mono text-foreground">{fileName}.md</span>
     </p>
 
-    <!-- Markdown download -->
     <button
       class="flex w-full items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-left transition-colors hover:border-primary/50 hover:bg-accent"
       onclick={exportMarkdown}
@@ -144,7 +139,6 @@
       {/if}
     </button>
 
-    <!-- HTML export -->
     <button
       class="flex w-full items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-left transition-colors hover:border-primary/50 hover:bg-accent"
       onclick={exportHtml}
@@ -159,7 +153,6 @@
       {/if}
     </button>
 
-    <!-- Print / PDF -->
     <button
       class="flex w-full items-center gap-3 rounded-lg border border-border bg-background px-4 py-3 text-left transition-colors hover:border-primary/50 hover:bg-accent"
       onclick={printNote}

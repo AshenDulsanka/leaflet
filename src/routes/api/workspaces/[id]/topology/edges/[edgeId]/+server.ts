@@ -1,7 +1,3 @@
-/**
- * DELETE /api/workspaces/[id]/topology/edges/[edgeId]
- * Remove a topology connection between two hosts.
- */
 
 import { error } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";

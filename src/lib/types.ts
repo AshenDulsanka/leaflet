@@ -1,16 +1,12 @@
-/**
- * Shared types for the notes app.
- * These are used both client-side and in server routes.
- */
 
 /** A node in the file tree -- either a folder or a .md file */
 export interface FileNode {
   name: string;
-  path: string; // relative path from NOTES_DIR root
+  path: string;
   type: "file" | "folder";
-  children?: FileNode[]; // only present when type === 'folder'
-  extension?: string; // only present when type === 'file'
-  sort_order?: number; // custom sort position; absent means unset (treated as Infinity)
+  children?: FileNode[];
+  extension?: string;
+  sort_order?: number;
 }
 
 /** A screenshot with workspace-scoped metadata */
@@ -28,7 +24,7 @@ export interface SearchResult {
   fileName: string;
   line: number;
   lineText: string;
-  context: string; // surrounding lines for preview
+  context: string;
 }
 
 /** A note loaded from disk */
@@ -50,13 +46,10 @@ export interface Workspace {
   total_flags: number;
   passing_flags: number;
   notes_folder: string;
-  /** Built-in workspace preset identifier, e.g. 'cpts'. NULL means no preset. */
   preset: string | null;
-  /** Display order — lower values appear first in workspace lists. */
   sort_order: number;
   created_at: string;
   updated_at: string;
-  // Joined aggregates (from list/get queries)
   host_count?: number;
   flag_count?: number;
 }
@@ -68,11 +61,11 @@ export interface Host {
   ip: string;
   hostname?: string;
   os?: string;
-  segment?: string; // network segment / subnet
+  segment?: string;
   ports: Port[];
   status: HostStatus;
   accessMethod?: string;
-  pivotTo?: string[]; // host IDs reachable from this host
+  pivotTo?: string[];
   credentialIds: string[];
   flagIds: string[];
   notes?: string;
@@ -100,7 +93,7 @@ export interface Credential {
   id: string;
   workspaceId: string;
   username: string;
-  secret: string; // password, hash, key contents
+  secret: string;
   credentialType: CredentialType;
   sourceHostId?: string;
   sourceMethod?: string;
@@ -133,10 +126,10 @@ export interface Flag {
 /** A command snippet with variable placeholders */
 export interface CommandSnippet {
   id: string;
-  workspaceId?: string; // null means it's a global snippet
+  workspaceId?: string;
   category: SnippetCategory;
   title: string;
-  command: string; // may contain {VARIABLE_NAME} placeholders
+  command: string;
   description?: string;
   tags: string[];
 }
@@ -207,7 +200,6 @@ export interface Finding {
   mitre_technique_name: string;
   created_at: string;
   updated_at: string;
-  // Joined from hosts table
   host_ip?: string | null;
   host_hostname?: string | null;
 }
@@ -309,7 +301,6 @@ export interface OperationLogEntry {
   timestamp: string;
   created_at: string;
   updated_at: string;
-  // Joined fields from hosts table
   host_ip?: string | null;
   host_hostname?: string | null;
 }

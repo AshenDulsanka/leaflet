@@ -1,7 +1,3 @@
-/**
- * POST /api/screenshots - upload a screenshot blob and return its URL
- * GET  /api/screenshots  - list all screenshots in SCREENSHOTS_DIR
- */
 
 import { json, error } from "@sveltejs/kit";
 import { promises as fs } from "fs";
@@ -22,7 +18,7 @@ const ALLOWED_TYPES = new Set([
   "image/gif",
   "image/webp",
 ]);
-const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_BYTES = 10 * 1024 * 1024;
 const SAFE_NAME = /^[a-z0-9][a-z0-9-]*\.(png|jpg|jpeg|gif|webp)$/;
 
 export const GET: RequestHandler = async ({ url }) => {
@@ -32,7 +28,6 @@ export const GET: RequestHandler = async ({ url }) => {
     if (workspaceIdParam.trim() === "") {
       return error(400, "workspaceId must not be empty");
     }
-    // Workspace-scoped: only return screenshots that belong to this workspace
     try {
       const filenames = getScreenshotFilenamesForWorkspace(workspaceIdParam);
       const metaMap = getScreenshotMetadataForWorkspace(workspaceIdParam);
@@ -40,7 +35,6 @@ export const GET: RequestHandler = async ({ url }) => {
       await fs.mkdir(dir, { recursive: true });
       const screenshots: ScreenshotMeta[] = [];
       for (const f of filenames) {
-        // Re-validate every filename retrieved from the DB before any file access
         if (!SAFE_NAME.test(f)) continue;
         try {
           const stat = await fs.stat(join(dir, f));
@@ -64,7 +58,6 @@ export const GET: RequestHandler = async ({ url }) => {
     }
   }
 
-  // No workspaceId supplied: full-dir scan (kept for backward compat / paste uploads)
   try {
     const dir = getScreenshotsDir();
     await fs.mkdir(dir, { recursive: true });
@@ -104,7 +97,6 @@ export const POST: RequestHandler = async ({ request }) => {
   const buffer = Buffer.from(await file.arrayBuffer());
   const filename = await saveScreenshot(buffer, ext);
 
-  // If a workspace_id is supplied, create the metadata row
   if (
     workspaceIdRaw !== null &&
     typeof workspaceIdRaw === "string" &&

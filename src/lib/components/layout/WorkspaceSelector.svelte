@@ -95,7 +95,6 @@
 
 <div class="relative px-2 pb-2">
   <div class="rounded-md border border-border bg-card p-0.5 shadow-sm ring-1 ring-border/60">
-    <!-- Workspace trigger button -->
     <div
       class="flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 hover:bg-accent"
       onclick={(e) => { e.stopPropagation(); dropdownOpen = !dropdownOpen; }}
@@ -122,7 +121,6 @@
     </div>
   </div>
 
-  <!-- Dropdown list -->
   {#if dropdownOpen}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -201,7 +199,6 @@
   {/if}
 </div>
 
-<!-- Right-click context menu on the active workspace trigger -->
 {#if contextMenu}
   {@const m = contextMenu}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -226,7 +223,6 @@
   </div>
 {/if}
 
-<!-- Rename dialog -->
 {#if renameModalId !== null}
   <Dialog
     title="Rename Workspace"
@@ -241,7 +237,6 @@
   />
 {/if}
 
-<!-- Delete confirm dialog -->
 {#if confirmDelete}
   <ConfirmDialog
     title="Delete Workspace"

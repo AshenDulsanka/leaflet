@@ -23,7 +23,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
@@ -34,7 +33,6 @@
   aria-label="Close settings"
 ></div>
 
-<!-- Modal -->
 <div
   transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
   class="fixed left-1/2 top-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
@@ -42,7 +40,6 @@
   aria-modal="true"
   aria-label="Settings"
 >
-  <!-- Header -->
   <div class="flex items-center gap-2 border-b border-border px-5 py-3.5">
     <Settings size={16} class="shrink-0 text-muted-foreground" />
     <h2 class="flex-1 text-sm font-semibold text-foreground">Settings</h2>
@@ -56,7 +53,6 @@
   </div>
 
   <div class="space-y-5 px-5 py-4">
-    <!-- Theme -->
     <section>
       <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
         Appearance
@@ -86,7 +82,6 @@
       </div>
     </section>
 
-    <!-- Editor mode -->
     <section>
       <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
         Editor
@@ -117,7 +112,6 @@
       <p class="mt-1.5 text-xs text-muted-foreground">Toggle anytime with Ctrl+M while editing.</p>
     </section>
 
-    <!-- Interaction mode -->
     <section>
       <h3 class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
         Interaction
@@ -146,7 +140,6 @@
       </div>
     </section>
 
-    <!-- System info -->
     <section>
       <h3 class="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
         <Info size={11} />
@@ -169,7 +162,6 @@
     </section>
   </div>
 
-  <!-- Footer -->
   <div class="border-t border-border px-5 py-2.5">
     <p class="text-xs text-muted-foreground">
       Press <kbd class="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">?</kbd>

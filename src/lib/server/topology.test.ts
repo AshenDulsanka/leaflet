@@ -1,8 +1,3 @@
-/**
- * Tests for migration v10 (network topology) and topology_edges table behaviour.
- *
- * Uses an in-memory / temp SQLite DB — no real notes.db is touched.
- */
 
 import { tmpdir } from "os";
 import { join } from "path";
@@ -10,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type Database from "better-sqlite3";
 import { randomUUID } from "crypto";
 
-// Point to a temp directory before the module is imported.
 process.env.NOTES_DATA_DIR = join(
   tmpdir(),
   `leaflet-topology-test-${process.pid}`,
@@ -22,9 +16,6 @@ afterEach(() => {
   reloadDb();
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Migration v10 — schema existence
-// ─────────────────────────────────────────────────────────────────────────────
 describe("migration v10 – topology schema", () => {
   it("adds topo_x column to hosts", () => {
     const db = getDb();
@@ -63,9 +54,6 @@ describe("migration v10 – topology schema", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// topology_edges CRUD
-// ─────────────────────────────────────────────────────────────────────────────
 describe("topology edges CRUD", () => {
   let db: Database.Database;
   let workspaceId: string;

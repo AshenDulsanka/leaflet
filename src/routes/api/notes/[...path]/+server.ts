@@ -1,14 +1,3 @@
-/**
- * Notes CRUD API
- *
- * GET    /api/notes/[...path] - Read a note's content
- * PUT    /api/notes/[...path] - Write/update a note's content
- * POST   /api/notes/[...path] - Create a new note or folder
- * DELETE /api/notes/[...path] - Delete a note or folder
- * PATCH  /api/notes/[...path] - Rename/move a note or folder
- *
- * SECURITY: All paths go through safePath() -- see SECURITY.md
- */
 
 import { json, error } from "@sveltejs/kit";
 import {
@@ -20,7 +9,6 @@ import {
 } from "$lib/server/notes";
 import type { RequestHandler } from "./$types";
 
-/** Type guard for filesystem errors that carry a `code` property. */
 function isErrnoError(err: unknown): err is Error & { code: string } {
   return err instanceof Error && "code" in err;
 }
@@ -63,7 +51,6 @@ export const PUT: RequestHandler = async ({ params, request }) => {
   const path = params.path;
   if (!path) return error(400, "Path is required");
 
-  // Only allow writing .md files
   if (!path.endsWith(".md")) return error(400, "Only .md files can be written");
 
   try {

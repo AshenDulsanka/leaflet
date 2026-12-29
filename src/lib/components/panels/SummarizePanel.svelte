@@ -19,8 +19,6 @@
   let bodyEl = $state<HTMLDivElement | null>(null);
 
   onMount(async () => {
-    // Snapshot note content at mount time - the component only mounts once per
-    // summarize action, so we take the content as-is and build the prompt here.
     const prompt =
       `You are creating a compressed quick-reference card from the following note. Your output MUST be shorter than the input - aim for 25% of the original length.
 
@@ -93,10 +91,9 @@ ${noteContent.slice(0, 6000)}`;
     }
   });
 
-  // Scroll to bottom as summary streams in
   $effect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    summary; // track streaming updates
+    summary;
     if (bodyEl) {
       requestAnimationFrame(() => {
         if (bodyEl) bodyEl.scrollTop = bodyEl.scrollHeight;
@@ -133,7 +130,6 @@ ${noteContent.slice(0, 6000)}`;
   }
 </script>
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 flex items-start justify-center bg-black/50 pt-16 backdrop-blur-sm"
@@ -143,12 +139,10 @@ ${noteContent.slice(0, 6000)}`;
   onkeydown={(e) => e.key === 'Escape' && onClose()}
   tabindex="-1"
 >
-  <!-- Panel -->
   <div
     transition:fly={{ y: -10, duration: 200, easing: cubicOut }}
     class="flex max-h-[70vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
   >
-    <!-- Header -->
     <div class="flex shrink-0 items-center gap-2 border-b border-border bg-amber-500/10 px-4 py-3">
       <Sparkles size={16} class="shrink-0 text-amber-500" />
       <span class="flex-1 text-sm font-semibold text-foreground">Note Summary</span>
@@ -164,7 +158,6 @@ ${noteContent.slice(0, 6000)}`;
       </button>
     </div>
 
-    <!-- Body -->
     <div bind:this={bodyEl} class="flex-1 overflow-y-auto px-5 py-4 text-sm text-foreground">
       {#if loading && !summary}
         <div class="flex items-center gap-3 text-muted-foreground">
@@ -182,7 +175,6 @@ ${noteContent.slice(0, 6000)}`;
       {/if}
     </div>
 
-    <!-- Footer -->
     <div class="flex shrink-0 items-center justify-end gap-2 border-t border-border px-4 py-2.5">
       <button
         class="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground disabled:opacity-40"

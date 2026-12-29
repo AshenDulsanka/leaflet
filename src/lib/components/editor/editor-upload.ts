@@ -1,8 +1,3 @@
-/**
- * Client-side image upload helpers for the editor.
- * Uses an explicit allowlist to prevent non-image types (e.g. SVG with JS)
- * from being sent to the server, even though the server also validates.
- */
 
 const ALLOWED_UPLOAD_TYPES = new Set([
   "image/png",

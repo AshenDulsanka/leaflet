@@ -1,4 +1,3 @@
-// Polyfill missing Web Animations API hooks used by Svelte transitions in jsdom.
 if (typeof Element !== "undefined" && !Element.prototype.animate) {
   Element.prototype.animate = function animate(): Animation {
     const noop = () => undefined;

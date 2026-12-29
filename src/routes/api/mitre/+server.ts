@@ -1,11 +1,3 @@
-/**
- * GET /api/mitre
- * Returns the MITRE Enterprise ATT&CK technique list, extracted from the STIX bundle
- * hosted at https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json.
- *
- * Results are cached in-memory for 24 hours to avoid hammering the upstream source on
- * every request. The server process is long-running, so a module-level cache variable is adequate.
- */
 
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -13,26 +5,19 @@ import type { RequestHandler } from "@sveltejs/kit";
 const MITRE_URL =
   "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json";
 
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 export interface MitreTechnique {
-  /** MITRE ATT&CK external ID, e.g. "T1059" or "T1059.001" */
   external_id: string;
-  /** Human-readable technique name */
   name: string;
-  /** First tactic phase this technique belongs to (from kill_chain_phases) */
   tactic: string;
-  /** First 300 characters of the STIX description field */
   description: string;
-  /** Canonical MITRE ATT&CK URL for this technique */
   url: string;
 }
 
-// Module-level cache — survives for the lifetime of the server process.
 let cachedTechniques: MitreTechnique[] | null = null;
 let cacheTimestamp = 0;
 
-// --- STIX type definitions (minimal, for extraction purposes) ---
 
 interface StixExternalReference {
   source_name: string;
@@ -65,7 +50,6 @@ function extractTechniques(bundle: StixBundle): MitreTechnique[] {
 
   for (const obj of bundle.objects) {
     if (obj.type !== "attack-pattern") continue;
-    // Skip deprecated and revoked entries
     if (obj.x_mitre_deprecated || obj.revoked) continue;
 
     const refs = obj.external_references ?? [];

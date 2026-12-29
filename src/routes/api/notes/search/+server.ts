@@ -1,7 +1,3 @@
-/**
- * GET /api/notes/search?q=<query>
- * Full-text search across all .md files in the notes directory.
- */
 
 import { json } from "@sveltejs/kit";
 import { searchNotes } from "$lib/server/notes";

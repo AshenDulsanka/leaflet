@@ -2,7 +2,6 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, describe, expect, it } from "vitest";
 
-// Point to a temp directory before the module is imported so no real DB is created.
 process.env.NOTES_DATA_DIR = join(tmpdir(), `leaflet-db-test-${process.pid}`);
 
 const { getDb, checkpoint, reloadDb } = await import("$lib/server/database.js");

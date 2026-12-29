@@ -101,13 +101,6 @@ describe("calculateCvss", () => {
   });
 
   it("severity boundary: score = 4.0 is Medium", () => {
-    // AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N
-    // ISCbase = 1-(1-0.22)*(1-0.22)*(1-0) = 1-0.78*0.78 = 1-0.6084 = 0.3916
-    // ISC = 6.42 * 0.3916 = 2.51...
-    // ExSS = 8.22 * 0.85 * 0.44 * 0.62 * 0.62 = ...
-    // Need to find a combination that gives exactly 4.0 after ceiling.
-    // 3.91 < raw <= 4.0 becomes 4.0.
-    // Just verify the Medium boundary with a known Medium score:
     const metrics: CvssMetrics = {
       AV: "N",
       AC: "L",
@@ -126,7 +119,6 @@ describe("calculateCvss", () => {
   });
 
   it("severity boundary: score = 3.9 is Low", () => {
-    // AV:P/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L
     const metrics: CvssMetrics = {
       AV: "P",
       AC: "H",
@@ -139,7 +131,6 @@ describe("calculateCvss", () => {
     };
     const result = calculateCvss(metrics);
     expect(result).not.toBeNull();
-    // This should be a Low severity score
     expect(result!.severity).toBe("Low");
     expect(result!.score).toBeGreaterThan(0);
     expect(result!.score).toBeLessThan(4.0);

@@ -1,7 +1,3 @@
-/**
- * GET  /api/workspaces/[id]/oplog  - List operation log entries (newest first by timestamp)
- * POST /api/workspaces/[id]/oplog  - Create a new operation log entry
- */
 
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";

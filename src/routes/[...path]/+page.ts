@@ -1,6 +1,3 @@
-// Notes are loaded client-side from the file API. Disable SSR so SvelteKit
-// does not attempt to render the page on the server (where the Docker FS
-// API is available but the client-side fetch calls would target the wrong host).
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 
@@ -17,7 +14,6 @@ function encodePathForUrl(path: string): string {
 export const load: PageLoad = async ({ fetch, params }) => {
   const rawPath = (params.path ?? "").replace(/^\/+|\/+$/g, "");
 
-  // Root path: the page's onMount will redirect to the active workspace.
   if (!rawPath) {
     return {};
   }

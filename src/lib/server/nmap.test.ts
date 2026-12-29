@@ -1,7 +1,3 @@
-/**
- * Unit tests for the Nmap output parser (src/lib/server/nmap.ts).
- * Uses an isolated temp NOTES_DATA_DIR so no real DB is touched.
- */
 
 import { tmpdir } from "os";
 import { join } from "path";
@@ -16,9 +12,6 @@ import {
   parseNmapXml,
 } from "$lib/server/nmap.js";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// detectFormat
-// ─────────────────────────────────────────────────────────────────────────────
 
 describe("detectFormat", () => {
   it("detects grepable format from # Nmap header", () => {
@@ -50,9 +43,6 @@ describe("detectFormat", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// parseNmapGrepable
-// ─────────────────────────────────────────────────────────────────────────────
 
 const GREPABLE_SINGLE = `# Nmap 7.94 scan initiated Mon Jan  1 00:00:00 2024
 Host: 10.0.0.1 (target.lab)	Status: Up
@@ -136,9 +126,6 @@ Host: 10.0.0.6 (beta)	Ports: 80/open/tcp//http///
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// parseNmapXml
-// ─────────────────────────────────────────────────────────────────────────────
 
 const XML_SINGLE = `<?xml version="1.0"?>
 <nmaprun>
@@ -239,9 +226,6 @@ describe("parseNmapXml – empty ports block", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// parseNmap (unified entry point)
-// ─────────────────────────────────────────────────────────────────────────────
 
 describe("parseNmap", () => {
   it("delegates to grepable parser", () => {

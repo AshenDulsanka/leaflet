@@ -1,7 +1,3 @@
-/**
- * GET  /api/workspaces/[id]/findings  - List findings for a workspace (newest first)
- * POST /api/workspaces/[id]/findings  - Create a new finding
- */
 
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";

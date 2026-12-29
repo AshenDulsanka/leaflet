@@ -1,8 +1,3 @@
-/**
- * PATCH /api/workspaces/reorder
- * Accepts { order: string[] } — an array of workspace IDs in the desired display order.
- * Sets each workspace's sort_order to its index position (0-based) in a single transaction.
- */
 
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -28,7 +23,6 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 
   const order = body.order as unknown[];
 
-  // Validate every entry is a non-empty string
   for (const item of order) {
     if (typeof item !== "string" || !item.trim()) {
       return json(
@@ -40,7 +34,6 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 
   const ids = [...new Set(order as string[])];
 
-  // Verify all provided IDs exist in the database before committing changes
   const stmt = db.prepare("SELECT id FROM workspaces WHERE id = ?");
   for (const id of ids) {
     const row = stmt.get(id) as { id: string } | undefined;

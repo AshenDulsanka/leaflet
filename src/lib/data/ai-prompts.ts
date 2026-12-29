@@ -7,7 +7,6 @@ const p = (f: Omit<AiPromptTemplate, "id">): AiPromptTemplate => ({
 });
 
 export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
-  // ─── RECON ────────────────────────────────────────────────────────────────
   p({
     category: "recon",
     title: "Analyse scan results for quick wins",
@@ -24,7 +23,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "Based on the open ports and services listed in this note, enumerate the attack surface. For each service category (web, SMB, RPC, database, etc.) suggest enumeration commands or tools I should run next.",
   }),
 
-  // ─── EXPLOITATION ──────────────────────────────────────────────────────────
   p({
     category: "exploitation",
     title: "Suggest exploits for [SERVICE]",
@@ -42,7 +40,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "My exploit attempt against [TARGET] is failing. The error or unexpected behaviour is described in this note. Analyse the output, identify the most likely cause of failure, and suggest two concrete fixes to try.",
   }),
 
-  // ─── PRIVESC ───────────────────────────────────────────────────────────────
   p({
     category: "privesc",
     title: "Linux privilege escalation vectors",
@@ -60,7 +57,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "Review the Windows enumeration output in this note (SePrivileges, service misconfigs, unquoted paths, scheduled tasks, AlwaysInstallElevated, etc.). Identify the top privilege escalation vectors and provide step-by-step exploitation instructions for the most viable path.",
   }),
 
-  // ─── POST-EXPLOITATION ─────────────────────────────────────────────────────
   p({
     category: "post-exploitation",
     title: "Post-exploitation checklist for [HOSTNAME]",
@@ -77,7 +73,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "Based on the credentials, network segments, and host information in this note, identify the most viable lateral movement options. For each path, list required tools, commands, and expected artefacts to clean up afterwards.",
   }),
 
-  // ─── AD ATTACKS ────────────────────────────────────────────────────────────
   p({
     category: "ad-attacks",
     title: "Active Directory attack path",
@@ -94,7 +89,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "I have domain user access on [DOMAIN]. Walk me through a complete Kerberoasting attack: enumerate SPNs, request service tickets, export hashes, choose the best cracking approach (wordlist, rules, mask), and explain what to do if I crack a privileged account hash.",
   }),
 
-  // ─── REPORTING ─────────────────────────────────────────────────────────────
   p({
     category: "reporting",
     title: "Write a professional vulnerability finding",
@@ -112,7 +106,6 @@ export const AI_PROMPT_TEMPLATES: AiPromptTemplate[] = [
       "Summarise the key security findings documented in this note for an executive audience. Group findings by severity, highlight the most critical risks to the business, and end with the top 3 remediation priorities.",
   }),
 
-  // ─── GENERAL ───────────────────────────────────────────────────────────────
   p({
     category: "general",
     title: "Summarise this note",

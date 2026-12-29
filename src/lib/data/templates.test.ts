@@ -35,7 +35,6 @@ describe("searchTemplates", () => {
   });
 
   it("matches on description (case-insensitive)", () => {
-    // "Kerberoast" appears in the Active Directory template description
     const results = searchTemplates("kerberoast");
     expect(results.some((t) => t.title === "Active Directory")).toBe(true);
   });

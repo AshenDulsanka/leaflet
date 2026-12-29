@@ -26,11 +26,8 @@
     return Object.prototype.hasOwnProperty.call(NODE_VISUALS, value);
   }
 
-  // NodeProps from @xyflow/svelte - data is Record<string,unknown> at the framework level
   const { data }: NodeProps = $props();
 
-  // Cast through unknown so TypeScript accepts the narrowing; wrapped in $derived so it
-  // re-evaluates whenever the parent passes new data (Svelte 5 reactive tracking).
   const nodeData = $derived(data as unknown as AttackNodeData);
   const typeKey = $derived(isKnownNodeType(nodeData.type) ? nodeData.type : 'action');
   const visual = $derived(NODE_VISUALS[typeKey]);

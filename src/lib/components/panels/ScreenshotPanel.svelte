@@ -29,7 +29,7 @@
 
   $effect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    refreshTrigger; // track changes to force refresh when editor uploads an image
+    refreshTrigger;
     loadScreenshots();
   });
 
@@ -76,7 +76,7 @@
       });
       if (!res.ok) {
         console.error('Failed to rename screenshot:', { filename, status: res.status });
-        return; // keep renaming open
+        return;
       }
       const raw: unknown = await res.json();
       if (typeof raw !== 'object' || raw === null || !('filename' in raw)) {
@@ -90,10 +90,9 @@
           ? { ...s, filename: data.filename, url: data.url ?? s.url, caption: data.caption ?? trimmed }
           : s
       );
-      renaming = null; // only clear on success
+      renaming = null;
     } catch (err) {
       console.error('Failed to rename screenshot:', err);
-      // do NOT clear renaming — keep form open for retry
     }
   }
 
@@ -179,7 +178,6 @@
   transition:fly={{ x: 320, duration: 250, easing: cubicOut }}
   class="absolute right-0 top-0 flex h-full w-80 shrink-0 flex-col overflow-hidden border-l border-border bg-card"
 >
-  <!-- Header -->
   <div class="flex items-center gap-2 border-b border-border px-3 py-2.5">
     <Camera size={14} class="shrink-0 text-muted-foreground" />
     <span class="flex-1 text-xs font-semibold text-foreground">Screenshots</span>
@@ -201,7 +199,6 @@
     </button>
   </div>
 
-  <!-- Upload area -->
   <div
     class="mx-3 mt-3 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border/60 p-4 transition-colors hover:border-primary/40 {uploading
       ? 'pointer-events-none opacity-50'
@@ -242,7 +239,6 @@
     />
   </div>
 
-  <!-- Screenshot grid -->
   <div class="flex-1 overflow-y-auto p-3">
     {#if loading && screenshots.length === 0}
       <div class="flex items-center justify-center py-8">
@@ -265,7 +261,6 @@
       <div class="grid grid-cols-2 gap-2">
         {#each filteredScreenshots as ss (ss.filename)}
           <div class="flex flex-col rounded-md border border-border bg-muted/30">
-            <!-- Thumbnail clickable area -->
             <div
               class="group relative cursor-pointer overflow-hidden transition-colors hover:border-primary/50"
               onclick={() => onInsert(`![${ss.filename}](${ss.url})`)}
@@ -282,7 +277,6 @@
                 class="aspect-video w-full object-cover"
                 loading="lazy"
               />
-              <!-- File size and insert hint at bottom -->
               <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 via-black/40 to-transparent p-1.5 pt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
                 <span class="text-[9px] text-white/90 drop-shadow-sm">
                   {formatSize(ss.sizeBytes)}
@@ -293,7 +287,6 @@
               </div>
             </div>
 
-            <!-- Action row -->
             <div class="flex items-center gap-1 border-t border-border/50 bg-background/50 px-1 py-0.5">
               {#if renaming !== null && renaming.filename === ss.filename && uiMode === 'inline'}
                 <form

@@ -1,7 +1,3 @@
-/**
- * GET /api/notes/tree
- * Returns the full directory tree of the notes directory as JSON.
- */
 
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -19,7 +15,6 @@ export const GET: RequestHandler = async ({ url }) => {
 
     let startDir = notesDir;
     if (base) {
-      // Security: canonical containment check (no string prefix checks)
       const resolved = resolve(notesDir, base);
       const relativePath = relative(notesDir, resolved);
       if (relativePath.startsWith("..") || isAbsolute(relativePath)) {

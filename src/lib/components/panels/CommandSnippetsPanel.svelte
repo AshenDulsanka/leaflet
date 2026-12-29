@@ -238,7 +238,6 @@
   class="absolute right-0 top-0 flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <Terminal size={14} class="text-muted-foreground" />
@@ -262,7 +261,6 @@
       <p class="text-center text-xs text-muted-foreground">Select a workspace to use snippets</p>
     </div>
   {:else}
-    <!-- Tabs -->
     <div class="flex border-b border-border">
       <button onclick={() => (activeTab = 'snippets')} class="flex-1 py-1.5 text-xs font-medium transition-colors {activeTab === 'snippets' ? 'border-b-2 border-primary text-foreground' : 'text-muted-foreground hover:text-foreground'}">
         Snippets
@@ -273,13 +271,11 @@
     </div>
 
     {#if activeTab === 'snippets'}
-      <!-- Search bar -->
       <div class="border-b border-border px-3 py-2">
         <input type="text" aria-label="Filter snippets" placeholder="Filter snippets..." bind:value={searchQuery}
           class="w-full rounded border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary" />
       </div>
 
-      <!-- Snippet groups -->
       <div class="flex-1 overflow-y-auto">
         {#if addingSnippet && uiMode === 'inline'}
           <SnippetForm mode="add" uiMode="inline" showGlobal={true} onSubmit={(data) => addSnippet(data)} onCancel={() => (addingSnippet = false)} />
@@ -360,7 +356,6 @@
       </div>
 
     {:else}
-      <!-- Variables tab -->
       <div class="flex-1 overflow-y-auto">
         <div class="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5">
           <p class="min-w-0 flex-1 truncate text-[10px] text-muted-foreground">

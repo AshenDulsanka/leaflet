@@ -24,7 +24,6 @@
     A: null,
   });
 
-  // calculateCvss accepts CvssMetrics and returns null when any field is null.
   const result = $derived(calculateCvss(metrics));
 
   const SEVERITY_CLASSES: Record<CvssSeverity, string> = {
@@ -65,7 +64,6 @@
   class="flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <ShieldAlert size={14} class="text-muted-foreground" />
@@ -80,7 +78,6 @@
     </button>
   </div>
 
-  <!-- Metric pickers -->
   <div class="flex-1 overflow-y-auto">
     <div class="space-y-3 p-3">
       {#each METRIC_OPTIONS as metric (metric.key)}
@@ -108,7 +105,6 @@
       {/each}
     </div>
 
-    <!-- Score section (only shown when all metrics are selected) -->
     {#if result}
       <div class="border-t border-border p-3">
         <div class="mb-2 flex items-center justify-between">
@@ -130,7 +126,6 @@
     {/if}
   </div>
 
-  <!-- Footer -->
   <div class="flex items-center justify-between border-t border-border px-3 py-2">
     <button
       type="button"
