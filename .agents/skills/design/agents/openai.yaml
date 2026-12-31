@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design"
+  short_description: "Build and polish UI with exact values"
+  default_prompt: "Use $design for this task."

@@ -140,3 +140,11 @@ pnpm lint
 Coding standards shared by Ashen's repos live in the personal-home repo: [`docs/coding-standards.md`](https://github.com/AshenDulsanka/personal-home/blob/main/docs/coding-standards.md)
 (local copy: `E:\development\personal\personal-home\docs\coding-standards.md`). This repo's own rules in this file win where they differ.
 personal-home is private. If you cannot open it, follow this file and the conventions in the existing code.
+
+<!-- agent-arche:start -->
+## Agent harness (agent-arche)
+
+- When reporting information to the user, be extremely concise and sacrifice grammar for the sake of concision.
+- Before saying work is done, `node .codex/arche/arche.cjs check` must pass.
+- Delegate to the explorer, test-runner and reviewer agents only when it keeps noisy output out of the main context.
+<!-- agent-arche:end -->

@@ -1,107 +1,102 @@
 ---
 name: tdd
-description: Test-driven development with red-green-refactor loop. Use when user wants to build features or fix bugs using TDD, mentions "red-green-refactor", wants integration tests, or asks for test-first development.
+description: Test-first red-green loop for behavior changes and bug fixes. Use when the user asks for TDD or a regression test, when implement finds a public seam worth testing, or when diagnosing-bugs has a reproducible failure. Skip docs, config-only and generated changes.
 ---
 
 # Test-Driven Development
 
-## Philosophy
+Two modes share one loop: **bug fix** (regression test first) and **feature work** (vertical
+red → green slices at agreed seams). The rules below apply on every cycle.
 
-**Core principle**: Tests should verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't.
+## Critical rules
 
-**Good tests** are integration-style: they exercise real code paths through public APIs. They describe _what_ the system does, not _how_ it does it. A good test reads like a specification - "user can checkout with valid cart" tells you exactly what capability exists. These tests survive refactors because they don't care about internal structure.
+- **Red before green.** Write the failing test, run it, see it fail for the intended reason, then
+  write only enough code to pass.
+- **Prefer no new test over a bad test.** A bad test mostly tests mocks, encodes current
+  implementation details, depends on timing or unrelated global state, or needs expensive
+  infrastructure for a small fix.
+- **Never change a test to match a wrong implementation.** Do not weaken existing assertions
+  unless the expected behavior genuinely changed and you can say why.
+- **Expected values come from an independent source**: a known-good literal, a worked example, the
+  spec. Never recompute them the way the code does.
 
-**Bad tests** are coupled to implementation. They mock internal collaborators, test private methods, or verify through external means (like querying a database directly instead of using the interface). The warning sign: your test breaks when you refactor, but behavior hasn't changed. If you rename an internal function and tests fail, those tests were testing implementation, not behavior.
+Run tests in the project's dev container or via a make target, never with host `npm`/`npx`.
+When the `test-runner` agent is installed, spawn it for long or noisy test runs so only failures
+come back; otherwise run them yourself.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+## Bug fix mode
 
-## Anti-Pattern: Horizontal Slices
+1. **Understand the bug.** Intended behavior, current behavior, affected path, smallest observable
+   reproduction.
+2. **Pick the narrowest executable check.** Prefer the closest unit, component or integration test
+   already used for that code path. Do not build a harness from scratch just to satisfy the loop.
+3. **Write the failing test first.** The smallest focused test that would have caught the bug,
+   encoding intended behavior.
+4. **Run it before fixing.** Confirm it fails for the intended reason. If it passes or fails for an
+   unrelated reason, fix the test or reproduction before touching production code.
+5. **Fix** with the smallest production change that preserves nearby contracts.
+6. **Rerun** the regression test and nearby tests.
 
-**DO NOT write all tests first, then all implementation.** This is "horizontal slicing" - treating RED as "write all tests" and GREEN as "write all code."
+**When a failing test is impractical** (broad harness setup, brittle mocks, slow end-to-end
+infrastructure, production-only state, vague reproduction, large unrelated fixture churn): skip the
+new test and use the closest executable check instead: a targeted script, a reproduction command,
+browser automation, a snapshot comparison, a log assertion.
 
-This produces **crap tests**:
+Flaky bug: make the test deterministic where possible and say which signal it locks down. If the
+bug exposes a class of failures, land the focused regression first, then consider sibling coverage.
 
-- Tests written in bulk test _imagined_ behavior, not _actual_ behavior
-- You end up testing the _shape_ of things (data structures, function signatures) rather than user-facing behavior
-- Tests become insensitive to real changes - they pass when behavior breaks, fail when behavior is fine
-- You outrun your headlights, committing to test structure before understanding the implementation
+## Feature mode
 
-**Correct approach**: Vertical slices via tracer bullets. One test → one implementation → repeat. Each test responds to what you learned from the previous cycle. Because you just wrote the code, you know exactly what behavior matters and how to verify it.
+### Seams: where tests go
 
-```
-WRONG (horizontal):
-  RED:   test1, test2, test3, test4, test5
-  GREEN: impl1, impl2, impl3, impl4, impl5
+A **seam** is the public boundary you test at: the interface where you observe behavior without
+reaching inside. Tests live at seams, never against internals.
 
-RIGHT (vertical):
-  RED→GREEN: test1→impl1
-  RED→GREEN: test2→impl2
-  RED→GREEN: test3→impl3
-  ...
-```
+**Test only at agreed seams.** Before writing any test, list the seams under test and confirm them
+with the user. Give each seam one line on what it **catches** and what it **misses**, e.g.
+`checkout() — catches: pricing, stock, payment errors; misses: email rendering`. No test is written
+at an unconfirmed seam. Agreeing seams up front puts testing effort on critical paths and complex
+logic instead of every edge case.
 
-## Workflow
+When the interface itself is in question (module depth, where the seam belongs, what it exposes),
+read `.agents/skills/codebase-design/SKILL.md` if it is installed, for the shared vocabulary.
 
-### 1. Planning
+Read `GLOSSARY.md` (if it exists) so test names match the project's domain language, and respect
+ADRs in the area you touch.
 
-Before writing any code:
+### Loop
 
-- [ ] Confirm with user what interface changes are needed
-- [ ] Confirm with user which behaviors to test (prioritize)
-- [ ] Identify opportunities for [deep modules](deep-modules.md) (small interface, deep implementation)
-- [ ] Design interfaces for [testability](interface-design.md)
-- [ ] List the behaviors to test (not implementation steps)
-- [ ] Get user approval on the plan
+- **One slice at a time.** One seam, one test, one minimal implementation per cycle. Each test is a
+  tracer bullet that responds to what the last cycle taught you.
+- **No speculative code.** Don't anticipate future tests or add features nobody asked for.
+- **Refactoring is not part of the loop.** It belongs to deslop and review after the feature works.
 
-Ask: "What should the public interface look like? Which behaviors are most important to test?"
+## Anti-patterns
 
-**You can't test everything.** Confirm with the user exactly which behaviors matter most. Focus testing effort on critical paths and complex logic, not every possible edge case.
+- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies
+  through a side channel (querying the database instead of using the interface). The tell: it breaks
+  on a refactor that did not change behavior.
+- **Tautological**: the assertion recomputes the expected value the way the code does
+  (`expect(add(a, b)).toBe(a + b)`, a hand-derived snapshot built the same way, a constant asserted
+  equal to itself). It passes by construction and can never disagree with the code.
+- **Horizontal slicing**: all tests first, then all implementation. Bulk tests verify imagined
+  behavior and lock in test structure before you understand the implementation.
 
-### 2. Tracer Bullet
+Before finishing, reread each new test and ask: could this fail if the behavior broke? If not, it
+is tautological or implementation-coupled; fix or delete it.
 
-Write ONE test that confirms ONE thing about the system:
+## References
 
-```
-RED:   Write test for first behavior → test fails
-GREEN: Write minimal code to pass → test passes
-```
+- `references/tests.md`: good and bad test examples. Read when writing the first test at a seam.
+- `references/mocking.md`: mock only at system boundaries; designing for mockability. Read before
+  adding any mock.
 
-This is your tracer bullet - proves the path works end-to-end.
+## Report
 
-### 3. Incremental Loop
+- The failing-before test (or executable check) and the failure it produced.
+- The passing-after run and nearby validation.
+- If failing-before evidence was not possible, why, and which check you used instead.
 
-For each remaining behavior:
+## Credits
 
-```
-RED:   Write next test → fails
-GREEN: Minimal code to pass → passes
-```
-
-Rules:
-
-- One test at a time
-- Only enough code to pass current test
-- Don't anticipate future tests
-- Keep tests focused on observable behavior
-
-### 4. Refactor
-
-After all tests pass, look for [refactor candidates](refactoring.md):
-
-- [ ] Extract duplication
-- [ ] Deepen modules (move complexity behind simple interfaces)
-- [ ] Apply SOLID principles where natural
-- [ ] Consider what new code reveals about existing code
-- [ ] Run tests after each refactor step
-
-**Never refactor while RED.** Get to GREEN first.
-
-## Checklist Per Cycle
-
-```
-[ ] Test describes behavior, not implementation
-[ ] Test uses public interface only
-[ ] Test would survive internal refactor
-[ ] Code is minimal for this test
-[ ] No speculative features added
-```
+Adapted from cursor/plugins (pstack/skills/tdd) at ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8, MIT, © 2026 Lauren Tan; and mattpocock/skills (skills/engineering/tdd) at b2fb44151ea2afdfc7a15b5928eff495285e2dc4, MIT, © 2026 Matt Pocock.

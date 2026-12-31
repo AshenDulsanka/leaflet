@@ -1,2 +1,10 @@
 .agents/skills/
 data/notes/
+# agent-arche generated folders
+.claude/
+.codex/
+.agents/
+.agent-arche/
+memory/
+AGENTS.md
+CLAUDE.md
