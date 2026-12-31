@@ -1,7 +1,3 @@
-/**
- * Pure path utility functions for note file paths and workspace URL resolution.
- * All functions are stateless and take explicit parameters.
- */
 import type { Workspace } from "$lib/types";
 
 export function encodePathForUrl(path: string): string {

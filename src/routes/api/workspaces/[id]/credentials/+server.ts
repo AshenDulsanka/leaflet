@@ -1,8 +1,3 @@
-/**
- * GET  /api/workspaces/[id]/credentials  - List credentials
- * POST /api/workspaces/[id]/credentials  - Create credential
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";

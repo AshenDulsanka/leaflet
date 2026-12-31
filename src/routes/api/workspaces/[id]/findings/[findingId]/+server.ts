@@ -1,8 +1,3 @@
-/**
- * PATCH  /api/workspaces/[id]/findings/[findingId] - Update a finding
- * DELETE /api/workspaces/[id]/findings/[findingId] - Delete a finding
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 import type { FindingSeverity, FindingStatus } from "$lib/types";
@@ -106,7 +101,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
   updates.push("updated_at = ?");
   values.push(now);
 
-  // Scope update to workspace to prevent cross-workspace mutation
   values.push(params.findingId, params.id);
   db.prepare(
     `UPDATE findings SET ${updates.join(", ")} WHERE id = ? AND workspace_id = ?`,

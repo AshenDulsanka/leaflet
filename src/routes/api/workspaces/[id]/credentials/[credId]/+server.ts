@@ -1,8 +1,3 @@
-/**
- * PATCH  /api/workspaces/[id]/credentials/[credId] - Update credential
- * DELETE /api/workspaces/[id]/credentials/[credId] - Delete credential
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 

@@ -1,7 +1,3 @@
-/**
- * DELETE /api/workspaces/[id]/hosts/[hostId]/ports/[portId]
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 

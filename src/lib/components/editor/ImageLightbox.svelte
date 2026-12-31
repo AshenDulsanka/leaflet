@@ -27,14 +27,12 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm"
   onclick={(e) => { if (e.target === e.currentTarget) onClose(); }}
   role="presentation"
 >
-  <!-- Toolbar -->
   <div
     transition:fly={{ y: -8, duration: 200, easing: cubicOut }}
     class="absolute top-3 right-3 flex items-center gap-1"
@@ -55,7 +53,6 @@
     </button>
   </div>
 
-  <!-- Image -->
   <div
     transition:fly={{ y: 12, duration: 220, easing: cubicOut }}
     class="flex p-10 max-h-screen max-w-full items-center justify-center"
@@ -67,7 +64,6 @@
     />
   </div>
 
-  <!-- Alt text caption -->
   {#if alt}
     <p
       class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded bg-black/50 px-3 py-1 text-xs text-white/80"

@@ -1,7 +1,3 @@
-/**
- * ProseMirror decoration helpers for [[wikilink]] syntax highlighting.
- * Imported by the Milkdown plugin wired into the WYSIWYG editor.
- */
 import { Decoration, DecorationSet } from "@milkdown/kit/prose/view";
 import type { Node as ProseMirrorNode } from "@milkdown/kit/prose/model";
 

@@ -1,8 +1,3 @@
-/**
- * PATCH /api/notes/reorder
- * Persists note sort order into SQLite.
- */
-
 import { json, error, isHttpError } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 
@@ -13,7 +8,6 @@ interface ReorderItem {
   sort_order: number;
 }
 
-// Security: reject traversal patterns, null bytes, oversized paths, and absolute paths before any DB write.
 function isValidPath(p: unknown): boolean {
   if (typeof p !== "string" || p.trim().length === 0) return false;
   if (p.includes("\0")) return false;
@@ -70,8 +64,6 @@ export const PATCH: RequestHandler = async ({ request }) => {
 
     return json({ success: true });
   } catch (err) {
-    // Re-throw HttpErrors (e.g. the 400 validation errors above) so they are
-    // not swallowed and incorrectly replaced with a 500 response.
     if (isHttpError(err)) throw err;
     console.error("Failed to save sort order:", err);
     error(500, { message: "Failed to save sort order" });

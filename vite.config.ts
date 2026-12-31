@@ -12,11 +12,9 @@ export default defineConfig({
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
   },
   server: {
-    // Required for Docker: Vite must bind to 0.0.0.0, not localhost
     host: "0.0.0.0",
     port: 5173,
     hmr: {
-      // HMR WebSocket must match the exposed port so the browser can connect
       clientPort: 5173,
     },
   },

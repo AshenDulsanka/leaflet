@@ -1,8 +1,3 @@
-/**
- * GET  /api/templates        - List user templates (global + workspace-scoped)
- * POST /api/templates        - Create a new user template
- */
-
 import { json, error } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "./$types";

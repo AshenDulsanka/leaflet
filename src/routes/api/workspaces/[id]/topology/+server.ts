@@ -1,9 +1,3 @@
-/**
- * GET /api/workspaces/[id]/topology
- * Returns all hosts (with port counts and canvas positions) and topology edges
- * for the given workspace. Used by the Network Topology Diagram panel.
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 

@@ -45,10 +45,8 @@
 
   let { workspaceId, onClose, uiMode = 'modal' }: Props = $props();
 
-  // Register the custom node renderer
   const nodeTypes: NodeTypes = { attackNode: AttackChainNodeComponent };
 
-  // SvelteFlow state
   let nodes = $state.raw<Node[]>([]);
   let edges = $state.raw<Edge[]>([]);
   let loading = $state(false);
@@ -57,11 +55,9 @@
   let pendingDeleteNodeId = $state<string | null>(null);
   let pendingDeleteNodeLabel = $state('');
 
-  // Add node form
   let newLabel = $state('');
   let newType = $state('action');
 
-  // Detail drawer for the selected node
   let selectedNodeId = $state<string | null>(null);
   let drawerTimestamp = $state('');
   let drawerMitreId = $state('');
@@ -86,7 +82,6 @@
     if (workspaceId) loadChain();
   });
 
-  /** Convert a DB AttackNode to a SvelteFlow Node with custom type data. */
   function toFlowNode(n: AttackNode): Node {
     return {
       id: n.id,
@@ -135,7 +130,6 @@
   async function addNode(): Promise<void> {
     if (!workspaceId || !newLabel.trim()) return;
 
-    // Place new nodes in a cascading grid layout
     const offsetX = (nodes.length % 5) * 180 + 50;
     const offsetY = Math.floor(nodes.length / 5) * 100 + 50;
 
@@ -210,7 +204,6 @@
     pendingDeleteNodeLabel = '';
   }
 
-  /** Persist node position after a drag. */
   async function handleNodeDragStop({ targetNode }: { targetNode: Node | null; nodes: Node[]; event: MouseEvent | TouchEvent }): Promise<void> {
     if (!workspaceId || !targetNode) return;
     await fetch(`/api/workspaces/${workspaceId}/nodes/${targetNode.id}`, {
@@ -220,7 +213,6 @@
     });
   }
 
-  /** Open the right-side detail drawer for the clicked node. */
   function handleNodeClick({ node }: { node: Node; event: MouseEvent | TouchEvent }): void {
     selectedNodeId = node.id;
     const d = node.data as unknown as NodeData;
@@ -237,21 +229,17 @@
     drawerError = '';
   }
 
-  /** Re-run suggestion search as the user types a MITRE ID. */
   function handleMitreInput(): void {
     mitreSuggestions = searchMitreTechniques(drawerMitreId);
-    // Clear the auto-filled name if the ID no longer resolves exactly
     if (!getMitreTechnique(drawerMitreId)) drawerMitreName = '';
   }
 
-  /** Autofill both fields from a chosen suggestion. */
   function selectSuggestion(t: MitreTechnique): void {
     drawerMitreId = t.id;
     drawerMitreName = t.name;
     mitreSuggestions = [];
   }
 
-  /** PATCH the selected node with timestamp + MITRE fields, then sync local state. */
   async function saveNodeDetails(): Promise<void> {
     if (!workspaceId || !selectedNodeId) return;
     savingDrawer = true;
@@ -271,7 +259,6 @@
         drawerError = err.message ?? 'Failed to save';
         return;
       }
-      // Immutable update of matching node's data
       const id = selectedNodeId;
       nodes = nodes.map((n) =>
         n.id === id
@@ -338,7 +325,6 @@
     aria-label="Attack Chain"
     transition:fly={{ y: 20, duration: 200, easing: cubicOut }}
   >
-  <!-- Header -->
   <div class="flex h-10 shrink-0 items-center justify-between border-b border-border px-4">
     <div class="flex items-center gap-2">
       <Network size={15} class="text-muted-foreground" />
@@ -378,7 +364,6 @@
       <p class="text-sm text-muted-foreground">Select a workspace to build an attack chain</p>
     </div>
   {:else}
-    <!-- Add node form (inline toolbar) -->
     {#if addingNode && uiMode === 'inline'}
       <div class="flex shrink-0 items-center gap-2 border-b border-border bg-muted/40 px-4 py-2">
         <Select
@@ -416,9 +401,7 @@
       </div>
     {/if}
 
-    <!-- Canvas + optional detail drawer -->
     <div class="flex flex-1 overflow-hidden">
-      <!-- Flow canvas -->
       <div class="relative flex-1">
         {#if loading}
           <div class="absolute inset-0 flex items-center justify-center">
@@ -441,7 +424,6 @@
             <Controls />
           </SvelteFlow>
 
-          <!-- Node-type legend -->
           <div class="absolute bottom-4 right-4 z-10 flex flex-col gap-1 rounded border border-border bg-card p-2 text-[10px] leading-tight">
             {#each NODE_TYPE_LIST as t}
               <div class="flex items-center gap-1.5">
@@ -460,14 +442,12 @@
         {/if}
       </div>
 
-      <!-- Detail drawer - visible when a node is selected -->
       {#if selectedNodeId}
         {@const selectedNode = nodes.find((n) => n.id === selectedNodeId)}
         <div
           class="flex w-72 shrink-0 flex-col border-l border-border bg-card"
           transition:fly={{ x: 20, duration: 150, easing: cubicOut }}
         >
-          <!-- Drawer header -->
           <div class="flex h-9 shrink-0 items-center justify-between border-b border-border px-3">
             <span class="truncate text-xs font-semibold">
               {(selectedNode?.data as unknown as NodeData | undefined)?.label ?? 'Node details'}
@@ -481,9 +461,7 @@
             </button>
           </div>
 
-          <!-- Drawer body -->
           <div class="flex flex-1 flex-col gap-4 overflow-y-auto px-3 py-3">
-            <!-- Timestamp -->
             <div class="flex flex-col gap-1">
               <label for="drawer-timestamp" class="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 Timestamp
@@ -496,7 +474,6 @@
               />
             </div>
 
-            <!-- MITRE ID with live search -->
             <div class="flex flex-col gap-1">
               <label for="drawer-mitre-id" class="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 MITRE ATT&amp;CK ID
@@ -530,7 +507,6 @@
               </div>
             </div>
 
-            <!-- MITRE technique name (auto-filled, editable) -->
             <div class="flex flex-col gap-1">
               <label for="drawer-mitre-name" class="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 Technique Name
@@ -549,7 +525,6 @@
             {/if}
           </div>
 
-          <!-- Drawer footer -->
           <div class="shrink-0 border-t border-border px-3 py-2">
             <button
               onclick={saveNodeDetails}
@@ -564,7 +539,6 @@
       {/if}
     </div>
 
-    <!-- Node list for deletion -->
     {#if nodes.length > 0}
       <div class="flex max-h-28 shrink-0 flex-wrap gap-1 overflow-y-auto border-t border-border px-4 py-2">
         {#each nodes as node (node.id)}
@@ -599,14 +573,12 @@
 {/if}
 
 {#if addingNode && uiMode === 'modal'}
-  <!-- Backdrop -->
   <div
     class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
     role="presentation"
     onclick={() => (addingNode = false)}
     transition:fade={{ duration: 150 }}
   ></div>
-  <!-- Modal -->
   <div
     class="fixed left-1/2 top-1/2 z-[60] w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-card shadow-2xl"
     role="dialog"

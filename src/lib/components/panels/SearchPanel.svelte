@@ -18,10 +18,8 @@
   let error = $state<string | null>(null);
   let inputEl = $state<HTMLInputElement | null>(null);
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-  // Set of file paths whose results are collapsed
   let collapsed = $state(new Set<string>());
 
-  // Group results by file path
   let grouped = $derived((() => {
     const map = new Map<string, { fileName: string; path: string; matches: SearchResult[] }>();
     for (const r of results) {
@@ -51,7 +49,7 @@
         const res = await fetch(`/api/notes/search?q=${encodeURIComponent(query.trim())}`);
         if (!res.ok) throw new Error('Search failed');
         results = await res.json();
-        collapsed = new Set(); // expand all on new search
+        collapsed = new Set();
       } catch {
         error = 'Search failed. Please try again.';
         results = [];
@@ -77,7 +75,6 @@
     collapsed = next;
   }
 
-  // Highlight the matching portion of the result
   function highlight(text: string, q: string): string {
     if (!q) return text;
     const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -87,7 +84,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <div
@@ -96,7 +92,6 @@
   onclick={onClose}
 ></div>
 
-<!-- Panel -->
 <div
   transition:fly={{ y: -10, duration: 180, easing: cubicOut }}
   class="fixed left-1/2 top-24 z-50 w-full max-w-xl -translate-x-1/2 rounded-xl border border-border bg-background shadow-2xl"
@@ -106,7 +101,6 @@
   aria-label="Search notes"
   tabindex="0"
 >
-  <!-- Input row -->
   <div class="flex items-center gap-2 border-b border-border px-4 py-3">
     <Search size={16} class="shrink-0 text-muted-foreground" />
     <input
@@ -128,7 +122,6 @@
     <kbd class="rounded border border-border px-1.5 py-0.5 text-xs text-muted-foreground">Esc</kbd>
   </div>
 
-  <!-- Results -->
   <div class="max-h-[28rem] overflow-y-auto">
     {#if isLoading}
       <div class="flex items-center justify-center py-8 text-sm text-muted-foreground">
@@ -151,7 +144,6 @@
     {:else}
       <ul class="py-1">
         {#each grouped as group (group.path)}
-          <!-- File header -->
           <li>
             <button
               class="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-accent"
@@ -168,7 +160,6 @@
               <span class="shrink-0 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">{group.matches.length}</span>
             </button>
 
-            <!-- Per-file match rows -->
             {#if !collapsed.has(group.path)}
               <ul>
                 {#each group.matches as match (match.path + ':' + match.line)}
@@ -198,7 +189,6 @@
     {/if}
   </div>
 
-  <!-- Footer hint -->
   <div class="flex items-center gap-3 border-t border-border px-4 py-2 text-xs text-muted-foreground">
     <span><kbd class="rounded border border-border px-1 py-0.5">Enter</kbd> to open</span>
     <span><kbd class="rounded border border-border px-1 py-0.5">Esc</kbd> to close</span>

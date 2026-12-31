@@ -237,7 +237,6 @@
   class="flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 flex-shrink-0 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <Bug size={14} class="text-muted-foreground" />
@@ -260,7 +259,6 @@
       >
         <Plus size={13} />
       </button>
-      <!-- Hidden file input for scanner XML import -->
       <input
         bind:this={fileInputEl}
         type="file"
@@ -293,9 +291,7 @@
       <p class="text-center text-xs text-muted-foreground">Select a workspace to view findings</p>
     </div>
   {:else}
-    <!-- Dual filter bar -->
     <div class="flex-shrink-0 space-y-1.5 border-b border-border px-3 py-2">
-      <!-- Severity filter chips -->
       <div class="flex flex-wrap gap-1">
         <button
           onclick={() => (severityFilter = 'all')}
@@ -312,7 +308,6 @@
           </button>
         {/each}
       </div>
-      <!-- Status filter chips -->
       <div class="flex flex-wrap gap-1">
         <button
           onclick={() => (statusFilter = 'all')}
@@ -357,10 +352,8 @@
       </div>
     {/if}
 
-    <!-- Scrollable content: add form + findings list -->
     <div class="flex-1 overflow-y-auto">
 
-      <!-- Add-finding form -->
       {#if addingFinding}
         <div class="border-b border-border bg-muted/40 p-3">
           <FindingForm
@@ -375,7 +368,6 @@
         </div>
       {/if}
 
-      <!-- Findings list -->
       {#if loading}
         <div class="flex items-center justify-center py-8">
           <RefreshCw size={14} class="animate-spin text-muted-foreground" />
@@ -412,17 +404,14 @@
                   onCancel={() => (editingId = null)}
                 />
               {:else}
-                <!-- Display row -->
                 <div class="space-y-1">
                   <div class="flex items-start justify-between gap-1">
                     <div class="flex min-w-0 flex-wrap items-center gap-1">
-                      <!-- Severity badge -->
                       <span
                         class="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold {severityMeta[finding.severity]?.color ?? 'text-muted-foreground'} {severityMeta[finding.severity]?.bg ?? 'bg-muted'}"
                       >
                         {severityMeta[finding.severity]?.label ?? finding.severity}
                       </span>
-                      <!-- Status chip -->
                       <span class="text-[10px] font-medium {statusMeta[finding.status]?.color ?? 'text-muted-foreground'}">
                         {statusMeta[finding.status]?.label ?? finding.status}
                       </span>

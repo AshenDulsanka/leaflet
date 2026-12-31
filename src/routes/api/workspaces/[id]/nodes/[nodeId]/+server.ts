@@ -24,7 +24,6 @@ export const PATCH: RequestHandler = async ({ locals, params, request }) => {
     .get(params.nodeId, params.id);
   if (!node) throw error(404, "Node not found");
 
-  // Validate MITRE technique ID format when provided and non-empty
   if (body.mitre_technique_id !== undefined && body.mitre_technique_id !== "") {
     if (!MITRE_ID_RE.test(body.mitre_technique_id)) {
       throw error(400, "Invalid MITRE technique ID format");

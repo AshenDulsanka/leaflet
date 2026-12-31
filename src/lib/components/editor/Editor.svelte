@@ -69,12 +69,10 @@
     onImageUploaded,
   }: Props = $props();
 
-  // Editor container ref
   let milkdownContainer = $state<HTMLDivElement | null>(null);
   let textareaEl = $state<HTMLTextAreaElement | null>(null);
   let lineNumberGutterEl = $state<HTMLDivElement | null>(null);
 
-  // Image toolbar state - set when user clicks an image in WYSIWYG mode
   interface ImageToolbarState {
     rect: DOMRect;
     src: string;
@@ -89,7 +87,6 @@
 
   let imageToolbarState = $state<ImageToolbarState | null>(null);
 
-  // Wikilink autocomplete dropdown state
   interface WikilinkDropdownState {
     query: string;
     fromPos: number;
@@ -101,7 +98,6 @@
   let dropdownSearchText = $state("");
   const wikilinkFiltered = $derived.by(() => {
     if (!wikilinkDropdown) return [] as string[];
-    // Use explicit search box text if provided; otherwise use query from typed [[...text
     const q = (
       dropdownSearchText.trim() || wikilinkDropdown.query
     ).toLowerCase();
@@ -113,14 +109,11 @@
       .slice(0, 50);
   });
 
-  // Cleanup refs for ProseMirror view DOM event listeners
   let viewListenerDom: HTMLElement | null = null;
   let viewKeyupRef: (() => void) | null = null;
   let viewInputRef: (() => void) | null = null;
   let viewKeydownRef: ((e: KeyboardEvent) => void) | null = null;
 
-  // Close image toolbar when clicking outside the toolbar (the toolbar uses
-  // onpointerdown|stopPropagation to absorb events directed at itself).
   $effect(() => {
     if (!imageToolbarState) return;
     function close() {
@@ -136,15 +129,12 @@
     };
   });
 
-  // Internal content state - syncs between modes
   let internalContent = $state(untrack(() => content));
 
-  // Derived line numbers for source mode gutter (one entry per line)
   const sourceLineNumbers = $derived(
     internalContent.split("\n").map((_, i) => i + 1),
   );
 
-  // Keep line number gutter scroll in sync with the textarea
   function syncGutterScroll() {
     if (lineNumberGutterEl && textareaEl)
       lineNumberGutterEl.scrollTop = textareaEl.scrollTop;
@@ -153,18 +143,8 @@
   let crepeEditor: InstanceType<typeof Crepe> | null = null;
   let mounted = $state(false);
 
-  // Lifted to component scope so destroyEditor() can set it false BEFORE calling
-  // crepeEditor.destroy(). Crepe (ProseMirror) can fire a final markdownUpdated
-  // event during teardown - if editorReady is still true at that point,
-  // internalContent would be overwritten with an empty string, causing a blank
-  // editor when switching back to WYSIWYG mode.
-  // $state so the scroll $effect below re-runs when it transitions to true.
   let editorReady = $state(false);
 
-  // Consume scrollTarget whenever the editor is ready AND a target is pending.
-  // Works for both cases:
-  //   same file - editorReady already true; effect fires immediately on target change.
-  //   different file - target set before re-init; effect fires when editorReady goes true.
   $effect(() => {
     const t = scrollTarget;
     if (editorReady && t) {
@@ -173,35 +153,26 @@
     }
   });
 
-  // Recount words from raw markdown
   function countWords(md: string): number {
     return md
-      .replace(/```[\s\S]*?```/g, "") // strip code blocks
-      .replace(/`[^`]*`/g, "") // strip inline code
-      .replace(/#+\s/g, "") // strip headings
-      .replace(/[*_~[\]()#>`\-+]/g, "") // strip md syntax
+      .replace(/```[\s\S]*?```/g, "")
+      .replace(/`[^`]*`/g, "")
+      .replace(/#+\s/g, "")
+      .replace(/[*_~[\]()#>`\-+]/g, "")
       .trim()
       .split(/\s+/)
       .filter(Boolean).length;
   }
 
-  // Update word count whenever content changes
   $effect(() => {
     onWordCountChange(countWords(internalContent));
   });
 
-  // When the active FILE changes, load its content into the editor.
-  // Deliberately does NOT track `content` as a dependency - only `filePath`.
-  // Tracking content would cause the editor to re-create on every keystroke
-  // because internalContent updates synchronously (from Milkdown) while the
-  // parent's `content` prop updates asynchronously, making them momentarily
-  // unequal and triggering an unwanted recreate.
   $effect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    filePath; // only reactive dependency
+    filePath;
     const newContent = untrack(() => content);
     internalContent = newContent;
-    // If already mounted and in WYSIWYG mode, reload the editor with new content
     if (untrack(() => mounted) && crepeEditor) {
       recreateEditor();
     }
@@ -218,18 +189,12 @@
       defaultValue: internalContent,
       featureConfigs: {
         "block-edit": {
-          // Add a custom "Navigation" group to the slash (/) menu with a Wiki Link item.
-          // buildMenu receives the internal GroupBuilder before it is finalised.
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           buildMenu: (groupBuilder: any) => {
             groupBuilder.addGroup("wiki", "Navigation").addItem("wikilink", {
               label: "Wiki Link",
-              // Lucide Link2 icon as inline SVG
               icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>`,
               onRun: () => {
-                // Double-rAF: yields two browser frames so block-edit's cleanup
-                // transaction has been dispatched AND committed before we read the
-                // cursor position. setTimeout(50) was unreliable depending on CPU speed.
                 requestAnimationFrame(() => {
                   requestAnimationFrame(() => {
                     if (!crepeEditor || !editorReady) return;
@@ -241,7 +206,6 @@
                         0,
                         resolvedPos.parentOffset,
                       );
-                      // If block-edit left a slash command remnant (e.g. "/w"), remove it ourselves
                       const slashRemnant = textBefore.match(/\/[^\s/]*$/);
                       const deleteFrom = slashRemnant
                         ? from - slashRemnant[0].length
@@ -261,15 +225,9 @@
       },
     });
 
-    // Listen for content changes before create()
     crepeEditor.on((api) => {
       api.markdownUpdated((_ctx, markdown) => {
-        // Ignore events fired during Crepe initialization - they can carry
-        // empty string before the default value is parsed, which would wipe
-        // the editor content on every mode switch.
         if (!editorReady) return;
-        // CommonMark serializer escapes both [ in [[wikilinks]] as \[\[.
-        // Replace \[\[ (both escaped) or \[[ (one escaped) back to [[.
         const fixed = markdown.replace(/\\\[\\\[|\\\[(?=\[)/g, "[[");
         internalContent = fixed;
         onContentChange(fixed);
@@ -281,7 +239,6 @@
     ensureTrailingBlankParagraph(pmv, internalContent);
     editorReady = true;
 
-    // Wire wikilink autocomplete trigger onto the ProseMirror view DOM
     try {
       viewListenerDom = pmv.dom as HTMLElement;
       viewKeyupRef = () => checkAndUpdateWikilinkDropdown();
@@ -296,8 +253,6 @@
       /* ignore */
     }
 
-    // Inject wikilink decoration plugin via ProseMirror state.reconfigure()
-    // using Milkdown's own ProseMirror re-export surface.
     const wikilinkKey = new PluginKey<DecorationSet>("wikilink-highlight");
     const wikilinkPlugin = new Plugin({
       key: wikilinkKey,
@@ -335,7 +290,7 @@
   }
 
   function destroyEditor() {
-    clearFindHighlights(); // remove stale ranges before DOM is torn down
+    clearFindHighlights();
     wikilinkDropdown = null;
     if (viewListenerDom) {
       if (viewKeyupRef)
@@ -352,23 +307,12 @@
       viewKeydownRef = null;
     }
     if (crepeEditor) {
-      // Set false BEFORE destroy so any markdownUpdated events fired during
-      // Crepe/ProseMirror teardown are ignored and don't wipe internalContent.
       editorReady = false;
       crepeEditor.destroy().catch(() => {});
       crepeEditor = null;
     }
   }
 
-  // Switch modes. mounted is read with untrack so this effect's only reactive
-  // dependency is `mode`. Without untrack, setting mounted=true in onMount
-  // would re-run this effect at the same time onMount is awaiting initEditor,
-  // causing two Crepe instances to race on the same container DOM node.
-  //
-  // Both DOM elements (milkdownContainer div and textarea) are always kept in
-  // the DOM and shown/hidden via style:display. This avoids all bind:this
-  // timing issues - milkdownContainer is never null, so initEditor() can run
-  // immediately without needing tick() or any DOM-ready hacks.
   $effect(() => {
     if (untrack(() => !mounted)) return;
     if (mode === "wysiwyg") {
@@ -378,9 +322,6 @@
     }
   });
 
-  // ─── Wiki-link click navigation ────────────────────────────────────────────
-  // Tracks [[note-name]] spans for click navigation. Visual highlighting is
-  // handled by the wikilinkHighlightPlugin ProseMirror Decoration plugin.
   interface WikiRange {
     start: number;
     end: number;
@@ -413,23 +354,18 @@
     wikilinkPositions = newPositions;
   }
 
-  // Update click positions whenever content changes (editorReady ensures Crepe has rendered)
   $effect(() => {
     if (editorReady && mode === "wysiwyg") {
       // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-      internalContent; // track
+      internalContent;
       requestAnimationFrame(() => updateWikilinkClickPositions());
     }
   });
 
-  // ── Image operations ─────────────────────────────────────────────────────
   function deleteImageAtPos(pmPos: number, imgSrc?: string): void {
     if (!crepeEditor || !editorReady) return;
     try {
       const view = crepeEditor.editor.ctx.get(editorViewCtx);
-      // Scan entire document for any node with a matching src attribute.
-      // This handles both 'image' (inline markdown) and 'image-block' (Crepe upload)
-      // without depending on the node type name.
       if (imgSrc) {
         const imgFilename = imgSrc.split("/").pop() ?? "";
         let deleted = false;
@@ -437,7 +373,7 @@
         view.state.doc.descendants((n: any, pos: number) => {
           if (deleted) return false;
           const nSrc: string = (n.attrs?.src as string) ?? "";
-          if (!nSrc) return; // no src attr — not an image node, continue traversal
+          if (!nSrc) return;
           if (
             nSrc === imgSrc ||
             nSrc.endsWith(imgFilename) ||
@@ -451,7 +387,6 @@
         });
         if (deleted) return;
       }
-      // Fallback: try direct position (less reliable inside NodeViews)
       if (pmPos >= 0) {
         const node = view.state.doc.nodeAt(pmPos);
         if (
@@ -473,7 +408,6 @@
     return "";
   }
 
-  // ── Wikilink autocomplete ───────────────────────────────────────────────────────────────────
 
   function checkAndUpdateWikilinkDropdown() {
     if (!crepeEditor || !editorReady) {
@@ -488,7 +422,6 @@
         0,
         resolvedPos.parentOffset,
       );
-      // Match an open [[ with optional partial note name before the cursor
       const match = textBefore.match(/\[\[([^\][\n]*)$/);
       if (!match) {
         wikilinkDropdown = null;
@@ -590,7 +523,6 @@
     }
   }
 
-  // Close dropdown when clicking outside the popup
   $effect(() => {
     if (!wikilinkDropdown) return;
     function closeDropdown() {
@@ -605,16 +537,13 @@
       window.removeEventListener("pointerdown", closeDropdown);
     };
   });
-  // Reset the search input whenever the dropdown closes
   $effect(() => {
     if (!wikilinkDropdown) {
       dropdownSearchText = "";
     }
   });
-  // ─────────────────────────────────────────────────────────────────────────
 
   function handleEditorClick(e: MouseEvent) {
-    // ── Wiki-link navigation ──────────────────────────────────────────────────
     if (
       onWikilinkClick &&
       wikilinkPositions.length > 0 &&
@@ -639,16 +568,12 @@
     }
   }
 
-  // Show the image toolbar when the cursor hovers over an image in WYSIWYG mode.
-  // The toolbar stays visible until the user clicks elsewhere (handled by the
-  // pointerdown $effect above). This avoids needing a click to reveal the toolbar.
   function handleEditorMouseOver(e: MouseEvent) {
     if (mode !== "wysiwyg") return;
     const target = e.target as HTMLElement;
     if (target.tagName !== "IMG") return;
     const img = target as HTMLImageElement;
     const r = img.getBoundingClientRect();
-    // Guard: already showing toolbar for this exact image position - skip
     if (
       imageToolbarState &&
       Math.abs(imageToolbarState.rect.top - r.top) < 1 &&
@@ -666,10 +591,6 @@
     }
     imageToolbarState = { rect: r, src: img.src, alt: img.alt, pmPos };
   }
-  // ─────────────────────────────────────────────────────────────────────────────
-  // Supported in Chrome 105+, Firefox 117+, Safari 17.2+. Gracefully skipped
-  // on older browsers. Using `any` here because the API is not yet in all
-  // TypeScript DOM lib versions and we want zero-dependency type safety.
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const cssHL = (CSS as any)?.highlights as
@@ -730,7 +651,6 @@
     }
   }
 
-  /** Briefly highlight `lineText` in WYSIWYG mode after a search-panel navigation. */
   function flashWYSIWYG(lineText: string) {
     if (!cssHL || !HighlightCtor || !crepeEditor || !editorReady) return;
     const trimmed = lineText.trim();
@@ -750,7 +670,7 @@
           range.setEnd(e.node, e.offset);
           cssHL.set("fd-flash", new HighlightCtor(range));
           done = true;
-          return false; // stop descendant walk
+          return false;
         } catch {
           /* skip */
         }
@@ -767,9 +687,7 @@
       /* ignore */
     }
   }
-  // ─────────────────────────────────────────────────────────────────────────────
 
-  /** Delegate to the shared find-utils implementation. */
   function computeMatches(
     text: string,
     query: string,
@@ -783,7 +701,6 @@
     if (mode === "source") {
       return computeMatches(internalContent, query, opts).length;
     }
-    // WYSIWYG: count across all ProseMirror text nodes
     if (!crepeEditor || !editorReady) return 0;
     try {
       const view = crepeEditor.editor.ctx.get(editorViewCtx);
@@ -812,7 +729,6 @@
       textareaEl.scrollTop = Math.max(0, linesBeforeMatch - 4) * lh;
       return;
     }
-    // WYSIWYG: find the index-th match across all text nodes
     if (!crepeEditor || !editorReady) return;
     try {
       const view = crepeEditor.editor.ctx.get(editorViewCtx);
@@ -835,24 +751,22 @@
             /* ignore */
           }
           found = true;
-          return false; // stop traversal
+          return false;
         }
         seen += segMatches.length;
       });
     } catch {
       /* ignore */
     }
-    // Update highlights so current match is visually distinct
     setFindHighlights(query, opts, index);
   }
 
-  /** Scroll to a specific line (source mode) or matching text (WYSIWYG). */
   function performScroll(line: number, lineText: string) {
     if (mode === "wysiwyg") {
       scrollWYSIWYG(lineText);
-      flashWYSIWYG(lineText); // brief highlight so user can spot the result
+      flashWYSIWYG(lineText);
     } else {
-      scrollSource(line); // setSelectionRange already visually selects the match
+      scrollSource(line);
     }
   }
 
@@ -890,7 +804,7 @@
     const lines = internalContent.split("\n");
     let offset = 0;
     for (let i = 0; i < line - 1 && i < lines.length; i++) {
-      offset += lines[i].length + 1; // +1 for the \n
+      offset += lines[i].length + 1;
     }
     const end = offset + (lines[line - 1]?.length ?? 0);
     textareaEl.focus();
@@ -913,7 +827,6 @@
     return null;
   }
 
-  /** Insert Markdown at a captured position or the current cursor selection. */
   function insertText(text: string, target: InsertionTarget | null = null) {
     if (mode === "wysiwyg" && crepeEditor) {
       try {
@@ -965,7 +878,6 @@
     }
   }
 
-  /** Force the editor to reload with new content (e.g. after Note Properties saves frontmatter). */
   function resetContent(newContent: string) {
     internalContent = newContent;
     if (mode === "wysiwyg" && crepeEditor && editorReady) {
@@ -1052,8 +964,7 @@
   ondropcapture={handleDrop}
   role="none"
 >
-  <!-- Milkdown WYSIWYG - always in DOM so milkdownContainer is never null.
-       Shown/hidden via display so initEditor() can run without DOM-ready timing hacks. -->
+>
   <!-- svelte-ignore a11y_mouse_events_have_key_events -->
   <div
     bind:this={milkdownContainer}
@@ -1064,7 +975,7 @@
     onmouseover={handleEditorMouseOver}
     role="none"
   ></div>
-  <!-- Image toolbar overlay - shown when user clicks an image in WYSIWYG mode -->
+>
   {#if imageToolbarState && mode === "wysiwyg"}
     <ImageToolbar
       rect={imageToolbarState.rect}
@@ -1084,12 +995,12 @@
     />
   {/if}
 
-  <!-- Source mode: line-number gutter + editable textarea -->
+>
   <div
     style:display={mode === "source" ? "flex" : "none"}
     class="h-full w-full overflow-hidden font-mono text-sm leading-relaxed"
   >
-    <!-- Gutter: line numbers, scrolled in sync with the textarea -->
+>
     <div
       bind:this={lineNumberGutterEl}
       class="select-none overflow-hidden border-r border-border bg-muted/20 py-6 pr-3 pl-4 text-right text-muted-foreground"
@@ -1100,7 +1011,7 @@
         <div>{n}</div>
       {/each}
     </div>
-    <!-- Editor area -->
+>
     <textarea
       bind:this={textareaEl}
       class="flex-1 resize-none bg-transparent py-6 pr-8 pl-4 text-foreground outline-none"
@@ -1114,7 +1025,7 @@
     ></textarea>
   </div>
 
-  <!-- Wikilink autocomplete dropdown -->
+>
   {#if wikilinkDropdown && mode === "wysiwyg"}
     <WikilinkDropdown
       x={wikilinkDropdown.x}
@@ -1134,8 +1045,6 @@
 </div>
 
 <style>
-  /* Override Milkdown/Crepe frame.css: it sets an explicit white background
-     and dark text that makes the editor invisible against our theme. */
   :global(.milkdown-editor .crepe),
   :global(.milkdown-editor .crepe-editor) {
     background: transparent !important;
@@ -1159,30 +1068,25 @@
     caret-color: hsl(var(--foreground));
   }
 
-  /* KaTeX inline math */
   :global(.milkdown-editor .math-inline) {
     font-size: 0.95em;
   }
 
-  /* KaTeX block math */
   :global(.milkdown-editor .math-block) {
     overflow-x: auto;
     padding: 0.5rem 0;
   }
 
-  /* Code blocks */
   :global(.milkdown-editor pre) {
     border-radius: 0.375rem;
     padding: 1rem;
     overflow-x: auto;
   }
 
-  /* Task list checkboxes */
   :global(.milkdown-editor input[type="checkbox"]) {
     cursor: pointer;
   }
 
-  /* Crepe floating UI - bubble toolbar + slash/block-edit menu */
   :global(.milkdown-editor .crepe-toolbar),
   :global(.milkdown-editor .block-edit-main),
   :global(.milkdown-editor .tableTooltip),
@@ -1190,22 +1094,17 @@
     z-index: 40 !important;
   }
 
-  /* ── CSS Custom Highlight API - find panel & search-result flash ── */
-  /* All occurrences: subtle background */
   :global(::highlight(fd-all)) {
-    background-color: rgba(234, 179, 8, 0.28); /* amber-400 / 0.28 */
+    background-color: rgba(234, 179, 8, 0.28);
   }
-  /* Current match: strong amber so it stands out */
   :global(::highlight(fd-cur)) {
     background-color: rgba(234, 179, 8, 0.85);
     color: rgb(23, 23, 23);
   }
-  /* Search-panel result flash: moderate amber, auto-clears after 1.8 s */
   :global(::highlight(fd-flash)) {
     background-color: rgba(234, 179, 8, 0.5);
   }
 
-  /* Wiki-links: [[ and ]] brackets hidden via font-size:0; name styled as link */
   :global(.milkdown-editor .wikilink-bracket) {
     font-size: 0;
     line-height: 0;
@@ -1222,14 +1121,12 @@
     text-decoration: underline solid;
   }
 
-  /* Images in WYSIWYG - show pointer so users know they're clickable */
   :global(.milkdown-editor img) {
     cursor: zoom-in;
     border-radius: 0.375rem;
     max-width: 100%;
   }
 
-  /* Image alignment - set by ImageToolbar via ProseMirror title attr */
   :global(.milkdown-editor img[title="align-left"]) {
     display: block;
     margin-right: auto;

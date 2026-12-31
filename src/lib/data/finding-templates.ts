@@ -7,7 +7,6 @@ const t = (f: Omit<FindingTemplate, "id">): FindingTemplate => ({
 });
 
 export const FINDING_TEMPLATES: FindingTemplate[] = [
-  // ─── INJECTION (5) ────────────────────────────────────────────────────────
   t({
     category: "injection",
     title: "SQL Injection",
@@ -54,7 +53,6 @@ export const FINDING_TEMPLATES: FindingTemplate[] = [
     mitre_technique_name: "Command and Scripting Interpreter",
   }),
 
-  // ─── AUTH (2) ──────────────────────────────────────────────────────────────
   t({
     category: "auth",
     title: "Broken Authentication",
@@ -74,7 +72,6 @@ export const FINDING_TEMPLATES: FindingTemplate[] = [
     mitre_technique_name: "Valid Accounts",
   }),
 
-  // ─── CRYPTO (1) ────────────────────────────────────────────────────────────
   t({
     category: "crypto",
     title: "Weak TLS Configuration",
@@ -85,7 +82,6 @@ export const FINDING_TEMPLATES: FindingTemplate[] = [
     mitre_technique_name: "Adversary-in-the-Middle",
   }),
 
-  // ─── EXPOSURE (2) ──────────────────────────────────────────────────────────
   t({
     category: "exposure",
     title: "Sensitive Data Exposure",
@@ -105,7 +101,6 @@ export const FINDING_TEMPLATES: FindingTemplate[] = [
     mitre_technique_name: "File and Directory Discovery",
   }),
 
-  // ─── MISC (3) ──────────────────────────────────────────────────────────────
   t({
     category: "misc",
     title: "Server-Side Request Forgery (SSRF)",

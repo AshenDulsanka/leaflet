@@ -23,17 +23,16 @@ export function computeMatches(
       ? query
       : query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (opts.wholeWord) pattern = `\\b${pattern}\\b`;
-    // 'gid' is not universally supported — fall back gracefully
     const safeFlags = opts.caseSensitive ? "g" : "gi";
     const regex = new RegExp(pattern, safeFlags);
     const matches: Array<{ start: number; end: number }> = [];
     let m: RegExpExecArray | null;
     while ((m = regex.exec(text)) !== null) {
       matches.push({ start: m.index, end: m.index + m[0].length });
-      if (m[0].length === 0) regex.lastIndex++; // prevent infinite loop on zero-width match
+      if (m[0].length === 0) regex.lastIndex++;
     }
     return matches;
   } catch {
-    return []; // invalid regex
+    return [];
   }
 }

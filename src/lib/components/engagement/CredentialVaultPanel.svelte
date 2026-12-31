@@ -187,7 +187,6 @@
   class="flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <KeyRound size={14} class="text-muted-foreground" />
@@ -224,7 +223,6 @@
     </div>
   </div>
 
-  <!-- Search bar (when there are credentials) -->
   {#if credentials.length > 0}
     <div class="border-b border-border px-3 py-2">
       <input
@@ -236,13 +234,11 @@
     </div>
   {/if}
 
-  <!-- No workspace -->
   {#if !workspaceId}
     <div class="flex flex-1 items-center justify-center p-4">
       <p class="text-center text-xs text-muted-foreground">Select a workspace to use the vault</p>
     </div>
   {:else}
-    <!-- Add-credential form -->
     {#if addingCred}
       <CredentialForm
         mode="add"
@@ -252,7 +248,6 @@
       />
     {/if}
 
-    <!-- Credential list -->
     <div class="flex-1 overflow-y-auto">
       {#if loading && credentials.length === 0}
         <div class="flex items-center justify-center py-8">
@@ -272,7 +267,6 @@
         {#each filteredCredentials as cred (cred.id)}
           <div class="group border-b border-border hover:bg-accent/30 last:border-b-0">
             <div class="px-3 py-2">
-              <!-- Header row -->
               <div class="flex items-center gap-2">
                 <span class="rounded border border-border bg-muted/30 px-1.5 py-0.5 text-[9px] font-medium uppercase text-muted-foreground">
                   {typeLabels[cred.credential_type] ?? cred.credential_type}
@@ -311,7 +305,6 @@
                   </button>
                 </div>
               </div>
-              <!-- Secret row -->
               <div class="mt-1 flex items-center gap-1">
                 <code class="flex-1 truncate rounded bg-muted px-1 py-0.5 text-[10px] font-mono">
                   {revealedIds.has(cred.id) ? cred.secret : '••••••••••••'}

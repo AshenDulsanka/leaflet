@@ -16,7 +16,6 @@ function createTheme() {
     if (stored === "light" || stored === "dark") {
       current = stored;
     } else {
-      // Default to system preference
       current = window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light";

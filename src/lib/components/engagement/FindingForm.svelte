@@ -22,13 +22,11 @@
   }
 
   interface Props {
-    /** 'add' = new finding; 'edit' = editing existing */
     mode: 'add' | 'edit';
     uiMode?: 'modal' | 'inline';
     hosts: HostOption[];
     mitreData: MitreTechnique[];
     mitreLoading: boolean;
-    /** Initial values (used for edit mode) */
     initialTitle?: string;
     initialDescription?: string;
     initialSeverity?: FindingSeverity;
@@ -108,13 +106,11 @@
   let cvssScore = $state(0);
   let cvssVector = $state('');
   let metrics = $state<CvssMetrics>(parseCvssVector(''));
-  // For add mode auto-fill: true = CVSS controls severity; for edit mode: start false to preserve stored severity
   let cvssAutoFilled = $state(false);
   let mitreQuery = $state('');
   let mitreTechId = $state('');
   let mitreTechName = $state('');
 
-  // Template picker (add mode only)
   let showTemplates = $state(false);
   let templateQuery = $state('');
   let templateCategory = $state<FindingTemplateCategory | 'all'>('all');
@@ -241,7 +237,6 @@
 </script>
 
 {#snippet formBody()}
-  <!-- Template picker (add mode only) -->
   {#if mode === 'add'}
     <div class="rounded border border-border bg-background">
       <button
@@ -299,7 +294,6 @@
     </div>
   {/if}
 
-  <!-- Title -->
   <input
     type="text"
     placeholder="Finding title (required)"
@@ -308,7 +302,6 @@
     onkeydown={(e) => { if (e.key === 'Enter') handleSubmit(); }}
   />
 
-  <!-- Description -->
   <textarea
     placeholder="Description (optional)"
     bind:value={description}
@@ -316,7 +309,6 @@
     class={textareaClass}
   ></textarea>
 
-  <!-- CVSS Metric Pickers -->
   <div class="space-y-1.5 rounded border border-border bg-background p-2">
     <p class="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">CVSS 3.1 Metrics</p>
     {#each METRIC_OPTIONS as metric (metric.key)}
@@ -348,7 +340,6 @@
     {/if}
   </div>
 
-  <!-- Severity + Status row -->
   <div class="flex gap-2">
     <Select
       size={selectSize}
@@ -366,7 +357,6 @@
     />
   </div>
 
-  <!-- Host dropdown -->
   <Select
     size={selectSize}
     value={hostId}
@@ -378,7 +368,6 @@
     ]}
   />
 
-  <!-- Note path -->
   <input
     type="text"
     placeholder="Note path (optional)"
@@ -386,7 +375,6 @@
     class={inputClass}
   />
 
-  <!-- MITRE ATT&CK technique -->
   <div class="relative">
     {#if mitreTechId}
       <div class="flex items-center justify-between rounded border border-border bg-background px-2 py-1">

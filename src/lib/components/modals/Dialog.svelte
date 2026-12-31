@@ -59,14 +59,12 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
   onclick={(e) => { if (e.target === e.currentTarget) onCancel(); }}
   role="presentation"
 >
-  <!-- Panel - stop clicks from bubbling to the backdrop -->
   <div
     transition:fly={{ y: 10, duration: 200, easing: cubicOut }}
     tabindex="-1"

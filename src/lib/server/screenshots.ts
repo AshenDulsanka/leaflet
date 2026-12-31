@@ -89,7 +89,6 @@ export function updateScreenshotMetadata(
 ): void {
   const db = getDb();
 
-  // Build the SET clause dynamically from the supplied patch keys.
   const sets: string[] = [];
   const values: unknown[] = [];
 
@@ -143,16 +142,13 @@ export async function renameScreenshotFile(
   const ext = extMatch[1].toLowerCase();
   const newFilename = `${newBaseName}.${ext}`;
   const newPath = resolve(dir, newFilename);
-  // Traversal check on new path
   if (dirname(newPath) !== dir) {
     throw new Error("Invalid new filename: path traversal detected");
   }
   const oldPath = resolve(dir, oldFilename);
-  // Traversal check on old path
   if (dirname(oldPath) !== dir)
     throw new Error("Invalid old filename: path traversal detected");
 
-  // Ownership check: screenshot must belong to this workspace
   const db = getDb();
   const row = db
     .prepare(
@@ -161,27 +157,22 @@ export async function renameScreenshotFile(
     .get(oldFilename, workspaceId) as { filename: string } | undefined;
   if (!row) throw new Error("Screenshot not found or access denied");
 
-  // Check for collision before rename
   try {
     await fs.access(newPath);
-    // File exists → throw EEXIST so caller can return 409
     const err = Object.assign(new Error("File already exists"), {
       code: "EEXIST",
     });
     throw err;
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
-    // ENOENT → safe to proceed
   }
 
-  // Atomic rename: DB first (easy to revert), then FS
   db.prepare(
     `UPDATE screenshot_metadata SET filename = ? WHERE filename = ? AND workspace_id = ?`,
   ).run(newFilename, oldFilename, workspaceId);
   try {
     await fs.rename(oldPath, newPath);
   } catch (e) {
-    // Revert DB on FS failure
     db.prepare(
       `UPDATE screenshot_metadata SET filename = ? WHERE filename = ? AND workspace_id = ?`,
     ).run(oldFilename, newFilename, workspaceId);

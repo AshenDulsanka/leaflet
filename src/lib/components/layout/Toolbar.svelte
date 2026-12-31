@@ -44,7 +44,6 @@
 
   let activeDialog: 'note' | 'folder' | null = $state(null);
 
-  // Allow parent to trigger the new-note dialog via the newNoteOpen bindable.
   $effect(() => {
     if (newNoteOpen) {
       activeDialog = 'note';
@@ -52,14 +51,11 @@
     }
   });
 
-  // Strip fixed width/height so CSS controls sizing of the inline SVGs.
-  // SECURITY: ?raw imports are bundled at build time from static assets only.
   const logoSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logoRaw.replace(/\s(?:width|height)="[^"]*"/g, ''))}`;
   const typoSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(typoRaw.replace(/\s(?:width|height)="[^"]*"/g, ''))}`;
 </script>
 
 <header class="flex h-10 items-center gap-1 border-b border-border bg-card px-2">
-  <!-- App logo -->
   <a href="/" class="mr-3 flex shrink-0 select-none items-center gap-1.5 text-foreground" aria-label="Leaflet">
     <span class="flex h-6 w-[22px] items-center invert dark:invert-0">
       <img src={logoSrc} alt="" aria-hidden="true" class="h-full w-full" />
@@ -70,7 +66,6 @@
   </a>
 
   <div class="flex flex-1 items-center gap-0.5">
-    <!-- New Note -->
     <button
       title="New note (Ctrl+Shift+E)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -79,7 +74,6 @@
       <FilePlus size={15} />
     </button>
 
-    <!-- New Folder -->
     <button
       title="New folder"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -88,7 +82,6 @@
       <FolderPlus size={15} />
     </button>
 
-    <!-- Search -->
     <button
       title="Search (Ctrl+P)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {searchOpen
@@ -99,7 +92,6 @@
       <Search size={15} />
     </button>
 
-    <!-- Command Palette -->
     <button
       title="Command palette (Ctrl+Shift+K)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -111,7 +103,6 @@
 
   <div class="flex items-center gap-0.5">
     {#if isCpts}
-      <!-- Methodology checklist -->
       <button
         title="Methodology checklist (Ctrl+.)"
         class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {methodologyOpen
@@ -123,7 +114,6 @@
       </button>
     {/if}
 
-    <!-- AI Chat -->
     <button
       title="AI assistant (Ctrl+Shift+A)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {aiChatOpen
@@ -134,7 +124,6 @@
       <Bot size={15} />
     </button>
 
-    <!-- AI Summarize -->
     <button
       title="AI summarize note (Ctrl+Shift+S)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasActiveFile ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -144,7 +133,6 @@
       <Sparkles size={15} />
     </button>
 
-    <!-- Backlinks -->
     <button
       title="Backlinks (Ctrl+Shift+B)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasActiveFile ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -154,7 +142,6 @@
       <Link2 size={15} />
     </button>
 
-    <!-- Note Graph -->
     <button
       title="Note graph (Ctrl+Shift+Q)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -163,7 +150,6 @@
       <GitGraph size={15} />
     </button>
 
-    <!-- Screenshot manager -->
     <button
       title="Screenshot manager (Ctrl+Shift+G)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -172,7 +158,6 @@
       <Camera size={15} />
     </button>
 
-    <!-- Export -->
     <button
       title="Export note (Ctrl+Shift+X)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasActiveFile ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -183,10 +168,8 @@
     </button>
 
     {#if isPentest}
-    <!-- Divider -->
     <span class="mx-1 h-4 w-px bg-border"></span>
 
-    <!-- Engagement: Host Tracker -->
     <button
       title="Host tracker"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -196,7 +179,6 @@
       <Monitor size={15} />
     </button>
 
-    <!-- Engagement: Credential Vault -->
     <button
       title="Credential vault"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -206,7 +188,6 @@
       <KeyRound size={15} />
     </button>
 
-    <!-- Engagement: Flag Tracker -->
     <button
       title="Flag tracker"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -216,7 +197,6 @@
       <Flag size={15} />
     </button>
 
-    <!-- Engagement: Command Snippets -->
     <button
       title="Command snippets"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -226,7 +206,6 @@
       <Terminal size={15} />
     </button>
 
-    <!-- Engagement: Operation Log -->
     <button
       title="Operation log"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -236,7 +215,6 @@
       <ScrollText size={15} />
     </button>
 
-    <!-- Engagement: Findings Tracker -->
     <button
       title="Findings Tracker (Ctrl+Shift+F)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -246,7 +224,6 @@
       <Bug size={15} />
     </button>
 
-    <!-- Engagement: CVSS Calculator -->
     <button
       title="CVSS Calculator"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -256,7 +233,6 @@
       <ShieldAlert size={15} />
     </button>
 
-    <!-- Engagement: Attack Chain -->
     <button
       title="Attack chain"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -266,7 +242,6 @@
       <Network size={15} />
     </button>
 
-    <!-- Engagement: Network Topology -->
     <button
       title="Network Topology (Ctrl+Shift+T)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground {!hasWorkspace ? 'opacity-40 cursor-not-allowed' : ''}"
@@ -277,10 +252,8 @@
     </button>
     {/if}
 
-    <!-- Divider -->
     <span class="mx-1 h-4 w-px bg-border"></span>
 
-    <!-- Editor mode toggle -->
     <button
       title="Toggle editor mode (Ctrl+M)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -293,7 +266,6 @@
       {/if}
     </button>
 
-    <!-- Help / Keyboard shortcuts -->
     <button
       title="Keyboard shortcuts (?)"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -302,7 +274,6 @@
       <Keyboard size={15} />
     </button>
 
-    <!-- Settings -->
     <button
       title="Settings"
       class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -311,7 +282,6 @@
       <Settings size={15} />
     </button>
 
-    <!-- Theme toggle -->
     <AnimatedThemeToggler {isDark} onToggle={onToggleTheme} />
   </div>
 </header>

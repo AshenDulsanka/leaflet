@@ -125,7 +125,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 flex items-start justify-center bg-black/60 pt-20"
@@ -142,7 +141,6 @@
     aria-modal="true"
     aria-label="Command Palette"
   >
-    <!-- Mode tabs -->
     <div class="flex border-b border-border">
       <button
         class="flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium transition-colors {mode === 'commands'
@@ -173,7 +171,6 @@
       </div>
     </div>
 
-    <!-- Search input -->
     <div class="flex items-center gap-2 border-b border-border px-4 py-3">
       {#if mode === 'commands'}
         <Terminal size={16} class="shrink-0 text-muted-foreground" />
@@ -193,7 +190,6 @@
 
     {#if mode === 'commands'}
       {#if onOpenCvss}
-        <!-- CVSS Calculator quick action -->
         <div class="border-b border-border/50 px-3 py-2">
           <button
             class="flex w-full items-center gap-2 rounded px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -205,7 +201,6 @@
         </div>
       {/if}
 
-      <!-- Category filter chips -->
       <div class="flex gap-1 overflow-x-auto px-3 py-2">
         {#each CATEGORIES as cat (cat.value)}
           <button
@@ -219,7 +214,6 @@
         {/each}
       </div>
 
-      <!-- Commands list -->
       <div class="max-h-96 overflow-y-auto">
         {#if filteredCommands.length === 0}
           <div class="py-10 text-center text-sm text-muted-foreground">
@@ -230,7 +224,6 @@
             <div
               class="group flex cursor-pointer items-start gap-3 border-b border-border/50 px-4 py-3 hover:bg-accent"
             >
-              <!-- Main info (click to insert) -->
               <button
                 class="flex-1 text-left"
                 onclick={() => insertCommand(cmd.command)}
@@ -250,7 +243,6 @@
                 {/if}
               </button>
 
-              <!-- Action buttons -->
               <div class="flex shrink-0 items-center gap-1">
                 <button
                   class="flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
@@ -276,7 +268,6 @@
         {/if}
       </div>
 
-      <!-- Footer hint (commands) -->
       <div class="flex items-center gap-3 border-t border-border px-4 py-2 text-xs text-muted-foreground">
         <span><kbd class="rounded border border-border px-1 py-0.5 font-mono text-[10px]">Enter</kbd> insert</span>
         <span><kbd class="rounded border border-border px-1 py-0.5 font-mono text-[10px]">Esc</kbd> close</span>
@@ -284,7 +275,6 @@
       </div>
 
     {:else}
-      <!-- Templates list -->
       <div class="max-h-96 overflow-y-auto">
         {#if filteredUserTemplates.length > 0}
           <div class="border-b border-border/50">
@@ -389,7 +379,6 @@
         </div>
       {/if}
 
-      <!-- Footer hint (templates) -->
       <div class="flex items-center gap-3 border-t border-border px-4 py-2 text-xs text-muted-foreground">
         <span><kbd class="rounded border border-border px-1 py-0.5 font-mono text-[10px]">Enter</kbd> insert</span>
         <span><kbd class="rounded border border-border px-1 py-0.5 font-mono text-[10px]">Esc</kbd> close</span>

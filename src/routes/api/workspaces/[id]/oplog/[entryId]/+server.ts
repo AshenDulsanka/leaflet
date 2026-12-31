@@ -1,8 +1,3 @@
-/**
- * PATCH  /api/workspaces/[id]/oplog/[entryId] - Update an operation log entry
- * DELETE /api/workspaces/[id]/oplog/[entryId] - Delete an operation log entry
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "@sveltejs/kit";
 

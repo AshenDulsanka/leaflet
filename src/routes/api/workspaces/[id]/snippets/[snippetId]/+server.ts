@@ -1,8 +1,3 @@
-/**
- * DELETE /api/workspaces/[id]/snippets/[snippetId]
- * PATCH  /api/workspaces/[id]/snippets/[snippetId]
- */
-
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 
@@ -25,7 +20,6 @@ const VALID_CATEGORIES = new Set([
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
   const { db } = locals;
-  // Include workspace_id check to prevent IDOR; allow deletion of global (NULL) snippets
   const result = db
     .prepare(
       "DELETE FROM command_snippets WHERE id = ? AND (workspace_id = ? OR workspace_id IS NULL)",
@@ -139,7 +133,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
     values.push(description as string);
   }
 
-  // Bind snippetId first, then workspace_id to prevent IDOR
   values.push(params.snippetId ?? null);
   values.push(params.id ?? null);
 

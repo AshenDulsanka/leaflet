@@ -1,8 +1,3 @@
-/**
- * POST /api/workspaces/[id]/topology/edges
- * Create a directed connection between two hosts in the network topology.
- */
-
 import { json, error } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -26,7 +21,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     throw error(400, "Self-loops are not allowed");
   }
 
-  // Verify both hosts belong to this workspace
   const srcHost = db
     .prepare("SELECT id FROM hosts WHERE id = ? AND workspace_id = ?")
     .get(sourceId, params.id);

@@ -1,15 +1,8 @@
-/**
- * Tests for the operation_log migration (v7) and operation log data helpers.
- *
- * Uses an in-memory / temp SQLite DB - no real `notes.db` is touched.
- */
-
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type Database from "better-sqlite3";
 
-// Point to a temp directory before the module is imported.
 process.env.NOTES_DATA_DIR = join(
   tmpdir(),
   `leaflet-oplog-test-${process.pid}`,
@@ -21,9 +14,6 @@ afterEach(() => {
   reloadDb();
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Migration: table and index existence
-// ─────────────────────────────────────────────────────────────────────────────
 describe("migration v7 – operation_log table", () => {
   it("creates the operation_log table", () => {
     const db = getDb();
@@ -66,9 +56,6 @@ describe("migration v7 – operation_log table", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CRUD behaviour using the DB layer directly
-// ─────────────────────────────────────────────────────────────────────────────
 describe("operation_log CRUD", () => {
   let db: Database.Database;
   let workspaceId: string;
@@ -77,7 +64,6 @@ describe("operation_log CRUD", () => {
     db = getDb();
     workspaceId = "ws-test-oplog-" + Date.now();
     const now = new Date().toISOString();
-    // Insert a minimal workspace so FK constraints pass.
     db.prepare(
       `INSERT INTO workspaces (id, name, type, icon_color, notes_folder, created_at, updated_at)
        VALUES (?, 'Test WS', 'pentest', '#6366f1', 'test-folder', ?, ?)`,
@@ -149,9 +135,6 @@ describe("operation_log CRUD", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Category validation helper (mirrors API layer logic)
-// ─────────────────────────────────────────────────────────────────────────────
 describe("OpLogCategory valid values", () => {
   const VALID_CATEGORIES = [
     "recon",

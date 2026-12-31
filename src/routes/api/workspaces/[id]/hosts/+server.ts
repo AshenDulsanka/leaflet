@@ -1,8 +1,3 @@
-/**
- * GET  /api/workspaces/[id]/hosts        - List hosts with ports
- * POST /api/workspaces/[id]/hosts        - Create a host
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";

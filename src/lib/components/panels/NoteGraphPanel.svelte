@@ -117,20 +117,17 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
   role="presentation"
   onclick={(e) => { if (e.target === e.currentTarget) onClose(); }}
 >
-  <!-- Modal -->
   <div
     class="relative flex h-[80vh] w-[85vw] flex-col overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
     role="dialog"
     aria-modal="true"
     aria-label="Note Graph"
   >
-    <!-- Header -->
     <div class="flex shrink-0 items-center gap-3 border-b border-border bg-card px-4 py-3">
       <div class="flex items-center gap-2">
         <Network class="h-4 w-4 text-muted-foreground" />
@@ -204,7 +201,6 @@
       </div>
     </div>
 
-    <!-- Body -->
     <div class="relative flex-1 overflow-hidden" bind:this={containerEl}>
       {#if loading}
         <div class="flex h-full items-center justify-center gap-3 text-muted-foreground">

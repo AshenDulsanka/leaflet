@@ -1,8 +1,3 @@
-/**
- * GET  /api/workspaces/[id]/flags  - List flags
- * POST /api/workspaces/[id]/flags  - Create flag
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";

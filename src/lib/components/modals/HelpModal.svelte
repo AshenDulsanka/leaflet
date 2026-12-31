@@ -72,7 +72,6 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<!-- Backdrop -->
 <div
   transition:fade={{ duration: 150 }}
   class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
@@ -83,7 +82,6 @@
   aria-label="Close help"
 ></div>
 
-<!-- Modal -->
 <div
   transition:fly={{ y: 12, duration: 200, easing: cubicOut }}
   class="fixed left-1/2 top-1/2 z-50 w-full max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
@@ -91,7 +89,6 @@
   aria-modal="true"
   aria-label="Keyboard shortcuts"
 >
-  <!-- Header -->
   <div class="flex items-center gap-2 border-b border-border px-5 py-3.5">
     <Keyboard size={16} class="shrink-0 text-muted-foreground" />
     <h2 class="flex-1 text-sm font-semibold text-foreground">Keyboard Shortcuts</h2>
@@ -104,7 +101,6 @@
     </button>
   </div>
 
-  <!-- Shortcuts list -->
   <div class="max-h-[70vh] overflow-y-auto px-5 py-4">
     {#each SHORTCUTS as section (section.section)}
       <div class="mb-5 last:mb-0">
@@ -131,7 +127,6 @@
     {/each}
   </div>
 
-  <!-- Footer -->
   <div class="border-t border-border px-5 py-2.5 text-xs text-muted-foreground">
     Press <kbd class="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">Esc</kbd> or
     <kbd class="rounded border border-border bg-muted px-1 py-0.5 font-mono text-[10px]">?</kbd> to close

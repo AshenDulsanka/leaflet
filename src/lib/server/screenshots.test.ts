@@ -4,7 +4,6 @@ import { tmpdir } from "os";
 import { join } from "path";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 
-// Isolate each test with a fresh temp DB directory
 const tempRoot = join(tmpdir(), `leaflet-screenshots-test-${randomUUID()}`);
 process.env.NOTES_DATA_DIR = join(tempRoot, "data");
 process.env.SCREENSHOTS_DIR = join(tempRoot, "screenshots");
@@ -19,7 +18,6 @@ const {
   deleteScreenshotMetadata,
 } = await import("$lib/server/screenshots.js");
 
-/** Insert a minimal workspace row so FK constraints pass. */
 function seedWorkspace(id: string): void {
   const db = getDb();
   const now = new Date().toISOString();
@@ -92,7 +90,7 @@ describe("insertScreenshotMetadata", () => {
     const wsId = randomUUID();
     seedWorkspace(wsId);
     insertScreenshotMetadata(wsId, "dupe.png");
-    insertScreenshotMetadata(wsId, "dupe.png"); // should not throw
+    insertScreenshotMetadata(wsId, "dupe.png");
 
     const db = getDb();
     const rows = db
@@ -210,7 +208,6 @@ describe("updateScreenshotMetadata", () => {
     seedWorkspace(wsId);
     insertScreenshotMetadata(wsId, "noop.png");
 
-    // Should not throw
     expect(() => updateScreenshotMetadata("noop.png", wsId, {})).not.toThrow();
   });
 });

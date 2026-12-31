@@ -15,11 +15,8 @@
     unknown: '#6b7280',
   };
 
-  // NodeProps from @xyflow/svelte — data is Record<string,unknown> at framework level
   const { data }: NodeProps = $props();
 
-  // Cast through unknown so TypeScript accepts the narrowing; $derived re-evaluates
-  // whenever the parent passes new data (Svelte 5 reactive tracking).
   const nodeData = $derived(data as unknown as TopologyNodeData);
   const bg = $derived(STATUS_COLORS[nodeData.status] ?? '#6b7280');
 </script>

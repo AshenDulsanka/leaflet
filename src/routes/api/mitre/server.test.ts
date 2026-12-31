@@ -1,10 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-// import type only — erased at runtime, safe alongside vi.resetModules()
 import type { MitreTechnique } from "./+server.js";
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Fixtures
-// ─────────────────────────────────────────────────────────────────────────────
 
 const MINIMAL_STIX_BUNDLE = {
   type: "bundle",
@@ -37,11 +32,6 @@ function mockOkFetch(
   });
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Per-test module reset — clears the module-level cache variables
-// (cachedTechniques, cacheTimestamp) so every test starts with a cold cache.
-// ─────────────────────────────────────────────────────────────────────────────
-
 beforeEach(() => {
   vi.resetModules();
 });
@@ -49,10 +39,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
 });
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Tests
-// ─────────────────────────────────────────────────────────────────────────────
 
 describe("GET /api/mitre", () => {
   it("returns 503 with an error message when upstream fetch throws", async () => {
@@ -140,7 +126,6 @@ describe("GET /api/mitre", () => {
     const r1 = await GET({} as Parameters<typeof GET>[0]);
     const r2 = await GET({} as Parameters<typeof GET>[0]);
 
-    // fetch must have been called exactly once despite two GET invocations
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
     const t1 = (await r1.json()) as MitreTechnique[];

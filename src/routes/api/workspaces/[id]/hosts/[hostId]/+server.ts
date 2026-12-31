@@ -1,10 +1,3 @@
-/**
- * PATCH  /api/workspaces/[id]/hosts/[hostId]          - Update host
- * DELETE /api/workspaces/[id]/hosts/[hostId]          - Delete host
- * POST   /api/workspaces/[id]/hosts/[hostId]/ports    - Add port
- * DELETE /api/workspaces/[id]/hosts/[hostId]/ports/[portId] - Delete port
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";
@@ -14,7 +7,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
   const body = (await request.json()) as Record<string, unknown>;
 
   const VALID_SCOPES = new Set(["in-scope", "out-of-scope", "unknown"]);
-  // Allow both timestamp uploads (1234567890.png) and slug-renamed files (my-screenshot.png)
   const SAFE_FILENAME_RE = /^[a-z0-9][a-z0-9-]*\.(png|jpg|jpeg|gif|webp)$/;
 
   const allowed = [
@@ -37,7 +29,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
     }
   }
 
-  // Validate scope separately
   if ("scope" in body) {
     if (!VALID_SCOPES.has(body.scope as string)) {
       return json({ error: "Invalid scope value" }, { status: 400 });
@@ -46,7 +37,6 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
     values.push(body.scope);
   }
 
-  // Validate screenshot_filename separately - allow empty string to clear the value
   if ("screenshot_filename" in body) {
     const fname = String(body.screenshot_filename ?? "");
     if (fname !== "" && !SAFE_FILENAME_RE.test(fname)) {
@@ -88,8 +78,6 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 };
 
 export const POST: RequestHandler = async ({ params, request, locals }) => {
-  // POST to /hosts/[hostId] acts as "add port" when ?port=1 query param is present
-  // In SvelteKit, nested routes handle this better - this handles port creation
   const { db } = locals;
   const body = (await request.json()) as {
     number: number;

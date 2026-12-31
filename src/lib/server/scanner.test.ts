@@ -1,8 +1,3 @@
-/**
- * Unit tests for the scanner XML parser (src/lib/server/scanner.ts).
- * No I/O or DB is touched — the module is purely functional.
- */
-
 import { tmpdir } from "os";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
@@ -18,8 +13,6 @@ import {
   parseBurp,
   parseScanner,
 } from "$lib/server/scanner.js";
-
-// ─── Fixtures ─────────────────────────────────────────────────────────────────
 
 const NESSUS_SINGLE = `<?xml version="1.0"?>
 <NessusClientData_v2>
@@ -77,8 +70,6 @@ const BURP_MULTI = `<?xml version="1.0"?>
   </issue>
 </issues>`;
 
-// ─── detectScannerFormat ──────────────────────────────────────────────────────
-
 describe("detectScannerFormat", () => {
   it("returns nessus for NessusClientData_v2 XML", () => {
     expect(detectScannerFormat(NESSUS_SINGLE)).toBe("nessus");
@@ -106,8 +97,6 @@ describe("detectScannerFormat", () => {
     expect(detectScannerFormat("")).toBe("unknown");
   });
 });
-
-// ─── parseNessus — basic ──────────────────────────────────────────────────────
 
 describe("parseNessus — basic", () => {
   it("parses hostIp from ReportHost name attribute", () => {
@@ -141,8 +130,6 @@ describe("parseNessus — basic", () => {
   });
 });
 
-// ─── parseNessus — severity mapping ──────────────────────────────────────────
-
 describe("parseNessus — severity mapping", () => {
   function makeSeverityXml(sev: string): string {
     return `<NessusClientData_v2><Report name="T">
@@ -175,8 +162,6 @@ describe("parseNessus — severity mapping", () => {
   });
 });
 
-// ─── parseNessus — CDATA ──────────────────────────────────────────────────────
-
 describe("parseNessus — CDATA", () => {
   it("strips CDATA wrappers from description", () => {
     const result = parseNessus(NESSUS_CDATA);
@@ -189,8 +174,6 @@ describe("parseNessus — CDATA", () => {
     expect(result.findings).toHaveLength(1);
   });
 });
-
-// ─── parseBurp — basic ────────────────────────────────────────────────────────
 
 describe("parseBurp — basic", () => {
   it("parses <name> as title", () => {
@@ -226,8 +209,6 @@ describe("parseBurp — basic", () => {
   });
 });
 
-// ─── parseBurp — multi ────────────────────────────────────────────────────────
-
 describe("parseBurp — multi", () => {
   it("parses two findings from BURP_MULTI", () => {
     const result = parseBurp(BURP_MULTI);
@@ -238,8 +219,6 @@ describe("parseBurp — multi", () => {
     );
   });
 });
-
-// ─── parseScanner dispatch ────────────────────────────────────────────────────
 
 describe("parseScanner dispatch", () => {
   it("delegates to parseNessus on nessus format", () => {

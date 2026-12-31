@@ -1,15 +1,8 @@
-/**
- * Tests for the findings migration (v8) and findings table behaviour.
- *
- * Uses an in-memory / temp SQLite DB - no real `notes.db` is touched.
- */
-
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type Database from "better-sqlite3";
 
-// Point to a temp directory before the module is imported.
 process.env.NOTES_DATA_DIR = join(
   tmpdir(),
   `leaflet-findings-test-${process.pid}`,
@@ -21,9 +14,6 @@ afterEach(() => {
   reloadDb();
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Migration: table and index existence
-// ─────────────────────────────────────────────────────────────────────────────
 describe("migration v8 – findings table", () => {
   it("creates the findings table", () => {
     const db = getDb();
@@ -66,9 +56,6 @@ describe("migration v8 – findings table", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CRUD behaviour using the DB layer directly
-// ─────────────────────────────────────────────────────────────────────────────
 describe("findings CRUD", () => {
   let db: Database.Database;
   let workspaceId: string;
@@ -149,7 +136,6 @@ describe("findings CRUD", () => {
        VALUES (?, ?, 'XSS Stored', 'high', 7.2, 'open', ?, ?)`,
     ).run(id, workspaceId, now, now);
 
-    // Attempt to update from a different workspace — should affect 0 rows
     const result = db
       .prepare(
         `UPDATE findings SET title = 'Hacked', updated_at = ? WHERE id = ? AND workspace_id = ?`,
@@ -158,7 +144,6 @@ describe("findings CRUD", () => {
 
     expect(result.changes).toBe(0);
 
-    // Original row is unchanged
     const row = db
       .prepare(`SELECT title FROM findings WHERE id = ?`)
       .get(id) as { title: string };
@@ -174,13 +159,11 @@ describe("findings CRUD", () => {
        VALUES (?, ?, 'RCE', 'critical', 9.8, 'open', ?, ?)`,
     ).run(id, workspaceId, now, now);
 
-    // Wrong workspace deletes nothing
     const missResult = db
       .prepare(`DELETE FROM findings WHERE id = ? AND workspace_id = ?`)
       .run(id, "ws-wrong");
     expect(missResult.changes).toBe(0);
 
-    // Correct workspace deletes the row
     const hitResult = db
       .prepare(`DELETE FROM findings WHERE id = ? AND workspace_id = ?`)
       .run(id, workspaceId);
@@ -251,9 +234,6 @@ describe("findings CRUD", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Migration v9 – MITRE ATT&CK columns
-// ─────────────────────────────────────────────────────────────────────────────
 describe("migration v9 – mitre columns", () => {
   let db: Database.Database;
   let workspaceId: string;

@@ -1,17 +1,9 @@
-/**
- * GET  /api/workspaces/[id]/snippets  - List snippets (workspace + global)
- * POST /api/workspaces/[id]/snippets  - Create snippet (scoped to workspace)
- *
- * GET  /api/workspaces/global/snippets - List global (unscoped) snippets
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";
 
 export const GET: RequestHandler = async ({ params, locals }) => {
   const { db } = locals;
-  // Return workspace-scoped snippets + global snippets (workspace_id IS NULL)
   const snippets = db
     .prepare(
       `

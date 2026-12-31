@@ -5,7 +5,6 @@ import { join } from "path";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import type Database from "better-sqlite3";
 
-// Set NOTES_DATA_DIR before importing anything that reads env vars at module load time.
 const tempRoot = join(tmpdir(), `leaflet-reorder-test-${randomUUID()}`);
 process.env.NOTES_DATA_DIR = join(tempRoot, "data");
 
@@ -20,10 +19,6 @@ afterAll(async () => {
   reloadDb();
   await fs.rm(tempRoot, { recursive: true, force: true });
 });
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Helpers
-// ─────────────────────────────────────────────────────────────────────────────
 
 function jsonPatch(body: unknown): Request {
   return new Request("http://localhost/api/workspaces/reorder", {
@@ -40,10 +35,6 @@ function seedWorkspace(db: Database.Database, id: string): void {
      VALUES (?, ?, 'general', '#6366f1', ?, ?, ?)`,
   ).run(id, `ws-${id}`, `folder-${id}`, now, now);
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Request validation
-// ─────────────────────────────────────────────────────────────────────────────
 
 describe("PATCH /api/workspaces/reorder – request validation", () => {
   it("returns 400 when body.order is not an array", async () => {
@@ -92,10 +83,6 @@ describe("PATCH /api/workspaces/reorder – request validation", () => {
   });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Happy path
-// ─────────────────────────────────────────────────────────────────────────────
-
 describe("PATCH /api/workspaces/reorder – happy path", () => {
   let db: Database.Database;
   let id1: string;
@@ -138,7 +125,6 @@ describe("PATCH /api/workspaces/reorder – happy path", () => {
   });
 
   it("deduplicates IDs before computing sort_order", async () => {
-    // [id1, id2, id1, id2] → Set dedup → [id1, id2]; updated count should be 2
     const response = await PATCH({
       request: jsonPatch({ order: [id1, id2, id1, id2] }),
       locals: { db },

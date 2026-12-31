@@ -64,7 +64,6 @@
     status: number;
   }
 
-  // State
   let tree = $state<FileNode[]>([]);
   let activeFile = $state<string | null>(null);
   let activeContent = $state<string>('');
@@ -75,7 +74,6 @@
   let wordCount = $state(0);
   let editorMode = $state<'wysiwyg' | 'source'>('wysiwyg');
 
-  // Interaction mode — persisted in localStorage
   let uiMode = $state<'modal' | 'inline'>(
     (typeof localStorage !== 'undefined' ? (localStorage.getItem('leaflet-ui-mode') as 'modal' | 'inline' | null) : null) ?? 'modal'
   );
@@ -96,7 +94,6 @@
     toastTimer = setTimeout(() => (toastError = null), 4000);
   }
 
-  // New feature state
   let commandOpen = $state(false);
   let methodologyOpen = $state(false);
   let aiChatOpen = $state(false);
@@ -119,7 +116,7 @@
   let findingsTrackerOpen = $state(false);
   let topologyOpen = $state(false);
   
-  let rightPanelWidth = $state(320); // 320px = 20rem default
+  let rightPanelWidth = $state(320);
   let isResizingRight = $state(false);
 
   function startRightResize(e: MouseEvent): void {
@@ -128,7 +125,6 @@
     const startWidth = rightPanelWidth;
 
     function onMouseMove(ev: MouseEvent): void {
-      // Moving LEFT increases the panel width (since it's on the right)
       rightPanelWidth = Math.min(600, Math.max(240, startWidth - (ev.clientX - startX)));
     }
 
@@ -162,11 +158,8 @@
   let editorApi = $state<EditorApi | null>(null);
   let sidebarCollapsed = $state(false);
   let lightboxImage = $state<{ src: string; alt: string } | null>(null);
-  // Passed to Editor as a bindable prop. Set here so the Editor scrolls to the
-  // target line once Crepe finishes (re-)initialising.
   let pendingScrollTarget = $state<{ line: number; lineText: string } | null>(null);
 
-  // Workspace management
   const WS_STORAGE_KEY = 'notes-active-workspace-v1';
   const SMALL_SCREEN_WARNING_DISMISS_KEY = 'leaflet-small-screen-warning-dismissed-v1';
   const SMALL_SCREEN_MEDIA_QUERY = '(max-width: 900px)';
@@ -194,7 +187,6 @@
     try {
       const res = await fetch('/api/workspaces');
       workspaces = await res.json();
-      // Restore last selected workspace from localStorage
       const savedId = typeof localStorage !== 'undefined' ? localStorage.getItem(WS_STORAGE_KEY) : null;
       if (savedId) {
         const found = workspaces.find((w) => w.id === savedId);
@@ -214,12 +206,10 @@
     localStorage.setItem(SMALL_SCREEN_WARNING_DISMISS_KEY, '1');
   }
 
-  /** Thin wrapper — adds default workspace folder so callers don't have to repeat it. */
   function resolveWorkspacePath(path: string, workspaceNotesFolder: string | null = activeWorkspace?.notes_folder ?? null): string {
     return _resolveWorkspacePath(path, workspaceNotesFolder);
   }
 
-  /** Thin wrapper — closes over the reactive `workspaces` list required by the pure util. */
   function isPathWithinWorkspace(path: string, workspaceNotesFolder: string | null): boolean {
     return _isPathWithinWorkspace(path, workspaceNotesFolder, workspaces);
   }
@@ -354,9 +344,6 @@
     }
   }
 
-  // Mutual exclusion: opening any panel closes all others.
-  // Each effect only fires when its panel becomes true, setting the rest false.
-  // No cascades: the others are already false so their effects don't re-trigger.
   $effect(() => { if (searchOpen)      { commandOpen = false; methodologyOpen = false; aiChatOpen = false; summarizeOpen = false; helpOpen = false; settingsOpen = false; } });
   $effect(() => { if (commandOpen)     { searchOpen = false; methodologyOpen = false; aiChatOpen = false; summarizeOpen = false; helpOpen = false; settingsOpen = false; } });
   $effect(() => { if (methodologyOpen) { searchOpen = false; commandOpen = false; aiChatOpen = false; summarizeOpen = false; helpOpen = false; settingsOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; snippetsOpen = false; operationLogOpen = false; cvssOpen = false; findingsTrackerOpen = false; topologyOpen = false; } });
@@ -372,7 +359,7 @@
   $effect(() => { if (flagTrackerOpen)     { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; snippetsOpen = false; findingsTrackerOpen = false; } });
   $effect(() => { if (snippetsOpen)        { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; operationLogOpen = false; cvssOpen = false; findingsTrackerOpen = false; } });
   $effect(() => { if (attackChainOpen)     { /* full-screen modal - no sidebar conflict */ } });
-  $effect(() => { if (graphOpen)           { /* full-screen overlay - close other full-screen panels */ attackChainOpen = false; } });
+  $effect(() => { if (graphOpen)           { attackChainOpen = false; } });
   $effect(() => { if (operationLogOpen)    { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; snippetsOpen = false; cvssOpen = false; findingsTrackerOpen = false; } });
   $effect(() => { if (cvssOpen)            { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; snippetsOpen = false; operationLogOpen = false; findingsTrackerOpen = false; } });
   $effect(() => { if (findingsTrackerOpen) { methodologyOpen = false; aiChatOpen = false; backlinksOpen = false; screenshotsOpen = false; hostTrackerOpen = false; credentialVaultOpen = false; flagTrackerOpen = false; snippetsOpen = false; operationLogOpen = false; cvssOpen = false; } });
@@ -405,7 +392,6 @@
       (panel === 'cvss' && cvssOpen) ||
       (panel === 'findings' && findingsTrackerOpen) ||
       (panel === 'backlinks' && backlinksOpen);
-    // Close all right panels
     screenshotsOpen = false;
     hostTrackerOpen = false;
     credentialVaultOpen = false;
@@ -415,7 +401,6 @@
     cvssOpen = false;
     findingsTrackerOpen = false;
     backlinksOpen = false;
-    // Open the requested panel only if it wasn't already open (toggle)
     if (!isCurrentlyOpen) {
       if (panel === 'screenshots') screenshotsOpen = true;
       else if (panel === 'hosttracker') hostTrackerOpen = true;
@@ -431,7 +416,6 @@
 
   onMount(async () => {
     try {
-      // Load workspaces first so we can scope the tree to the active workspace
       await loadWorkspaces();
       const urlPath = $page.params.path;
       if (!urlPath && activeWorkspace) {
@@ -451,7 +435,6 @@
         }
       }
       await loadTree(activeWorkspace?.notes_folder ?? '');
-      // If URL already has a note file path, open it without pushing another history entry.
       if (urlPath && urlPath.endsWith('.md')) {
         try {
           await openFile(urlPath, false, undefined, true);
@@ -535,7 +518,6 @@
     return null;
   }
 
-  // updateUrl = false when we are already at the correct URL (e.g. on mount)
   async function openFile(
     path: string,
     updateUrl = true,
@@ -551,12 +533,7 @@
       }
       const data = await res.json();
       activeFile = path;
-      // Un-escape [[wikilinks]] that may have been over-escaped by a previous version of the serializer
       activeContent = (data.content ?? '').replace(/\\\[\\\[|\\\[(?=\[)/g, '[[');
-      // Set scroll target in the same synchronous batch as activeContent so that
-      // Svelte processes both together. Editor's filePath $effect fires first
-      // (destroys + re-inits Crepe), then Editor's scroll $effect fires once
-      // editorReady becomes true again.
       if (scrollTo) pendingScrollTarget = scrollTo;
       isDirty = false;
       if (updateUrl) {
@@ -782,8 +759,6 @@
       e.preventDefault();
       saveFile();
     }
-    // Ctrl+N opens a new browser window and cannot be intercepted by JS.
-    // Use Ctrl+Shift+E instead.
     if (e.ctrlKey && e.shiftKey && e.key === 'E') {
       e.preventDefault();
       newNoteOpen = true;
@@ -796,8 +771,6 @@
       e.preventDefault();
       editorMode = editorMode === 'wysiwyg' ? 'source' : 'wysiwyg';
     }
-    // Ctrl+K is intercepted by Chrome/Edge (focuses address bar) before JS sees it.
-    // Use Ctrl+Shift+K instead.
     if (e.ctrlKey && e.shiftKey && e.key === 'K') {
       e.preventDefault();
       commandOpen = !commandOpen;
@@ -855,7 +828,6 @@
 />
 
 <div class="flex h-screen flex-col overflow-hidden bg-background text-foreground">
-  <!-- Error toast -->
   {#if toastError}
     <div
       class="fixed top-14 right-4 z-[200] flex items-center gap-3 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm text-destructive shadow-lg"
@@ -1179,11 +1151,8 @@
       onClose={() => (searchOpen = false)}
       onSelectResult={(path, line, lineText) => {
         if (path === activeFile) {
-          // Same file - editor already ready, effect fires immediately.
           pendingScrollTarget = { line, lineText };
         } else {
-          // Different file - pendingScrollTarget is set inside openFile() in the
-          // same sync batch as activeContent so Editor defers scroll until re-init.
           openFile(path, true, { line, lineText });
         }
         searchOpen = false;

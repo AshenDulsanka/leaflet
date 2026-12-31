@@ -7,7 +7,6 @@ const s = (f: Omit<CommandSnippet, "id">): CommandSnippet => ({
 });
 
 export const DEFAULT_COMMANDS: CommandSnippet[] = [
-  // ─── RECON ────────────────────────────────────────────────────────────────
   s({
     category: "recon",
     title: "Nmap - Fast Full TCP Scan",
@@ -121,7 +120,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Walk SNMP MIB tree with community string public",
   }),
 
-  // ─── EXPLOITATION ──────────────────────────────────────────────────────────
   s({
     category: "exploitation",
     title: "Netcat - Listener",
@@ -203,7 +201,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Search ExploitDB offline mirror",
   }),
 
-  // ─── FILE TRANSFER ─────────────────────────────────────────────────────────
   s({
     category: "file-transfer",
     title: "Python - HTTP Server",
@@ -264,7 +261,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Send a file via netcat",
   }),
 
-  // ─── PRIVESC LINUX ─────────────────────────────────────────────────────────
   s({
     category: "privesc-linux",
     title: "LinPEAS - Run from HTTP",
@@ -324,7 +320,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Check if /etc/passwd or /etc/shadow are writable",
   }),
 
-  // ─── PRIVESC WINDOWS ───────────────────────────────────────────────────────
   s({
     category: "privesc-windows",
     title: "WinPEAS - Run",
@@ -372,7 +367,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Find services with unquoted paths (spaces without quotes)",
   }),
 
-  // ─── CREDENTIAL ATTACKS ────────────────────────────────────────────────────
   s({
     category: "credential-attacks",
     title: "Responder - Start",
@@ -444,7 +438,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
     description: "Brute force SSH login",
   }),
 
-  // ─── PIVOTING ──────────────────────────────────────────────────────────────
   s({
     category: "pivoting",
     title: "Ligolo-ng - Setup Proxy (attacker)",
@@ -508,7 +501,6 @@ export const DEFAULT_COMMANDS: CommandSnippet[] = [
       "Route a command through SOCKS proxy (configure /etc/proxychains4.conf)",
   }),
 
-  // ─── ACTIVE DIRECTORY ──────────────────────────────────────────────────────
   s({
     category: "ad-attacks",
     title: "BloodHound - SharpHound",
@@ -605,7 +597,6 @@ export function extractSnippetVarNames(commands: string[]): string[] {
   const names = new Set<string>();
   const re = /\{([A-Z0-9_-]+)\}/g;
   for (const cmd of commands) {
-    // Use a fresh regex per command to avoid sticky lastIndex issues
     const local = new RegExp(re.source, "g");
     let match: RegExpExecArray | null;
     while ((match = local.exec(cmd)) !== null) {

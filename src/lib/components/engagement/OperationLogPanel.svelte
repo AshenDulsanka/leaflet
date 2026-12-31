@@ -41,7 +41,6 @@
   let confirmDiscardModal = $state<'add' | 'edit' | null>(null);
   let ignoreEscapeUntil = $state(0);
 
-  // Add-entry form
   let newCategory = $state<OpLogCategory>('other');
   let newDescription = $state('');
   let newHostId = $state('');
@@ -53,7 +52,6 @@
     timestamp: '',
   });
 
-  // Inline edit state
   let editingId = $state<string | null>(null);
   let editCategory = $state<OpLogCategory>('other');
   let editDescription = $state('');
@@ -66,7 +64,6 @@
     timestamp: '',
   });
 
-  // Category filter
   let categoryFilter = $state<'all' | OpLogCategory>('all');
   let oplogQuery = $state('');
 
@@ -327,7 +324,6 @@
   class="flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <ScrollText size={14} class="text-muted-foreground" />
@@ -366,7 +362,6 @@
       <p class="text-center text-xs text-muted-foreground">Select a workspace to view the operation log</p>
     </div>
   {:else}
-    <!-- Category filter -->
     <div class="flex flex-wrap gap-1 border-b border-border px-3 py-2">
       <button
         onclick={() => (categoryFilter = 'all')}
@@ -396,9 +391,7 @@
     </div>
     {/if}
 
-    <!-- Timeline -->
     <div class="flex-1 overflow-y-auto">
-      <!-- Add-entry form -->
       {#if addingEntry && uiMode === 'inline'}
         <div class="border-b border-border bg-muted/40 p-3">
           <OperationLogEntryForm

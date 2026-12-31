@@ -53,14 +53,11 @@
   let hostQuery = $state('');
   let confirmDelete = $state<{ id: string; label: string; kind: 'host' | 'port'; parentId?: string } | null>(null);
 
-  // Add-host form
   let addingHost = $state(false);
 
-  // Edit-host form state
   let editingHostId = $state<string | null>(null);
   let lightboxImage = $state<string | null>(null);
 
-  // Nmap import
   let importingNmap = $state(false);
   let latestLoadRequest = 0;
 
@@ -230,7 +227,6 @@
   class="absolute right-0 top-0 flex h-full w-80 flex-shrink-0 flex-col border-l border-border bg-card"
   transition:fly={{ x: 320, duration: 200, easing: cubicOut }}
 >
-  <!-- Header -->
   <div class="flex h-9 items-center justify-between border-b border-border px-3">
     <div class="flex items-center gap-2">
       <Monitor size={14} class="text-muted-foreground" />
@@ -275,13 +271,11 @@
     </div>
   </div>
 
-  <!-- No workspace -->
   {#if !workspaceId}
     <div class="flex flex-1 items-center justify-center p-4">
       <p class="text-center text-xs text-muted-foreground">Select a workspace to track hosts</p>
     </div>
   {:else}
-    <!-- Add-host form -->
     {#if addingHost}
       <HostAddForm
         workspaceId={workspaceId}
@@ -291,7 +285,6 @@
       />
     {/if}
 
-    <!-- Nmap import form -->
     {#if importingNmap}
       <NmapImportForm
         workspaceId={workspaceId}
@@ -301,7 +294,6 @@
       />
     {/if}
 
-    <!-- Scope filter bar -->
     <div class="flex gap-1 border-b border-border px-3 py-1.5">
       {#each (['all', 'in-scope', 'out-of-scope', 'unknown'] as const) as tab}
         <button
@@ -332,7 +324,6 @@
     </div>
     {/if}
 
-    <!-- Host list -->
     <div class="flex-1 overflow-y-auto">
       {#if loading && hosts.length === 0}
         <div class="flex items-center justify-center py-8">
@@ -346,7 +337,6 @@
       {:else}
         {#each filteredHosts as host (host.id)}
           <div class="border-b border-border last:border-b-0">
-            <!-- Host row -->
             <div class="group flex items-center gap-2 px-3 py-2 hover:bg-accent/50">
               <button
                 onclick={() => (expandedHost = expandedHost === host.id ? null : host.id)}
@@ -374,7 +364,6 @@
                   </div>
                 {/if}
               </div>
-              <!-- Scope badge -->
               <span class="flex-shrink-0 rounded px-1 py-0.5 text-[9px] font-medium {scopeBadge[host.scope]?.classes ?? scopeBadge.unknown.classes}">
                 {scopeBadge[host.scope]?.label ?? '?'}
               </span>
@@ -413,7 +402,6 @@
               />
             {/if}
 
-            <!-- Expanded: details + ports + add-port -->
             {#if expandedHost === host.id}
               <div class="bg-muted/20 px-3 pb-2">
                 {#if host.os || host.segment}
@@ -422,7 +410,6 @@
                   </p>
                 {/if}
 
-                <!-- Screenshot -->
                 <div class="mb-2">
                   {#if host.screenshot_filename}
                     <button
@@ -445,7 +432,6 @@
                   {/if}
                 </div>
 
-                <!-- Notes -->
                 {#if host.notes}
                   <div class="mb-2">
                     <p class="mb-0.5 text-[10px] text-muted-foreground">Notes</p>
@@ -453,7 +439,6 @@
                   </div>
                 {/if}
 
-                <!-- Ports table -->
                 {#if host.ports.length > 0}
                   <div class="mb-2 rounded border border-border overflow-hidden">
                     <table class="w-full text-[10px]">

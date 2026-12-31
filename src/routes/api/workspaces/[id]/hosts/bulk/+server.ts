@@ -1,22 +1,14 @@
-/**
- * POST /api/workspaces/[id]/hosts/bulk
- *
- * Accepts raw Nmap grepable (-oG) or XML (-oX) output and upserts
- * all discovered hosts and ports into the database in a single transaction.
- */
-
 import { json } from "@sveltejs/kit";
 import { randomUUID } from "crypto";
 import type { RequestHandler } from "@sveltejs/kit";
 
 import { parseNmap } from "$lib/server/nmap";
 
-const MAX_BODY_LENGTH = 2_000_000; // 2 MB
+const MAX_BODY_LENGTH = 2_000_000;
 
 export const POST: RequestHandler = async ({ params, request, locals }) => {
   const { db } = locals;
 
-  // Parse and validate request body.
   let body: unknown;
   try {
     body = await request.json();
@@ -42,7 +34,6 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     return json({ error: "Payload too large (max 2 MB)" }, { status: 413 });
   }
 
-  // Validate workspace exists.
   const workspace = db
     .prepare("SELECT id FROM workspaces WHERE id = ?")
     .get(params.id) as { id: string } | undefined;
@@ -51,10 +42,8 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
     return json({ error: "Workspace not found" }, { status: 404 });
   }
 
-  // Parse the Nmap output.
   const parseResult = parseNmap(raw);
 
-  // Prepare statements once outside the loop (better-sqlite3 best practice).
   const selectHost = db.prepare<[string, string]>(
     "SELECT id FROM hosts WHERE ip = ? AND workspace_id = ?",
   );
